@@ -8,12 +8,12 @@
 
 .availability--low .availability__shape { fill: var(--status-error-dark); }
 
-/* Moderate: triángulo con borde blanco de 2px por fuera, para el contraste en todos los estados */
+/* Moderate: triángulo con borde blanco de 2px por fuera y esquinas en punta, como en Figma */
 .availability--moderate .availability__shape {
   fill: var(--status-warning-dark);
   stroke: var(--borders-and-dividers-inverse);
   stroke-width: calc(2 * var(--border-width-medium));
-  stroke-linejoin: round;
+  stroke-linejoin: miter;
   paint-order: stroke;
 }
 

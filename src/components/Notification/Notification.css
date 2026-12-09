@@ -11,7 +11,8 @@
   gap: var(--spacing-8);
   box-sizing: border-box;
   width: 100%;
-  padding: var(--spacing-8);
+  /* En Figma el borde va por dentro: el padding lo descuenta (48px de alto con cierre, 40px sin él) */
+  padding: calc(var(--spacing-8) - var(--border-width-medium));
   border: var(--border-width-medium) solid var(--notification-border);
   border-radius: var(--border-radius-lg);
   background: var(--notification-bg);
@@ -37,10 +38,11 @@
   --notification-text: var(--status-success-text);
 }
 
+/* Como en Figma: icono y texto centrados en vertical */
 .notification__content {
   display: flex;
   flex: 1;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--spacing-8);
   min-width: 0;
 }
@@ -58,7 +60,7 @@
   overflow-wrap: anywhere;
 }
 
-.notification__dismiss { flex: none; align-self: flex-start; }
+.notification__dismiss { flex: none; }
 
 @media (forced-colors: active) {
   .notification { border-color: CanvasText; }

@@ -93,6 +93,7 @@ function TicketList() {
 
 /** Lista con eliminación: el foco pasa al siguiente ticket y se anuncia el nuevo total en `role="status"`. */
 export const ListaInteractiva = meta.story({
+  parameters: { keepFocus: true },
   name: 'Lista interactiva',
   render: () => <TicketList />,
   play: async ({ canvas, userEvent }) => {

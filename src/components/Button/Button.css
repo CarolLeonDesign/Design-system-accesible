@@ -40,32 +40,37 @@
 }
 
 /* ---------- Tamaños (propiedad Size) ---------- */
+/*
+ * En Figma el borde va por dentro y no ocupa espacio. En CSS sí, así que el padding
+ * descuenta --border-width-thin para que las medidas coincidan (p. ej. S solo icono = 32 × 32).
+ */
 .button--size-l,
 .button--size-m {
   border-radius: var(--border-radius-lg);
-  padding-block: var(--spacing-4);
+  padding-block: calc(var(--spacing-4) - var(--border-width-thin));
   font-size: var(--text-s-bold-fontsize);
   line-height: var(--text-s-bold-lineheight);
   font-weight: var(--text-s-bold-fontweight);
 }
-.button--size-l { min-height: var(--spacing-48); padding-inline: var(--spacing-24); }
-.button--size-m { min-height: var(--spacing-40); padding-inline: var(--spacing-16); }
+.button--size-l { min-height: var(--spacing-48); padding-inline: calc(var(--spacing-24) - var(--border-width-thin)); }
+.button--size-m { min-height: var(--spacing-40); padding-inline: calc(var(--spacing-16) - var(--border-width-thin)); }
 /* Ghost en talla L lleva 16px de padding horizontal (como M), no 24px */
-.button--ghost.button--size-l { padding-inline: var(--spacing-16); }
+.button--ghost.button--size-l { padding-inline: calc(var(--spacing-16) - var(--border-width-thin)); }
 .button--size-s {
   min-height: var(--spacing-32);
-  padding-block: var(--spacing-4);
-  padding-inline: var(--spacing-8);
+  padding-block: calc(var(--spacing-4) - var(--border-width-thin));
+  padding-inline: calc(var(--spacing-8) - var(--border-width-thin));
   border-radius: var(--border-radius-md);
   font-size: var(--text-xs-bold-fontsize);
   line-height: var(--text-xs-bold-lineheight);
   font-weight: var(--text-xs-bold-fontweight);
 }
 
-/* Solo icono (Type=Icon): cuadrado */
-.button--icon-only.button--size-l { min-width: var(--spacing-48); padding-inline: var(--spacing-12); }
-.button--icon-only.button--size-m { min-width: var(--spacing-40); padding-inline: var(--spacing-8); }
-.button--icon-only.button--size-s { min-width: var(--spacing-32); padding-inline: var(--spacing-8); }
+/* Solo icono (Type=Icon): cuadrado exacto, 48 / 40 / 32 */
+.button--icon-only { flex: none; padding-inline: 0; }
+.button--icon-only.button--size-l { width: var(--spacing-48); height: var(--spacing-48); }
+.button--icon-only.button--size-m { width: var(--spacing-40); height: var(--spacing-40); }
+.button--icon-only.button--size-s { width: var(--spacing-32); height: var(--spacing-32); }
 
 /* ---------- Variantes ---------- */
 .button--primary {

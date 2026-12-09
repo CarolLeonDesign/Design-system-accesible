@@ -27,6 +27,7 @@ export const TallaS = meta.story({ name: 'Talla S', args: { size: 'S' } });
 
 /** Focus: doble anillo. Se ve al llegar con Tab. */
 export const Focus = meta.story({
+  parameters: { keepFocus: true },
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab();
     await expect(canvas.getByRole('textbox', { name: 'Código' })).toHaveFocus();

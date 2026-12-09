@@ -21,8 +21,9 @@
   fill: var(--text-inverse);
   font-size: var(--disclaimer-bold-fontsize);
   font-weight: var(--disclaimer-bold-fontweight);
+  font-family: var(--font-family-roboto);
   text-anchor: middle;
-  dominant-baseline: central;
+  dominant-baseline: alphabetic;
   pointer-events: none;
 }
 .map-seats__check { fill: var(--icon-inverse); }
@@ -37,8 +38,7 @@
 .map-pmr__symbol { fill: var(--neutral-white); }
 
 /* Foco: doble anillo de «Focus style» alrededor del círculo, solo con teclado */
-.map-seats__focus-ring { display: none; pointer-events: none; }
-.map-seats:has(.map-seats__seat:focus-visible) .map-seats__focus-ring { display: inline; }
+.map-seats__focus-ring { pointer-events: none; }
 .map-seats__ring-outer { fill: none; stroke: var(--interaction-focus-ring-outer); stroke-width: var(--border-width-thick); }
 .map-seats__ring-inner { fill: none; stroke: var(--interaction-focus-ring-inner); stroke-width: var(--border-width-medium); }
 

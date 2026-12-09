@@ -98,6 +98,7 @@ function DismissDemo() {
 
 /** Al cerrarla con teclado, el foco pasa al elemento siguiente y no se pierde en el `<body>`. */
 export const GestionDelFoco = meta.story({
+  parameters: { keepFocus: true },
   name: 'Gestión del foco al cerrar',
   render: () => <DismissDemo />,
   play: async ({ canvas, userEvent }) => {
