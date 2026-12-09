@@ -1,0 +1,78 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { FocusSamples, A11yNote } from '../blocks/blocks';
+import { Button } from '../../components/Button/Button';
+
+<Meta title="Fundamentos/Foco" />
+
+# 🎯 Foco
+
+## Anillo de foco
+
+El estilo de efecto **Focus style** de Figma dibuja dos sombras sin desenfoque alrededor del componente: 2px blancos pegados al borde y 2px negros por fuera (4px en total). Se aplica en la variante `State=Focus` de cada componente.
+
+<div className="sb-unstyled ds-doc">
+  <table className="ds-doc__table">
+    <caption>Tokens del anillo de foco</caption>
+    <thead><tr><th scope="col">Nombre</th><th scope="col">Token</th><th scope="col">Valor</th><th scope="col">Uso</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Ring outer</th><td>Interaction / Focus / Ring outer <code className="ds-doc__code">--interaction-focus-ring-outer</code></td><td>#000000 · Neutral / Black</td><td>Anillo exterior: 2px, de 2 a 4px desde el borde del componente.</td></tr>
+      <tr><th scope="row">Ring inner</th><td>Interaction / Focus / Ring inner <code className="ds-doc__code">--interaction-focus-ring-inner</code></td><td>#FFFFFF · Neutral / White</td><td>Anillo interior: 2px pegados al componente. Separa el anillo negro de los fondos oscuros.</td></tr>
+      <tr><th scope="row">Focus style</th><td>Estilo de efecto <code className="ds-doc__code">--focus-style</code></td><td>Sombra 2px blanca + 4px negra</td><td>Se aplica a la capa principal de cada variante State=Focus.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<FocusSamples />
+
+En código se aplica **solo con teclado**, con `:focus-visible`:
+
+```css
+.mi-control:focus-visible {
+  outline: none; /* solo porque se sustituye por el anillo */
+  box-shadow: var(--focus-style);
+}
+
+@media (forced-colors: active) {
+  /* En alto contraste las sombras desaparecen: se vuelve a un outline del sistema */
+  .mi-control:focus-visible { outline: var(--border-width-medium) solid Highlight; }
+}
+```
+
+## Ejemplos
+
+Pulsa <kbd>Tab</kbd> para recorrer los botones: el anillo doble se ve igual sobre fondo claro y oscuro.
+
+<div className="sb-unstyled" style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-16)' }}>
+  <div style={{ display: 'flex', gap: 'var(--spacing-16)', padding: 'var(--spacing-24)', background: 'var(--surface-default)', border: 'var(--border-width-thin) solid var(--borders-and-dividers-default)', borderRadius: 'var(--border-radius-lg)' }}>
+    <Button variant="Primary">Ir al pago</Button>
+    <Button variant="Secondary">Cancelar</Button>
+  </div>
+  <div style={{ display: 'flex', gap: 'var(--spacing-16)', padding: 'var(--spacing-24)', background: 'var(--surface-dark)', borderRadius: 'var(--border-radius-lg)' }}>
+    <Button variant="Secondary" background="On dark">Cancelar</Button>
+    <Button variant="Ghost" background="On dark">Personalizar</Button>
+  </div>
+</div>
+
+## Accesibilidad
+
+<A11yNote title="Foco visible (WCAG 2.4.7 y 1.4.11)">
+  <div>
+    <strong>Siempre visible con teclado.</strong> Todo elemento interactivo muestra el anillo al recibir el foco con
+    Tab. Usa <code>:focus-visible</code> y nunca quites el <code>outline</code> sin poner otro indicador en su lugar.
+  </div>
+  <div>
+    <strong>Contraste del indicador.</strong> El anillo doble (blanco + negro) tiene al menos 3:1 sobre cualquier
+    fondo, claro u oscuro, sin depender del color de marca.
+  </div>
+</A11yNote>
+
+<A11yNote title="Foco no oculto y orden lógico (WCAG 2.4.11 y 2.4.3)">
+  <div>
+    <strong>No lo tapes.</strong> El elemento con foco no puede quedar oculto por cabeceras fijas, banners de cookies o
+    paneles flotantes. <code>scroll-padding-top</code> ayuda con las cabeceras fijas.
+  </div>
+  <div>
+    <strong>Orden lógico.</strong> El foco sigue el orden de lectura de la página. Si cambias el orden visual, cambia
+    también el orden en el código.
+  </div>
+</A11yNote>

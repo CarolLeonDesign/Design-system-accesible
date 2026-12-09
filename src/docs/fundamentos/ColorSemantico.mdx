@@ -1,0 +1,69 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { SemanticColors } from '../blocks/blocks';
+
+<Meta title="Fundamentos/Color semántico" />
+
+# 🎨 Color – Tokens semánticos
+
+Los tokens semánticos (colección **Colores semanticos** de Figma) nombran el color **por su función**. Son los que se usan en los componentes y en las pantallas. Cada uno apunta a un [primitivo](?path=/docs/fundamentos-color-primitivo--docs); en CSS ese alias se mantiene:
+
+```css
+--button-primary-bg: var(--primary-200);
+
+.mi-componente {
+  background: var(--surface-default);
+  color: var(--text-primary);
+  border: var(--border-width-thin) solid var(--borders-and-dividers-interactive);
+}
+```
+
+La columna «Uso en Figma» indica dónde deja aplicarlo Figma: relleno, texto, borde o efecto. Respétalo también en código: un token de texto no se usa como fondo.
+
+## Surface
+
+Fondos de página, tarjetas y bloques.
+
+<SemanticColors prefix="Surface/" caption="Surface" />
+
+## Text
+
+<SemanticColors prefix="Text/" caption="Text" />
+
+## Interaction
+
+`Focus` define los dos anillos del [indicador de foco](?path=/docs/fundamentos-foco--docs). `General interaction` es para elementos interactivos genéricos y enlaces de texto.
+
+<SemanticColors prefix="Interaction/" caption="Interaction" />
+
+## Button
+
+Un juego de tokens por variante, estado y superficie del componente Button. `On light` es para fondos claros y `On dark` para fondos oscuros (`Surface/Dark`). `bg` transparente quiere decir que se ve la superficie de debajo.
+
+<SemanticColors prefix="Button/Primary/" caption="Button / Primary" />
+<SemanticColors prefix="Button/Secondary/" caption="Button / Secondary" />
+<SemanticColors prefix="Button/Ghost/" caption="Button / Ghost" />
+
+## Status
+
+Notificaciones y mensajes. El fondo es siempre blanco y el texto, el principal; el estado lo marcan el **borde**, el **icono** y, si hace falta, el **texto de acento**.
+
+<SemanticColors prefix="Status/Error/" caption="Status / Error" />
+<SemanticColors prefix="Status/Warning/" caption="Status / Warning" />
+<SemanticColors prefix="Status/Success/" caption="Status / Success" />
+<SemanticColors prefix="Status/Info/" caption="Status / Info" />
+
+## Borders and dividers
+
+`Interactive` y `Strong` son para bordes de controles (necesitan 3:1). `Default`, `Subtle` y `Medium` solo sirven para separadores decorativos.
+
+<SemanticColors prefix="Borders and dividers/" caption="Borders and dividers" />
+
+## Seat
+
+Fondos de las butacas del plano según su disponibilidad y precio.
+
+<SemanticColors prefix="Seat/" caption="Seat" />
+
+## Icon
+
+<SemanticColors prefix="Icon/" caption="Icon" />

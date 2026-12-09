@@ -1,0 +1,51 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { SpacingScale, A11yNote } from '../blocks/blocks';
+
+<Meta title="Fundamentos/Espaciado" />
+
+# ↔️ Espaciado
+
+La colección **Spacing** de Figma se usa para el `gap` y el `padding` del auto layout (scope: Gap). La escala va de 4 en 4px, con 2 y 6 para ajustes finos. En código se escribe en **rem** (1rem = 16px), para que los espacios crezcan si la persona aumenta el tamaño de letra.
+
+Las variables de Figma se llaman solo con el número (`8`, `16`…). En CSS llevan delante el nombre de la colección:
+
+```css
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-16) var(--spacing-24);
+}
+```
+
+Nunca escribas `8px` a mano: si una medida no está en la escala, consúltalo antes con diseño.
+
+## Escala de espaciado
+
+<SpacingScale />
+
+## Accesibilidad
+
+<A11yNote title="Espaciado de texto (WCAG 1.4.12)">
+  <div>
+    <strong>Los contenedores crecen con el texto.</strong> La persona puede aumentar el interlineado (1,5 veces el
+    tamaño de la fuente), el espacio entre párrafos (2 veces), entre letras (0,12em) y entre palabras (0,16em). Usa padding con tokens
+    y alturas que se ajustan al contenido (<code>min-height</code> o «hug» en Figma), nunca alturas fijas.
+  </div>
+  <div>
+    <strong>Proximidad.</strong> Deja más espacio entre grupos que dentro de un grupo, para que la relación entre
+    elementos se entienda por su posición y no solo por el color o el borde.
+  </div>
+</A11yNote>
+
+<A11yNote title="Tamaño y separación de objetivos (WCAG 2.5.8)">
+  <div>
+    <strong>Mínimo 24×24px.</strong> Los elementos interactivos miden al menos 24×24px. Los botones miden 32, 40
+    y 48px de alto (<code>--spacing-32</code>, <code>--spacing-40</code> y <code>--spacing-48</code>). En móvil, por buena
+    práctica, el área táctil llega a 44px.
+  </div>
+  <div>
+    <strong>Si un objetivo es más pequeño</strong>, sepáralo de los demás lo suficiente para que un círculo de 24px
+    centrado en él no toque ningún otro objetivo (por ejemplo, iconos de 16px con <code>--spacing-8</code> alrededor).
+  </div>
+</A11yNote>

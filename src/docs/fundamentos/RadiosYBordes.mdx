@@ -1,0 +1,52 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { RadiusScale, BorderWidthScale, A11yNote } from '../blocks/blocks';
+
+<Meta title="Fundamentos/Radios y bordes" />
+
+# ◻️ Radios y bordes
+
+Dos colecciones de Figma: **Border radius** (scope: Corner radius) y **Border width** (scope: Stroke). Se escriben en px, porque no deben crecer con el texto.
+
+```css
+.campo {
+  border: var(--border-width-thin) solid var(--borders-and-dividers-interactive);
+  border-radius: var(--border-radius-lg);
+}
+```
+
+## Radios de esquina
+
+`LG` (8px) es el radio de los botones L y M y de los campos; `MD` (6px), el de los botones S. `Full` hace píldoras y círculos.
+
+<RadiusScale />
+
+## Grosor de borde
+
+Las muestras usan el color `Borders and dividers/Strong`.
+
+<BorderWidthScale />
+
+## Accesibilidad
+
+<A11yNote title="Contraste de bordes (WCAG 1.4.11)">
+  <div>
+    <strong>Los bordes que identifican un control necesitan 3:1.</strong> Campos de texto, casillas o botones
+    Secondary usan <code>Borders and dividers/Interactive</code> (4,5:1) o <code>Strong</code>. <code>Default</code> y
+    <code>Medium</code> no llegan a 3:1: solo sirven para separadores decorativos.
+  </div>
+  <div>
+    <strong>Grosor del foco.</strong> El indicador de foco nunca baja de 2px (<code>Border width/medium</code>), para
+    que se vea con claridad.
+  </div>
+</A11yNote>
+
+<A11yNote title="El radio no comunica estado (WCAG 1.4.1)">
+  <div>
+    <strong>No uses solo la forma.</strong> Un cambio de radio o de grosor no basta para indicar seleccionado, error o
+    deshabilitado. Acompáñalo de color, icono o texto.
+  </div>
+  <div>
+    <strong>Coherencia.</strong> Usa el mismo radio en los elementos de la misma familia (campos y botones, tarjetas y
+    modales) para que se reconozcan como parte del mismo sistema.
+  </div>
+</A11yNote>

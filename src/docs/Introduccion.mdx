@@ -6,17 +6,33 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 Librería de componentes en React para construir interfaces **coherentes y accesibles**.
 
+## Figma es la fuente de verdad
+
+El diseño vive en Figma: [Proyecto – Curso weAAAre · Foundations & Components](https://www.figma.com/design/PRuMLMUFA37ZjOFAmy5YD4/Proyecto---Curso-weAAAre?node-id=106-2352). El código lo sigue:
+
+- **Mismos nombres que en Figma** en los tokens, en los componentes y en sus propiedades.
+  - La variable `Button/Primary/bg` es `--button-primary-bg`.
+  - El componente `Button / Secondary` con `Size=M` y `Background=On dark` es `<Button variant="Secondary" size="M" background="On dark">`.
+- **Solo tokens**: nada de colores ni medidas escritos a mano.
+- **Si el código y Figma no coinciden**, se pregunta antes de cambiar nada.
+
 ## Principios
 
 - **Accesible por defecto**: cada componente cumple WCAG 2.2 nivel AA (contraste, foco visible, uso con teclado y lector de pantalla).
-- **Basado en tokens**: colores, tipografía y espaciado salen de un único archivo, `src/tokens/tokens.css`.
+- **Basado en tokens**: colores, tipografía, espaciado, radios, bordes y sombras salen de las variables y estilos de Figma.
 - **HTML semántico primero**: usamos elementos nativos (`<button>`, `<a>`, `<label>`…) antes que ARIA.
+
+## Cómo se actualizan los tokens
+
+1. Se exportan de Figma las variables y los estilos a `tokens/figma-variables.json`.
+2. `npm run tokens` genera `src/tokens/tokens.css` (variables CSS) y `src/tokens/tokens.ts` (los datos de estas páginas).
+3. Los archivos generados no se editan a mano.
 
 ## Cómo está organizado
 
-- **Fundamentos**: los tokens (colores, tipografía y espaciado).
+- **Fundamentos**: una página por cada frame de la sección *Foundations* de Figma: tipografía, color, accesibilidad del color, elevaciones, iconos, espaciado, radios y bordes, y foco.
 - **Componentes**: cada componente con sus variantes, controles y documentación.
 
 ## Revisar la accesibilidad
 
-En cada historia, abre la pestaña **Accessibility** del panel inferior: revisa el componente automáticamente con axe y lista las infracciones.
+En cada historia, abre la pestaña **Accessibility** del panel inferior. Revisa el componente automáticamente con axe y lista las infracciones.

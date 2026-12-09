@@ -1,0 +1,62 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { FontWeights, TypeScale, A11yNote } from '../blocks/blocks';
+
+<Meta title="Fundamentos/Tipografía" />
+
+# 🔠 Tipografía
+
+Todo el sistema usa **Roboto**. La tipografía se define en dos niveles, igual que en Figma:
+
+- **Texto primitivos**: los valores sueltos (`Font Family/Roboto`, `Font Size/16`, `Line Height/24`, `Font Weight/Bold`…).
+- **Texto semanticos**: cada estilo de texto (`Heading/XL`, `Text/S Bold`…) apunta a los primitivos. Usa siempre estos en los componentes.
+
+Los 16 estilos de texto de Figma tienen todas sus propiedades enlazadas a estas variables. Si cambia un valor en Figma, se vuelve a exportar y cambia en todo el código.
+
+## Familia y pesos
+
+Cuatro pesos: Regular (400), Bold (700), ExtraBold (800) y Bold Italic (700 en cursiva). Los títulos grandes (XL, L, M) usan ExtraBold; `Heading/S`, los textos en negrita y los enlaces, Bold.
+
+<FontWeights />
+
+## Tamaños
+
+Los tamaños y los interlineados se escriben en **unidades relativas (rem)**: 1rem = 16px. Así el texto escala cuando la persona cambia el tamaño de letra por defecto de su navegador. Con `px` no lo haría.
+
+<TypeScale />
+
+### Cómo se usa en código
+
+Cada estilo son tres variables: tamaño, interlineado y peso.
+
+```css
+.titulo-pagina {
+  font-family: var(--font-family-roboto);
+  font-size: var(--heading-xl-fontsize);     /* 2,5rem · 40px */
+  line-height: var(--heading-xl-lineheight); /* 3rem · 48px */
+  font-weight: var(--heading-xl-fontweight); /* 800 */
+}
+```
+
+`Highlighted` además se escribe en mayúsculas (`text-transform: uppercase`); `Links/M` y `Links/S` van subrayados (`--links-m-textdecoration`); `Disclaimer/Bold Italic` lleva `font-style: italic`.
+
+## Accesibilidad
+
+<A11yNote title="Redimensionamiento y reflujo (WCAG 1.4.4 y 1.4.10)">
+  <div>
+    <strong>Zoom al 200 % sin pérdida de contenido.</strong> Los contenedores de texto nunca tienen alturas fijas ni
+    ocultan el desbordamiento con <code>overflow: hidden</code> + <code>text-overflow: ellipsis</code> en textos
+    importantes. Al ampliar al 200 % el texto tiene que poder crecer y pasar a la línea siguiente.
+  </div>
+  <div>
+    <strong>Alineación.</strong> No uses texto justificado (<code>text-align: justify</code>): crea espacios
+    irregulares entre palabras que dificultan la lectura a personas con dislexia. Alinea a la izquierda.
+  </div>
+</A11yNote>
+
+<A11yNote title="Jerarquía semántica frente a visual">
+  <div>
+    <strong>El tamaño visual no decide la etiqueta HTML.</strong> Un texto puede tener el estilo
+    <code>Heading/XL</code> y ser un <code>&lt;p&gt;</code> si no encabeza una sección, y al revés. Los
+    encabezados <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> van siempre en orden, sin saltar niveles.
+  </div>
+</A11yNote>

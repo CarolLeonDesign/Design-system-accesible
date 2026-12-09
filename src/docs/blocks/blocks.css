@@ -1,0 +1,256 @@
+/* Bloques de la documentación de Fundamentos. Solo tokens. */
+.ds-doc {
+  margin-block: var(--spacing-16) var(--spacing-32);
+  font-family: var(--font-family-roboto);
+  font-size: var(--text-xs-regular-fontsize);
+  line-height: var(--text-xs-regular-lineheight);
+  color: var(--text-primary);
+}
+
+.ds-doc p { margin: 0 0 var(--spacing-8); }
+
+.ds-doc__figma { display: block; font-weight: var(--font-weight-bold); }
+
+.ds-doc__code {
+  display: inline-block;
+  padding-inline: var(--spacing-4);
+  border-radius: var(--border-radius-sm);
+  background: var(--surface-sunken);
+  font-size: var(--disclaimer-regular-fontsize);
+  line-height: var(--disclaimer-regular-lineheight);
+  overflow-wrap: anywhere;
+}
+
+.ds-doc__muted { color: var(--text-secondary); }
+
+.ds-doc__scroll { overflow-x: auto; }
+
+/* ---------- Tablas ---------- */
+.ds-doc__table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+.ds-doc__table caption {
+  margin-block-end: var(--spacing-8);
+  text-align: start;
+  font-size: var(--text-s-bold-fontsize);
+  line-height: var(--text-s-bold-lineheight);
+  font-weight: var(--text-s-bold-fontweight);
+}
+.ds-doc__table th,
+.ds-doc__table td {
+  padding: var(--spacing-8) var(--spacing-12);
+  border-block-end: var(--border-width-thin) solid var(--borders-and-dividers-default);
+  text-align: start;
+  vertical-align: middle;
+}
+.ds-doc__table thead th {
+  border-block-end: var(--border-width-medium) solid var(--borders-and-dividers-strong);
+  font-weight: var(--font-weight-bold);
+}
+.ds-doc__table tbody th { font-weight: var(--font-weight-regular); }
+.ds-doc__table td > * + *,
+.ds-doc__table th > * + * { margin-block-start: var(--spacing-2); }
+.ds-doc__table td > .ds-doc__code,
+.ds-doc__table th > .ds-doc__code { display: table; }
+
+/* ---------- Color ---------- */
+.ds-doc__swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--spacing-120) + var(--spacing-40)), 1fr));
+  gap: var(--spacing-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ds-doc__swatch-card {
+  overflow: hidden;
+  border: var(--border-width-thin) solid var(--borders-and-dividers-default);
+  border-radius: var(--border-radius-lg);
+}
+.ds-doc__swatch-lg {
+  height: var(--spacing-80);
+  border-block-end: var(--border-width-thin) solid var(--borders-and-dividers-default);
+}
+.ds-doc__swatch-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  padding: var(--spacing-8) var(--spacing-12) var(--spacing-12);
+}
+
+.ds-doc__swatch-sm {
+  display: inline-block;
+  width: var(--spacing-32);
+  height: var(--spacing-32);
+  border: var(--border-width-thin) solid var(--borders-and-dividers-medium);
+  border-radius: var(--border-radius-sm);
+  background: var(--swatch);
+  vertical-align: middle;
+  margin-inline-end: var(--spacing-8);
+}
+/* Los colores transparentes se ven sobre un tablero */
+.ds-doc__checker {
+  background:
+    linear-gradient(var(--swatch), var(--swatch)),
+    repeating-conic-gradient(var(--grey-100) 0 25%, var(--neutral-white) 0 50%) 0 0 / var(--spacing-8) var(--spacing-8);
+}
+
+.ds-doc__matrix td { min-width: calc(var(--spacing-120) + var(--spacing-8)); }
+.ds-doc__pair {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing-48);
+  height: var(--spacing-32);
+  border: var(--border-width-thin) solid var(--borders-and-dividers-default);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--text-m-bold-fontsize);
+  font-weight: var(--font-weight-bold);
+}
+.ds-doc__level {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  font-weight: var(--font-weight-bold);
+}
+.ds-doc__level--ok { color: var(--status-success-text-accent); }
+.ds-doc__level--ok .icon { color: var(--icon-success); }
+.ds-doc__level--ko { color: var(--status-error-text-accent); }
+.ds-doc__level--ko .icon { color: var(--icon-error); }
+
+/* ---------- Tipografía ---------- */
+.ds-doc__specimen {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-32);
+  padding: var(--spacing-24);
+  border-radius: var(--border-radius-lg);
+  background: var(--surface-sunken);
+}
+.ds-doc__specimen-aa { font-size: var(--spacing-96); }
+.ds-doc__specimen p {
+  margin: 0;
+  font-size: var(--heading-s-fontsize);
+  line-height: var(--heading-s-lineheight);
+}
+.ds-doc__weights {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--spacing-120), 1fr));
+  gap: var(--spacing-16);
+  margin: var(--spacing-16) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ds-doc__weights li { display: flex; flex-direction: column; gap: var(--spacing-4); }
+.ds-doc__weight-sample { font-size: var(--heading-l-fontsize); line-height: var(--heading-l-lineheight); }
+.ds-doc__type-sample { display: block; max-width: calc(var(--spacing-120) * 4); }
+
+/* ---------- Medidas ---------- */
+.ds-doc__bar {
+  display: block;
+  min-width: var(--border-width-thin);
+  height: var(--spacing-16);
+  background: var(--surface-accent);
+}
+.ds-doc__radius {
+  display: block;
+  width: var(--spacing-64);
+  height: var(--spacing-40);
+  border: var(--border-width-medium) solid var(--borders-and-dividers-strong);
+  background: var(--surface-sunken);
+}
+.ds-doc__border {
+  display: block;
+  width: var(--spacing-64);
+  height: var(--spacing-40);
+  border-style: solid;
+  border-color: var(--borders-and-dividers-strong);
+  border-radius: var(--border-radius-sm);
+}
+
+/* ---------- Efectos ---------- */
+.ds-doc__elevations {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--spacing-120) * 2), 1fr));
+  gap: var(--spacing-32);
+  margin: 0;
+  padding: var(--spacing-16);
+  list-style: none;
+  background: var(--grey-50);
+  border-radius: var(--border-radius-lg);
+}
+.ds-doc__elevations li { display: flex; flex-direction: column; gap: var(--spacing-8); }
+.ds-doc__elevation {
+  display: grid;
+  place-items: center;
+  height: var(--spacing-96);
+  margin-block-end: var(--spacing-8);
+  border-radius: var(--border-radius-lg);
+  background: var(--surface-default);
+  font-size: var(--heading-m-fontsize);
+  line-height: var(--heading-m-lineheight);
+  font-weight: var(--heading-m-fontweight);
+}
+
+.ds-doc__focus-row { display: flex; flex-wrap: wrap; gap: var(--spacing-16); margin-block-end: var(--spacing-8); }
+.ds-doc__focus-surface {
+  display: flex;
+  flex: 1 1 calc(var(--spacing-120) * 2);
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-16);
+  padding: var(--spacing-32);
+  border: var(--border-width-thin) solid var(--borders-and-dividers-default);
+  border-radius: var(--border-radius-lg);
+}
+.ds-doc__focus-sample {
+  display: block;
+  width: var(--spacing-120);
+  height: var(--spacing-48);
+  border-radius: var(--border-radius-lg);
+  background: var(--button-primary-bg);
+}
+
+/* ---------- Iconos ---------- */
+.ds-doc__icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--spacing-104), 1fr));
+  gap: var(--spacing-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ds-doc__icons li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12);
+  border: var(--border-width-thin) solid var(--borders-and-dividers-default);
+  border-radius: var(--border-radius-lg);
+}
+.ds-doc__icon-sizes { display: flex; align-items: flex-end; gap: var(--spacing-32); margin: 0; padding: 0; list-style: none; }
+.ds-doc__icon-sizes li { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-8); }
+
+/* ---------- Avisos ---------- */
+.ds-doc__note {
+  padding: var(--spacing-16) var(--spacing-20);
+  border: var(--border-width-thin) solid var(--status-warning-border);
+  border-inline-start-width: var(--border-width-thick);
+  border-radius: var(--border-radius-lg);
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
+}
+.ds-doc__note-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  font-size: var(--text-s-bold-fontsize);
+  line-height: var(--text-s-bold-lineheight);
+  font-weight: var(--text-s-bold-fontweight);
+}
+.ds-doc__note-icon { color: var(--icon-warning); }
+.ds-doc__note-body > :last-child { margin-block-end: 0; }
+.ds-doc__note-body strong { font-weight: var(--font-weight-bold); }
