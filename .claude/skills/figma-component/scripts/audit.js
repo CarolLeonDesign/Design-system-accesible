@@ -26,6 +26,7 @@ function walk(n, inComponent) {
       const bv = n.boundVariables || {};
       for (const k of ['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'itemSpacing'])
         if (n[k] > 0 && !bv[k]) problems.push(k + '=' + n[k] + ' sin token: ' + path(n));
+      if (n.layoutWrap === 'WRAP' && n.counterAxisSpacing > 0 && !bv.counterAxisSpacing) problems.push('counterAxisSpacing=' + n.counterAxisSpacing + ' sin token: ' + path(n));
     }
     if ('cornerRadius' in n && n.type !== 'TEXT') {
       const r = n.cornerRadius, bv = n.boundVariables || {};

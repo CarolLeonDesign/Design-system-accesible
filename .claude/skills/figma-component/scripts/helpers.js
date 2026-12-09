@@ -373,33 +373,87 @@ H._rlLabel = async (parent, txt, x, y) => {
   f.x = Math.round(x - f.width / 2); f.y = Math.round(y - f.height / 2);
   return f;
 };
-// Dibuja paddings, gaps y alto de `inst` dentro de un frame "Redlines" superpuesto en `holder` (sin auto layout).
-H.redlines = async (holder, inst) => {
+// Dibuja paddings, gaps, alto y ancho de `inst` dentro de un frame "Redlines" superpuesto en `holder` (sin auto layout).
+// zoom: factor con el que se ha escalado la instancia (inst.rescale). Las cotas muestran el valor real (medida / zoom).
+H.redlines = async (holder, inst, zoom = 1) => {
   const R = figma.createFrame(); R.name = 'Redlines'; R.fills = []; R.clipsContent = false;
   holder.appendChild(R); R.x = 0; R.y = 0; R.resize(holder.width, holder.height);
   const ox = inst.x, oy = inst.y, W = inst.width, Hh = inst.height;
+  const val = (n) => Math.round(n / zoom);
   if (inst.layoutMode && inst.layoutMode !== 'NONE') {
     const p = { t: inst.paddingTop, r: inst.paddingRight, b: inst.paddingBottom, l: inst.paddingLeft };
-    if (p.t) { H._rl(R, 'Padding top', ox, oy, W, p.t, 'padding'); await H._rlLabel(R, p.t, ox + W / 2, oy + p.t / 2); }
-    if (p.b) { H._rl(R, 'Padding bottom', ox, oy + Hh - p.b, W, p.b, 'padding'); await H._rlLabel(R, p.b, ox + W / 2, oy + Hh - p.b / 2); }
-    if (p.l) { H._rl(R, 'Padding left', ox, oy, p.l, Hh, 'padding'); await H._rlLabel(R, p.l, ox + p.l / 2, oy + Hh / 2); }
-    if (p.r) { H._rl(R, 'Padding right', ox + W - p.r, oy, p.r, Hh, 'padding'); await H._rlLabel(R, p.r, ox + W - p.r / 2, oy + Hh / 2); }
+    if (p.t) { H._rl(R, 'Padding top', ox, oy, W, p.t, 'padding'); await H._rlLabel(R, val(p.t), ox + W / 2, oy + p.t / 2); }
+    if (p.b) { H._rl(R, 'Padding bottom', ox, oy + Hh - p.b, W, p.b, 'padding'); await H._rlLabel(R, val(p.b), ox + W / 2, oy + Hh - p.b / 2); }
+    if (p.l) { H._rl(R, 'Padding left', ox, oy, p.l, Hh, 'padding'); await H._rlLabel(R, val(p.l), ox + p.l / 2, oy + Hh / 2); }
+    if (p.r) { H._rl(R, 'Padding right', ox + W - p.r, oy, p.r, Hh, 'padding'); await H._rlLabel(R, val(p.r), ox + W - p.r / 2, oy + Hh / 2); }
     const kids = inst.children.filter(c => c.visible && c.layoutPositioning !== 'ABSOLUTE');
     for (const k of kids) H._rl(R, 'Child element overlay', ox + k.x, oy + k.y, k.width, k.height, 'content');
     for (let i = 0; i < kids.length - 1; i++) {
       const a = kids[i], b = kids[i + 1];
       if (inst.layoutMode === 'VERTICAL') {
         const y0 = a.y + a.height, g = b.y - y0;
-        if (g > 0) { H._rl(R, 'Item spacing', ox, oy + y0, W, g, 'gap'); await H._rlLabel(R, Math.round(g), ox + W + 14, oy + y0 + g / 2); }
+        if (g > 0) { H._rl(R, 'Item spacing', ox, oy + y0, W, g, 'gap'); await H._rlLabel(R, val(g), ox + W + 14, oy + y0 + g / 2); }
       } else {
         const x0 = a.x + a.width, g = b.x - x0;
-        if (g > 0) { H._rl(R, 'Item spacing', ox + x0, oy, g, Hh, 'gap'); await H._rlLabel(R, Math.round(g), ox + x0 + g / 2, oy - 12); }
+        if (g > 0) { H._rl(R, 'Item spacing', ox + x0, oy, g, Hh, 'gap'); await H._rlLabel(R, val(g), ox + x0 + g / 2, oy - 12); }
       }
     }
   }
-  await H._rlLabel(R, Math.round(Hh), ox - 18, oy + Hh / 2);
-  await H._rlLabel(R, Math.round(W), ox + W / 2, oy + Hh + 14);
+  await H._rlLabel(R, val(Hh), ox - 22, oy + Hh / 2);
+  await H._rlLabel(R, val(W), ox + W / 2, oy + Hh + 14);
   return R;
+};
+// Zoom para que las cotas se lean en componentes pequeños: x2 si el lado menor < 48px o el ancho < 160px.
+H.redlineZoom = (inst) => (Math.min(inst.width, inst.height) < 48 || inst.width < 160) ? 2 : 1;
+
+// ---- Tokens por parte -----------------------------------------------------------
+H._varName = async (paint) => {
+  if (!paint || !paint.boundVariables || !paint.boundVariables.color) return null;
+  const v = await figma.variables.getVariableByIdAsync(paint.boundVariables.color.id);
+  return v ? v.name : null;
+};
+// Tokens de un nodo: relleno, borde y color del contenido (primer texto o, si no hay, primer vector/icono).
+// Entra en instancias, así que sirve para partes hechas con otros componentes (p. ej. Button / Primary).
+H.tokensOf = async (node) => {
+  const first = (arr) => Array.isArray(arr) ? arr.find(p => p.visible !== false) : null;
+  const isText = node.type === 'TEXT';                // en un texto, el relleno es el color del texto, no un fondo
+  const bg = isText ? null : await H._varName(first(node.fills));
+  const bd = isText ? null : await H._varName(first(node.strokes));
+  let fg = null;
+  if (node.type === 'TEXT') fg = await H._varName(first(node.fills));
+  else if ('findAll' in node) {
+    const t = node.findOne(n => n.type === 'TEXT' && n.visible);
+    const ic = t ? null : node.findOne(n => ['VECTOR', 'BOOLEAN_OPERATION', 'ELLIPSE', 'STAR', 'POLYGON'].includes(n.type) && n.visible);
+    const src = t || ic;
+    if (src) fg = await H._varName(first(src.fills)) || await H._varName(first(src.strokes));
+  }
+  return { bg, bd, fg };
+};
+// Filas automáticas de la tabla de tokens.
+//  - Sin parts: una fila por valor de `byProp` (relleno, borde y contenido de la variante).
+//  - Con parts (nombres de capa): una fila por parte y combinación de tokens distinta, recorriendo todas las variantes.
+//    La etiqueta es "Parte · estado": el State de la propia parte si es una instancia (p. ej. un botón),
+//    si no el valor de `byProp` en esa variante.
+H.autoTokenRows = async (set, byProp = 'State', parts) => {
+  const variants = set.type === 'COMPONENT_SET' ? set.children : [set];
+  const cell = (t) => t ? { token: t } : '—';
+  const rows = [], seen = new Set();
+  for (const target of (parts && parts.length ? parts : [null])) {
+    for (const v of variants) {
+      const node = target ? v.findOne(n => n.name === target) : v;
+      if (!node) continue;
+      const tk = await H.tokensOf(node);
+      if (!tk.bg && !tk.bd && !tk.fg) continue;
+      const sig = (target || '') + '|' + tk.bg + '|' + tk.bd + '|' + tk.fg;
+      if (seen.has(sig)) continue;
+      seen.add(sig);
+      const vp = v.variantProperties || {};
+      const own = node.type === 'INSTANCE' && node.componentProperties.State ? node.componentProperties.State.value : null;
+      const what = own || (vp[byProp] !== undefined ? vp[byProp] : Object.entries(vp).map(([k, x]) => k + '=' + x).join(', '));
+      rows.push([target ? target + ' · ' + what : what, cell(tk.bg), cell(tk.bd), cell(tk.fg)]);
+    }
+  }
+  return rows;
 };
 
 H.docFrame = (sec, name) => H.findDoc(sec, name);
@@ -416,6 +470,6 @@ H.requireSet = (sec, name) => {
 // Persistencia: el contexto del plugin se conserva entre llamadas a figma_execute.
 // Basta con pegar helpers.js UNA vez por sesión; los build-*.js usan globalThis.H.
 // Si el plugin se recarga, H desaparece y los scripts avisan para volver a cargarlo.
-H.VERSION = '1.0.0';
+H.VERSION = '1.1.0';
 globalThis.H = H;
 // ============================ fin helpers.js ================================

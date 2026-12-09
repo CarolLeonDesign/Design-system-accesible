@@ -69,7 +69,7 @@ El orden es fijo. El contenido de cada apartado está en `references/ficha-struc
 | 2 | `build-section-anatomy.js` | `anatomy` |
 | 3 | `build-section-variants.js` | `variants` |
 | 4 | `build-section-spacing.js` | `spacing` |
-| 5 | `build-section-tokens.js` (`rows: 'auto'` lee los tokens del set) | `tokens` |
+| 5 | `build-section-tokens.js` (`rows: 'auto'` lee los tokens del set; `parts` para componentes hechos con otros) | `tokens` |
 | 6 | `build-section-a11y.js` | `a11y` |
 | 7 | `build-section-dos.js` | `dos` |
 | 8 | `build-section-donts.js` | `donts` |

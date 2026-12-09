@@ -67,11 +67,11 @@ spacing: {
   specs: [ { text: 'Gap etiqueta – campo – ayuda: 4px.', tokens: ['Spacing/4'] },
            { text: 'Radio de borde: 8px.', tokens: ['Border radius/LG'] },
            { text: 'Tipografía:', tokens: ['Disclaimer/Regular', 'Text/S/Regular'] } ],
-  examples: [ { props: { Size: 'S' } }, { props: { Size: 'M' } } ],   // redlines: false para quitarlas
+  examples: [ { props: { Size: 'S' } }, { props: { Size: 'M' } } ],   // redlines: false para quitarlas · zoom: 2 para forzar el aumento
 }
 ```
-- A la izquierda, la lista `Spec`: frase + chips `_Docs / Variable Item` con el **nombre exacto del token de Figma**.
-- A la derecha, el lienzo con cada ejemplo y su capa `Redlines` (paddings, gaps, alto y ancho), generada a partir del auto layout de la instancia.
+- A la izquierda, la lista `Spec`: frase + chips `_Docs / Variable Item` con el **nombre exacto del token de Figma**. Si los chips no caben en la línea, bajan a la siguiente (WRAP).
+- A la derecha, el lienzo con cada ejemplo y su capa `Redlines` (paddings, gaps, alto y ancho), generada a partir del auto layout de la instancia. Los componentes pequeños (lado menor < 48 px o ancho < 160 px) se dibujan a ×2 para que las cotas se lean; las cifras siguen siendo las reales.
 
 ### 5. `Properties and Design Tokens` — Tokens y propiedades
 ```js
@@ -79,13 +79,16 @@ tokens: {
   subtitle: 'Tokens semánticos aplicados por estado.',
   rows: 'auto',          // o filas a mano: [['Default', {token:'Surface/Default'}, {token:'Borders and dividers/Interactive'}, {token:'Text/Secondary'}]]
   byProp: 'State',
+  parts: ['Decrease', 'Value'],   // opcional, con 'auto': filas por capa (para partes o instancias con tokens propios)
   columns: ['Estado', 'Background', 'Border', 'Texto / Icono'],
   widths: [160, 293, 331, 293],
   propUsage: { Label: 'Nombre visible del campo.', Size: 'Altura 40px o 48px.' },
 }
 ```
 - Tabla de `Cell`: Header, Default (texto) y Type (chip con muestra del token).
-- `rows: 'auto'` lee el relleno, el borde y el primer texto de cada variante de `byProp`. Revisa el resultado y escribe las filas a mano si el componente tiene partes con tokens propios (filas por parte: "Etiqueta", "Icono"…).
+- `rows: 'auto'` lee el relleno, el borde y el contenido (texto o icono) de cada variante de `byProp`.
+- Si los tokens viven en partes o en instancias (botones, iconos…), añade `parts` con los nombres de capa: sale una fila por parte y combinación de tokens distinta, con la etiqueta "Parte · estado" (el `State` de la propia instancia si lo tiene). Ejemplo: QuantitySelector, con `parts: ['Decrease', 'Value', 'Increase']`.
+- Revisa el resultado; las filas a mano siguen siendo posibles.
 - Debajo, la tabla "Propiedades del componente en Figma" (Propiedad · Tipo · Valores · Uso), que se genera sola a partir del set. Solo hay que dar `propUsage`.
 
 ### 6. `Accessibility Guidelines` — Guías de accesibilidad
