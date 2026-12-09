@@ -1,0 +1,52 @@
+/* SmallTab: Figma «SmallTab» + «_SmallTabItem» (State × Focus). 34px de alto, ancho del panel. */
+.small-tab { font-family: var(--font-family-roboto); }
+
+.small-tab__list {
+  display: flex;
+  border-radius: var(--border-radius-xs);
+  background: var(--surface-sunken);
+}
+
+.small-tab__item {
+  display: flex;
+  flex: 1;
+  box-sizing: border-box;
+  min-height: calc(var(--spacing-32) + var(--spacing-2));
+  margin: 0;
+  padding: var(--spacing-4);
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.small-tab__pill {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-4);
+  border-radius: var(--border-radius-xs);
+  font-size: var(--disclaimer-regular-fontsize);
+  line-height: var(--disclaimer-regular-lineheight);
+  font-weight: var(--disclaimer-regular-fontweight);
+}
+
+/* Selected: fondo blanco con Elevation/S y etiqueta en Disclaimer/Bold */
+.small-tab__item--selected .small-tab__pill {
+  background: var(--surface-default);
+  box-shadow: var(--elevation-s);
+  font-weight: var(--disclaimer-bold-fontweight);
+}
+
+/* Focus=Yes: el doble anillo se dibuja en la pestaña */
+.small-tab__item:focus-visible { outline: none; }
+.small-tab__item:focus-visible .small-tab__pill { box-shadow: var(--focus-style); }
+
+.small-tab__panel { padding-block-start: var(--spacing-16); }
+
+@media (forced-colors: active) {
+  .small-tab__item--selected .small-tab__pill { outline: var(--border-width-medium) solid Highlight; }
+  .small-tab__item:focus-visible .small-tab__pill { outline: var(--border-width-medium) solid CanvasText; outline-offset: var(--spacing-2); }
+}

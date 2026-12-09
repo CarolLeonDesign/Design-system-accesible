@@ -1,0 +1,158 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TicketStories from './Ticket.stories';
+import { TokenTable, DocTable, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+
+<Meta of={TicketStories} />
+
+# Ticket
+
+El componente Ticket resume una entrada ya seleccionada: zona, fila, asiento, tipo de butaca y precio, con la opción de eliminarla.
+
+Se muestra apilado en el panel de resumen («Tus entradas») durante la selección de butacas.
+
+<Canvas of={TicketStories.Estandar} />
+<Controls of={TicketStories.Estandar} />
+
+## Anatomía
+
+Cada instancia del componente consta de los siguientes elementos estructurales:
+
+1. **Contenedor:** superficie blanca con borde fino y radio LG. Agrupa toda la información de una entrada.
+2. **Tipo de precio (SeatsTypes):** icono con letra (A, B, C, D) que identifica la tarifa sin depender solo del color.
+3. **Zona:** nombre de la zona del teatro (Text / XS / Bold).
+4. **Ubicación:** fila, asiento y tipo de butaca (Estándar / Movilidad reducida), separados por divisores verticales decorativos.
+5. **Botón eliminar:** Button / Ghost · Icon · M · On light con icono Delete. Quita la entrada de la selección.
+6. **Precio:** importe final de la entrada alineado a la derecha (Text / XS / Bold).
+
+**Contenido configurable:**
+
+- Tarifa (`rate`): cambia la variante del icono SeatsTypes (Price A–D).
+- Tipo de butaca (`seatType`): texto «Estándar» o «Movilidad reducida».
+
+## Configuraciones de contenido
+
+Ticket es un componente único (sin variantes). Su aspecto cambia según el contenido: la tarifa y el tipo de butaca.
+
+### Tarifas A–D
+
+**Uso:** identificar el precio de la butaca elegida.
+
+**Icono:** SeatsTypes / Price A, B, C o D. La letra acompaña siempre al color.
+
+<Canvas of={TicketStories.Tarifas} />
+
+### Butaca de movilidad reducida
+
+**Uso:** entradas en butacas reservadas para personas con movilidad reducida (PMR).
+
+**Texto:** «Movilidad reducida» sustituye a «Estándar».
+
+<Canvas of={TicketStories.MovilidadReducida} />
+
+### Estados del botón eliminar
+
+El botón interno hereda los estados de [Button / Ghost · On light · M](?path=/docs/componentes-button--docs).
+
+<Canvas of={TicketStories.EliminarHover} />
+<Canvas of={TicketStories.EliminarFocus} />
+
+## Espaciado y dimensiones
+
+El componente ocupa el ancho del contenedor padre (Fill container, 448px en el panel de resumen) y mantiene una estructura interna constante.
+
+<DocTable
+  caption="Medidas de Ticket"
+  columns={['Elemento', 'Valor', 'Token']}
+  rows={[
+    ['Padding vertical', '12px', <code>--spacing-12</code>],
+    ['Padding horizontal', '16px', <code>--spacing-16</code>],
+    ['Gap vertical entre filas', '4px', <code>--spacing-4</code>],
+    ['Gap icono tarifa – zona', '8px', <code>--spacing-8</code>],
+    ['Gap entre fila, asiento y tipo', '12px', <code>--spacing-12</code>],
+    ['Separadores', '1 × 16px', <><code>--border-width-thin</code> × <code>--spacing-16</code></>],
+    ['Radio de borde', '8px', <code>--border-radius-lg</code>],
+    ['Botón eliminar', '40 × 40px', 'Button / Ghost · Icon · M'],
+    ['Tipografía', '14/20', 'Text / XS / Regular y Text / XS / Bold'],
+  ]}
+/>
+
+## Tokens y propiedades
+
+Tokens semánticos aplicados a cada elemento del componente.
+
+<TokenTable
+  caption="Tokens de Ticket"
+  columns={['Elemento', 'Background', 'Border', 'Texto / Icono']}
+  rows={[
+    ['Contenedor', 'Surface/Default', 'Borders and dividers/Default', '—'],
+    ['Zona, fila, asiento, precio', '—', '—', 'Text/Primary'],
+    ['Separadores', 'Borders and dividers/Default', '—', '—'],
+    ['Botón eliminar', 'Button/Ghost/On light/bg', '—', 'Icon/default'],
+    ['Botón eliminar · hover', 'Button/Ghost/On light/bg hover', '—', 'Icon/default'],
+    ['Botón eliminar · foco', 'Button/Ghost/On light/bg focus', 'Focus style', 'Icon/default'],
+  ]}
+/>
+
+## Guías de accesibilidad
+
+**Estructura semántica (1.3.1):**
+
+- Cada Ticket es un `<li>` dentro de una lista `<ul aria-label="Entradas seleccionadas">`, para que el lector anuncie «lista, 2 elementos».
+- Los separadores verticales son decorativos: `aria-hidden="true"`.
+
+**Tarifa no dependiente del color (1.4.1):**
+
+- La tarifa se comunica con la letra visible (A–D) y un nombre accesible «Tarifa A».
+
+**Botón eliminar (4.1.2 · 2.5.8 · 2.4.7):**
+
+- `<button type="button">` nativo con nombre específico: `aria-label="Eliminar entrada: Patio de butacas, fila 10, asiento 21"`.
+- Área de 40 × 40px (supera el mínimo de 24 × 24px) y doble anillo de foco visible.
+
+**Foco y anuncio al eliminar (4.1.3):**
+
+- Tras eliminar, el foco pasa al siguiente ticket o, si no quedan, al título de la lista.
+- Se anuncia el cambio en una región `role="status"`: «Entrada eliminada. Total: 28,00 €».
+
+El componente avisa con `onDelete` y expone `deleteRef`; la lista hace el resto:
+
+<Canvas of={TicketStories.ListaInteractiva} />
+
+## Do's y Don'ts
+
+<DosAndDonts
+  intro={{ do: 'Guía de recomendaciones para el uso del componente Ticket:', dont: 'Evita estos errores comunes cuando usas el componente Ticket:' }}
+  dos={[
+    { text: <><strong>Información completa:</strong> muestra siempre zona, fila, asiento, tipo de butaca y precio para que la persona pueda revisar su compra sin volver al mapa.</> },
+    { text: <><strong>Agrupa en una lista:</strong> apila los tickets con 8px de separación dentro de una lista semántica, seguidos de los gastos de gestión y el total.</> },
+  ]}
+  donts={[
+    { text: <><strong>No truncar la ubicación:</strong> evita cortar el nombre de la zona o la fila con puntos suspensivos; deja que el texto pase a otra línea.</> },
+    { text: <><strong>No eliminar la letra de la tarifa:</strong> ocultar el icono SeatsTypes deja la tarifa sin identificar para quien no distingue colores.</> },
+  ]}
+/>
+
+<Canvas of={TicketStories.TextoLargo} />
+
+## 📋 Criterios de aceptación (QA)
+
+<Acceptance
+  groups={[
+    { title: 'Estructura y contenido', items: [
+      ['Renderizado completo', 'Cada ticket muestra zona, fila, asiento, tipo de butaca, tarifa (letra) y precio; ningún dato se trunca.'],
+      ['Lista semántica', 'Los tickets se exponen como elementos de una lista con nombre accesible «Entradas seleccionadas».'],
+    ] },
+    { title: 'Lectores de pantalla', items: [
+      ['Lectura completa', 'Al recorrer un ticket se anuncia: «Tarifa A, Patio de butacas, Fila 10, Asiento 21, Estándar, 28,00 €».'],
+      ['Separadores ignorados', 'Los divisores verticales no se leen.'],
+    ] },
+    { title: 'Botón eliminar e interacción', items: [
+      ['Nombre accesible específico', 'Cada botón indica qué entrada elimina (zona, fila y asiento).'],
+      ['Teclado', 'Se alcanza con Tab, muestra el doble anillo de foco y se activa con Enter o Espacio.'],
+      ['Gestión del foco y anuncio', 'Al eliminar, el foco se reubica en el siguiente ticket o en el título de la lista y se anuncia el nuevo total.'],
+    ] },
+    { title: 'Reflujo', items: [
+      ['Zoom al 200 % y 320px de ancho', 'La línea de fila / asiento / tipo pasa a varias líneas sin solaparse con el botón eliminar ni con el precio.'],
+    ] },
+  ]}
+/>

@@ -1,0 +1,162 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as SmallTabStories from './SmallTab.stories';
+import { TokenTable, DocTable, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+import { A11yNote } from '../../docs/blocks/blocks';
+
+<Meta of={SmallTabStories} />
+
+# SmallTab
+
+El componente SmallTab es un conjunto compacto de pestañas que alterna entre dos vistas relacionadas dentro del mismo panel, sin cambiar de página.
+
+Se usa en el panel derecho de selección de zona y butacas para cambiar entre «Precios» y «Tus entradas (n)». Está formado por instancias del subcomponente _SmallTabItem (en código, cada elemento de `items`).
+
+<Canvas of={SmallTabStories.PrimeraActiva} />
+<Controls of={SmallTabStories.PrimeraActiva} />
+
+## Anatomía
+
+Cada instancia del componente consta de los siguientes elementos estructurales:
+
+1. **Contenedor (SmallTab):** superficie Sunken con radio XS que agrupa las pestañas y ocupa el ancho del panel.
+2. **Pestaña seleccionada (_SmallTabItem · Selected):** fondo blanco con sombra suave y etiqueta en Disclaimer / Bold.
+3. **Pestaña no seleccionada (_SmallTabItem · Unselected):** sin fondo propio (hereda Sunken) y etiqueta en Disclaimer / Regular.
+4. **Icono:** icono de 16px intercambiable (propiedad Icon): Icon / List, Icon / Ticket. Acompaña siempre a la etiqueta.
+5. **Etiqueta:** texto corto que nombra la vista. Puede incluir un contador entre paréntesis.
+
+**Subcomponente _SmallTabItem:**
+
+- State: Selected / Unselected → la pestaña activa (`selected` / `defaultSelected`).
+- Focus: Yes / No (doble anillo de foco) → `:focus-visible`. Ver [especificaciones de foco](?path=/docs/fundamentos-foco--docs).
+- Icon: propiedad Instance swap para cambiar el icono → `icon` de cada elemento.
+
+## Variantes y estados
+
+SmallTab no tiene variantes propias: su aspecto depende del estado de cada _SmallTabItem.
+
+### Primera pestaña activa
+
+**Uso:** vista por defecto («Precios») con la leyenda de tarifas del mapa.
+
+**Superficie:** pestaña activa en blanco sobre el contenedor Sunken.
+
+### Segunda pestaña activa
+
+**Uso:** vista «Tus entradas (n)» con los Tickets seleccionados. El contador se actualiza al añadir o quitar butacas.
+
+**Superficie:** se intercambian los estados Selected / Unselected.
+
+<Canvas of={SmallTabStories.SegundaActiva} />
+
+### Estados de _SmallTabItem
+
+<Canvas of={SmallTabStories.Focus} />
+
+## Espaciado y dimensiones
+
+SmallTab ocupa el ancho del panel (416px) con una altura de 34px; las pestañas se reparten el espacio disponible.
+
+<DocTable
+  caption="Medidas de SmallTab"
+  columns={['Elemento', 'Valor', 'Token']}
+  rows={[
+    ['Altura total', '34px', <code>calc(--spacing-32 + --spacing-2)</code>],
+    ['Padding de cada pestaña', '4px', <code>--spacing-4</code>],
+    ['Gap icono – etiqueta', '4px', <code>--spacing-4</code>],
+    ['Radio del contenedor y de la pestaña activa', '2px', <code>--border-radius-xs</code>],
+    ['Icono', '16px', 'Icon size 16px'],
+    ['Tipografía', '12/16', 'Disclaimer / Bold (activa) · Disclaimer / Regular'],
+  ]}
+/>
+
+## Tokens y propiedades
+
+Tokens semánticos aplicados por estado de _SmallTabItem.
+
+<TokenTable
+  caption="Tokens por estado"
+  columns={['Elemento · Estado', 'Background', 'Border / Efecto', 'Texto / Icono']}
+  rows={[
+    ['Contenedor', 'Surface/Sunken', '—', '—'],
+    ['Pestaña · Selected', 'Surface/Default', 'Elevation/S', 'Text/Primary'],
+    ['Pestaña · Unselected', 'Surface/Sunken', '—', 'Text/Primary'],
+    ['Pestaña · Focus', '—', 'Focus style', 'Text/Primary'],
+  ]}
+/>
+
+### Propiedades del componente en Figma
+
+<DocTable
+  caption="Propiedades de Figma y props de código"
+  columns={['Propiedad', 'Tipo', 'Valores', 'Uso', 'En código']}
+  rows={[
+    ['State (_SmallTabItem)', 'Variante', 'Selected · Unselected', 'Pestaña activa o inactiva.', <><code>selected</code> · <code>defaultSelected</code></>],
+    ['Focus (_SmallTabItem)', 'Variante', 'Yes · No', 'Muestra el anillo de foco.', <code>:focus-visible</code>],
+    ['Icon (_SmallTabItem)', 'Instance swap', 'Icon / List · Icon / Ticket', 'Icono de 16px de la pestaña.', <code>items[].icon</code>],
+  ]}
+/>
+
+## Guías de accesibilidad
+
+**Patrón de pestañas (1.3.1 · 4.1.2):**
+
+- Contenedor con `role="tablist"` y `aria-label="Información de la compra"`.
+- Cada _SmallTabItem es `role="tab"` con `aria-selected` y `aria-controls`; el contenido es `role="tabpanel"` con `aria-labelledby`.
+
+**Teclado (2.1.1):**
+
+- Tab entra en la pestaña activa (`tabindex="0"`; el resto `tabindex="-1"`).
+- Flechas izquierda/derecha cambian de pestaña; Inicio/Fin van a la primera/última.
+
+<Canvas of={SmallTabStories.Teclado} />
+
+**Estado seleccionado (1.4.1 · 1.4.11):**
+
+- El blanco de la pestaña activa sobre Surface / Sunken (#e8e8e8) solo alcanza ≈1,2:1. El estado se apoya en el peso Bold y la sombra; se recomienda añadir un borde o subrayado de ≥ 3:1.
+- El estado se expone siempre con `aria-selected="true"`.
+
+<A11yNote title="Pendiente de decidir en Figma">
+  La recomendación de añadir un borde o subrayado de ≥ 3:1 a la pestaña activa no está todavía en el diseño de Figma, así que el código no lo incluye.
+</A11yNote>
+
+**Contador dinámico (4.1.3):**
+
+- El nombre «Tus entradas (2)» se actualiza; además, quien lo usa anuncia el cambio en una región `role="status"` («2 entradas seleccionadas»).
+- Los iconos llevan `aria-hidden="true"`.
+
+## Do's y Don'ts
+
+<DosAndDonts
+  intro={{ do: 'Guía de recomendaciones para el uso del componente SmallTab:', dont: 'Evita estos errores comunes cuando usas el componente SmallTab:' }}
+  dos={[
+    { text: <><strong>Etiquetas cortas con icono:</strong> usa una o dos palabras que describan la vista y acompáñalas de un icono coherente.</> },
+    { text: <><strong>Muestra el contador en el texto:</strong> el número de entradas forma parte de la etiqueta para que también lo lean los lectores de pantalla.</> },
+  ]}
+  donts={[
+    { text: <><strong>No usar solo iconos:</strong> sin etiqueta, el significado de cada pestaña no es evidente y el nombre accesible queda vacío.</> },
+    { text: <><strong>No ocultar el contador:</strong> sin el número, la persona no sabe cuántas entradas lleva sin abrir la pestaña.</> },
+  ]}
+/>
+
+## 📋 Criterios de aceptación (QA)
+
+<Acceptance
+  groups={[
+    { title: 'Estructura y estados', items: [
+      ['Renderizado', 'SmallTab muestra dos _SmallTabItem; exactamente uno está en State = Selected.'],
+      ['Cambio de vista', 'Al activar una pestaña se muestra su panel y se oculta el otro, sin recargar la página.'],
+    ] },
+    { title: 'Teclado', items: [
+      ['Tab y flechas', 'Tab llega solo a la pestaña activa; las flechas recorren las pestañas y el foco muestra el doble anillo.'],
+      ['Salida al panel', 'Desde la pestaña, Tab lleva al primer elemento interactivo del panel.'],
+    ] },
+    { title: 'Lectores de pantalla', items: [
+      ['Rol y estado', 'Se anuncia «Precios, pestaña, seleccionada, 1 de 2».'],
+      ['Contador', 'Al añadir una butaca, el nombre de la pestaña se actualiza y el cambio se anuncia.'],
+    ] },
+    { title: 'Contraste y reflujo', items: [
+      ['Indicador de selección', 'El estado seleccionado es distinguible sin color (peso de la fuente) y, si se añade borde, este alcanza 3:1.'],
+      ['Zoom al 200 %', 'Las etiquetas no se truncan; si no caben, pasan a dos líneas.'],
+    ] },
+  ]}
+/>

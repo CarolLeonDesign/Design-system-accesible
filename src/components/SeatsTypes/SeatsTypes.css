@@ -1,0 +1,38 @@
+/* SeatsTypes: Figma «SeatsTypes». Círculo de 20px. */
+.seats-types {
+  --seats-types-bg: var(--seat-bg-available-price-1);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--spacing-20);
+  height: var(--spacing-20);
+  border-radius: var(--border-radius-full);
+  background: var(--seats-types-bg);
+  color: var(--text-inverse);
+  font-family: var(--font-family-roboto);
+  font-size: var(--text-xs-bold-fontsize);
+  line-height: var(--text-xs-bold-lineheight);
+  font-weight: var(--text-xs-bold-fontweight);
+}
+
+.seats-types--price-a { --seats-types-bg: var(--seat-bg-available-price-1); }
+.seats-types--price-b { --seats-types-bg: var(--seat-bg-available-price-2); }
+.seats-types--price-c { --seats-types-bg: var(--seat-bg-available-price-3); }
+.seats-types--price-d { --seats-types-bg: var(--seat-bg-available-price-4); }
+.seats-types--selected { --seats-types-bg: var(--seat-bg-selected); }
+.seats-types--unavailable { --seats-types-bg: var(--seat-bg-unavailable); }
+
+.seats-types__icon { color: var(--icon-inverse); }
+
+/* Baja visibilidad: círculo blanco con borde de 2px y la mitad izquierda rellena */
+.seats-types--low-vision {
+  border: var(--border-width-medium) solid var(--seat-bg-selected);
+  background: linear-gradient(to right, var(--seat-bg-selected) 50%, var(--surface-default) 50%);
+}
+
+@media (forced-colors: active) {
+  .seats-types { forced-color-adjust: none; border: var(--border-width-thin) solid CanvasText; }
+}

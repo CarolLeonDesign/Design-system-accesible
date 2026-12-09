@@ -1,0 +1,70 @@
+/* DateHourSelector: Figma «DateHourSelector». Tarjeta de 116 × 60px. */
+.date-hour-selector {
+  --date-hour-selector-border-width: var(--border-width-thin);
+  --date-hour-selector-border: var(--borders-and-dividers-interactive);
+  /* El padding compensa el grosor del borde para que el contenido no se mueva */
+  --date-hour-selector-offset: calc(var(--border-width-medium) - var(--date-hour-selector-border-width));
+
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-4);
+  box-sizing: border-box;
+  width: calc(var(--spacing-112) + var(--spacing-4));
+  min-height: calc(var(--spacing-56) + var(--spacing-4));
+  margin: 0;
+  padding: calc(var(--spacing-8) + var(--date-hour-selector-offset)) calc(var(--spacing-8) + var(--date-hour-selector-offset))
+    calc(var(--spacing-4) + var(--date-hour-selector-offset));
+  border: var(--date-hour-selector-border-width) solid var(--date-hour-selector-border);
+  border-radius: var(--border-radius-lg);
+  background: var(--surface-default);
+  color: var(--text-primary);
+  font-family: var(--font-family-roboto);
+  cursor: pointer;
+}
+
+.date-hour-selector__value {
+  font-size: var(--text-s-bold-fontsize);
+  line-height: var(--text-s-bold-lineheight);
+  font-weight: var(--text-s-bold-fontweight);
+}
+
+.date-hour-selector__price {
+  display: inline-flex;
+  gap: var(--spacing-4);
+  font-size: var(--disclaimer-regular-fontsize);
+  line-height: var(--disclaimer-regular-lineheight);
+  font-weight: var(--disclaimer-regular-fontweight);
+}
+
+/* Indicador en la esquina superior izquierda */
+.date-hour-selector__availability {
+  position: absolute;
+  top: calc(var(--spacing-8) - var(--date-hour-selector-border-width));
+  left: calc(var(--spacing-8) - var(--date-hour-selector-border-width));
+}
+
+/* Hover sin seleccionar: borde de 2px */
+.date-hour-selector:hover { --date-hour-selector-border-width: var(--border-width-medium); }
+
+/* Seleccionado: borde Accent de 2px */
+.date-hour-selector--selected {
+  --date-hour-selector-border-width: var(--border-width-medium);
+  --date-hour-selector-border: var(--borders-and-dividers-accent);
+}
+.date-hour-selector--selected:hover { --date-hour-selector-border: var(--interaction-general-interaction-hover); }
+/* Active: fondo Accent 2, solo seleccionado */
+.date-hour-selector--selected:active {
+  --date-hour-selector-border: var(--borders-and-dividers-accent);
+  background: var(--surface-accent-2);
+}
+
+.date-hour-selector:focus-visible { outline: none; box-shadow: var(--focus-style); }
+
+@media (forced-colors: active) {
+  .date-hour-selector { border-color: ButtonText; }
+  .date-hour-selector--selected { border-color: Highlight; }
+  .date-hour-selector:focus-visible { outline: var(--border-width-medium) solid Highlight; outline-offset: var(--spacing-2); }
+}

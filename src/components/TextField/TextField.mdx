@@ -1,0 +1,177 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TextFieldStories from './TextField.stories';
+import { TextField } from './TextField';
+import { TokenTable, DocTable, Example, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+
+<Meta of={TextFieldStories} />
+
+# TextField
+
+El componente TextField permite introducir texto de una sola línea, con etiqueta visible, texto de ayuda opcional y mensajes de error asociados.
+
+<Canvas of={TextFieldStories.Default} />
+<Controls of={TextFieldStories.Default} />
+
+## Anatomía
+
+Cada instancia del componente consta de los siguientes elementos estructurales:
+
+1. **Etiqueta (Label):** texto visible y permanente que nombra el campo (Disclaimer / Regular).
+2. **Campo (Input):** contenedor interactivo con borde de 1px y radio LG. Su altura depende de la talla (S 40px / M 48px).
+3. **Texto de ejemplo / valor:** placeholder en gris o valor introducido en Text / Primary (Text / S / Regular). Nunca sustituye a la etiqueta.
+4. **Icono de ayuda / error:** Icon / Info (16px) o Icon / Error en el estado de error. Refuerza el mensaje sin depender del color.
+5. **Texto de ayuda (Help text):** mensaje de apoyo o de error bajo el campo (Disclaimer / Regular). Opcional salvo en el estado de error.
+
+**Propiedades de texto:** `label`, `placeholder` y `helpText` son las propiedades Label, Placeholder y Help text de Figma. `withHelpText` (`Yes` / `No`) muestra u oculta el mensaje inferior.
+
+## Variantes, tallas y estados
+
+El componente combina dos tallas, cinco estados y la presencia opcional del texto de ayuda.
+
+### Talla S y talla M
+
+- **S (40px):** formularios compactos o paneles laterales.
+- **M (48px):** formularios principales y pantallas táctiles. Recomendada por defecto.
+- **Ancho:** 328px por defecto; se adecuará al tipo de información que esté pidiendo.
+
+<Example column>
+  <TextField size="S" label="Código (talla S)" placeholder="Introduce tu código" helpText="Lo encontrarás en el email de tu promoción." />
+  <TextField size="M" label="Código (talla M)" placeholder="Introduce tu código" helpText="Lo encontrarás en el email de tu promoción." />
+</Example>
+
+### Con y sin texto de ayuda
+
+- **With help text = Yes:** cuando el formato no es evidente o hay que dar instrucciones.
+- **With help text = No:** campos autoexplicativos. No existe en el estado de error: un error siempre necesita un mensaje (el componente lo muestra aunque `withHelpText` sea `No`).
+
+<Canvas of={TextFieldStories.SinAyuda} />
+
+### Estados
+
+En código el estado no es una prop: **Focus** es `:focus-visible`, **Completed** es tener valor, **Disable** es `disabled` y **Error** es `invalid`.
+
+- **Default:** borde Interactive 1px.
+- **Focus:** doble anillo. Ver [especificaciones de foco](?path=/docs/fundamentos-foco--docs).
+- **Completed:** borde Strong y texto Primary.
+- **Error:** borde de error 2px, icono y mensaje.
+- **Disable:** superficie deshabilitada.
+
+<Canvas of={TextFieldStories.Focus} />
+<Canvas of={TextFieldStories.Completed} />
+<Canvas of={TextFieldStories.ErrorState} />
+<Canvas of={TextFieldStories.Disable} />
+
+## Espaciado y dimensiones
+
+El campo tiene 328px de ancho por defecto y puede adaptarse al contenedor (Fill). La estructura vertical es constante en ambas tallas.
+
+<DocTable
+  caption="Medidas de TextField"
+  columns={['Elemento', 'Valor', 'Token']}
+  rows={[
+    ['Gap etiqueta – campo – ayuda', '4px', <code>--spacing-4</code>],
+    ['Padding vertical del campo', '8px', <code>--spacing-8</code>],
+    ['Padding horizontal del campo', '16px', <code>--spacing-16</code>],
+    ['Altura', 'S 40px · M 48px', <><code>--spacing-40</code> · <code>--spacing-48</code></>],
+    ['Radio de borde', '8px', <code>--border-radius-lg</code>],
+    ['Borde', '1px · 2px en error', <><code>--border-width-thin</code> · <code>--border-width-medium</code></>],
+    ['Gap icono – texto de ayuda', '4px', <code>--spacing-4</code>],
+    ['Icono de ayuda', '16px', 'Icon size 16px'],
+    ['Tipografía', '—', 'Disclaimer / Regular (etiqueta y ayuda) · Text / S / Regular (valor)'],
+  ]}
+/>
+
+## Tokens y propiedades
+
+Tokens semánticos aplicados por estado.
+
+<TokenTable
+  caption="Tokens por estado"
+  columns={['Estado', 'Background', 'Border', 'Texto / Icono']}
+  rows={[
+    ['Default', 'Surface/Default', 'Borders and dividers/Interactive', 'Text/Secondary + Icon/subtle'],
+    ['Focus', 'Surface/Default', 'Focus style', 'Text/Primary'],
+    ['Completed', 'Surface/Default', 'Borders and dividers/Strong', 'Text/Primary'],
+    ['Error', 'Surface/Default', 'Status/Error/border', 'Status/Error/text accent + Icon/error'],
+    ['Disable', 'Surface/Disabled', '—', 'Text/Disabled'],
+    ['Etiqueta', '—', '—', 'Text/Secondary'],
+  ]}
+/>
+
+### Propiedades del componente en Figma
+
+<DocTable
+  caption="Propiedades de Figma y props de código"
+  columns={['Propiedad', 'Tipo', 'Valores', 'Uso', 'En código']}
+  rows={[
+    ['Label', 'Texto', '«Label»', 'Nombre visible del campo.', <code>label</code>],
+    ['Placeholder', 'Texto', '«Input text»', 'Ejemplo de formato o valor introducido.', <><code>placeholder</code> · <code>value</code></>],
+    ['Help text', 'Texto', '«Help text»', 'Instrucciones o mensaje de error.', <code>helpText</code>],
+    ['Size', 'Variante', 'S · M', 'Altura 40px o 48px.', <code>size</code>],
+    ['State', 'Variante', 'Default · Focus · Completed · Error · Disable', 'Estado visual del campo.', <><code>:focus-visible</code>, valor, <code>invalid</code>, <code>disabled</code></>],
+    ['With help text', 'Variante', 'Yes · No', 'Muestra u oculta el texto de ayuda.', <code>withHelpText</code>],
+  ]}
+/>
+
+## Guías de accesibilidad
+
+**Etiqueta e instrucciones (1.3.1 · 3.3.2):**
+
+- Usa `<label for>` visible asociada al `<input>` (el componente lo hace solo). El placeholder no sustituye a la etiqueta: desaparece al escribir.
+- El texto de ayuda se asocia con `aria-describedby`.
+
+**Errores (3.3.1 · 3.3.3 · 1.4.1):**
+
+- En error: `aria-invalid="true"` y el mensaje se enlaza por `aria-describedby`.
+- El error se comunica con borde de 2px, Icon / Error y texto simple y claro, no solo con el color rojo.
+- El mensaje explica cómo corregirlo. Al validar, el foco vuelve al campo o se anuncia con `role="alert"`.
+
+**Contraste (1.4.3 · 1.4.11):**
+
+- Etiqueta y placeholder #767676 sobre blanco: 4,5:1 (AA).
+- Borde Interactive #767676: 4,5:1, por encima del 3:1 exigido para componentes.
+- El estado Disable está exento, pero su texto es difícil de leer: evita deshabilitar si puedes explicar por qué no se puede usar.
+
+**Foco y tamaño (2.4.7 · 2.5.8):**
+
+- Doble anillo de foco (negro + blanco) visible sobre cualquier fondo.
+- Altura mínima de 40px en S y 48px en M.
+
+<Canvas of={TextFieldStories.CodigoPromocional} />
+
+## Do's y Don'ts
+
+<DosAndDonts
+  intro={{ do: 'Guía de recomendaciones para el uso del componente TextField:', dont: 'Evita estos errores comunes cuando usas el componente TextField:' }}
+  dos={[
+    { text: <><strong>Etiqueta siempre visible:</strong> mantén la etiqueta encima del campo y usa el placeholder solo como ejemplo de formato.</> },
+    { text: <><strong>Errores que ayudan a corregir:</strong> indica qué ha fallado y qué hacer, junto al campo afectado.</>, example: <TextField label="Código del ejemplo" defaultValue="TEATRO" invalid helpText="El código no es válido. Revísalo e inténtalo de nuevo." /> },
+  ]}
+  donts={[
+    { text: <><strong>No usar el placeholder como etiqueta:</strong> al escribir desaparece y la persona pierde el contexto del campo; además, muchos lectores no lo anuncian como nombre.</> },
+    { text: <><strong>No indicar el error solo con color:</strong> un borde rojo sin mensaje no explica el problema ni es perceptible para todas las personas.</> },
+  ]}
+/>
+
+## 📋 Criterios de aceptación (QA)
+
+<Acceptance
+  groups={[
+    { title: 'Estructura y semántica', items: [
+      ['Etiqueta asociada', 'Al hacer clic en la etiqueta el foco pasa al campo; el lector anuncia «Código, editar texto».'],
+      ['Ayuda asociada', 'El texto de ayuda se anuncia tras el nombre del campo (aria-describedby).'],
+    ] },
+    { title: 'Estados y errores', items: [
+      ['Estados visuales', 'Cada estado aplica los tokens de la tabla; el foco muestra el doble anillo.'],
+      ['Error accesible', 'Con un código incorrecto el campo tiene aria-invalid="true", muestra icono + mensaje y el lector lo anuncia.'],
+      ['Corrección', 'Al corregir el valor y validar, desaparecen el borde de error y aria-invalid.'],
+    ] },
+    { title: 'Teclado', items: [
+      ['Navegación', 'El campo se alcanza con Tab en el orden visual y la tecla Enter envía el formulario (Validar).'],
+    ] },
+    { title: 'Reflujo y texto', items: [
+      ['Zoom al 200 % y 320px', 'El campo ocupa el ancho disponible; la etiqueta y la ayuda pasan a varias líneas sin cortarse.'],
+      ['Espaciado de texto (1.4.12)', 'Al aumentar interlineado y espaciado, el valor introducido sigue visible dentro del campo.'],
+    ] },
+  ]}
+/>

@@ -1,0 +1,305 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ButtonStories from './Button.stories';
+import { Button } from './Button';
+import { TokenTable, DocTable, Example, Anatomy, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+import { A11yNote } from '../../docs/blocks/blocks';
+
+<Meta of={ButtonStories} />
+
+# Button
+
+Los botones comunican acciones que los usuarios pueden realizar. Se ubican en puntos clave de la interfaz como formularios, diálogos, modales y tarjetas para guiar el flujo principal o secundario de la aplicación.
+
+Es importante distinguir semánticamente si se trata de un **botón** (para acciones en la misma pantalla) o de un **enlace** (únicamente cuando navegue a una URL distinta o a un enlace externo).
+
+<Canvas of={ButtonStories.Primary} />
+<Controls of={ButtonStories.Primary} />
+
+## Anatomía
+
+Cada instancia del componente admite tres configuraciones visuales de contenido dentro de todos sus tamaños y jerarquías:
+
+<Example caption="Solo texto · Icono a la izquierda + texto · Solo icono">
+  <Button>Seleccionar butacas</Button>
+  <Button type="Icon + text" icon="Ticket">Seleccionar butacas</Button>
+  <Button type="Icon" icon="Cart" aria-label="Ver carrito" />
+</Example>
+
+- **Solo texto** (`type="Text"`): etiqueta textual concisa que describe la acción.
+- **Icono a la izquierda + texto** (`type="Icon + text"`): icono de refuerzo visual acompañado de la etiqueta.
+- **Solo icono** (`type="Icon"`): botón cuadrado utilizado para acciones universales o espacios reducidos (**requiere `aria-label` obligatorio**).
+
+<Anatomy parts={['Contenedor', 'Icono izquierdo (opcional)', 'Texto etiqueta']}>
+  <Button type="Icon + text" icon="Ticket">Seleccionar butacas</Button>
+</Anatomy>
+
+## Variantes y superficies
+
+El sistema contempla tres niveles de énfasis visual y dos contextos de superficie (On light y On dark) en dos de los niveles.
+
+<Example caption="1 Primario, 2 Secundario y 3 Ghost">
+  <Button variant="Primary">Primario</Button>
+  <Button variant="Secondary">Secundario</Button>
+  <Button variant="Ghost">Ghost</Button>
+</Example>
+
+### Primario
+
+**Uso:** acción principal o de mayor jerarquía en la pantalla (ej. Guardar, Comprar, Continuar). Debe haber idealmente un único botón Primario por vista o sección.
+
+**Características:** fondo en color de marca. Texto en blanco, con buen contraste.
+
+### Secundario
+
+**Uso:** acciones secundarias o alternativas a la acción principal (ej. Cancelar, Editar, Volver).
+
+**Superficies:** *On light*: contenedor con borde visible y fondo claro/transparente. *On dark*: contenedor adaptado para fondos oscuros con borde y texto en alto contraste.
+
+<Example>
+  <Button variant="Secondary">On light</Button>
+</Example>
+<Example surface="dark">
+  <Button variant="Secondary" background="On dark">On dark</Button>
+</Example>
+
+### Ghost
+
+**Uso:** acciones de baja jerarquía, utilidades dentro de barras de herramientas o acciones repetitivas en tablas y listas.
+
+**Superficies:** *On light*: contenedor sin borde visible y fondo claro/transparente. *On dark*: contenedor adaptado para fondos oscuros sin borde y texto en alto contraste.
+
+<Example>
+  <Button variant="Ghost">On light</Button>
+</Example>
+<Example surface="dark">
+  <Button variant="Ghost" background="On dark">On dark</Button>
+</Example>
+
+## Tamaños
+
+El sistema contempla tres tallas para los tres niveles de énfasis visual.
+
+<Canvas of={ButtonStories.Tamaños} />
+
+<DocTable
+  caption="Tallas del botón"
+  columns={['Talla', 'Uso', 'Alto', 'Texto', 'Icono', 'Padding horizontal', 'Padding vertical', 'Separación icono-texto', 'Radio']}
+  rows={[
+    ['L', 'Páginas de aterrizaje (landing), acciones principales en móvil o formularios destacados.', <code>--spacing-48</code>, 'Text / S / Bold 16/24', '24px', <><code>--spacing-24</code> (Ghost: <code>--spacing-16</code>; solo icono: <code>--spacing-12</code>)</>, <code>--spacing-4</code>, <code>--spacing-8</code>, <code>--border-radius-lg</code>],
+    ['M', 'Tamaño por defecto para la mayoría de interfaces web, modales y formularios estándar.', <code>--spacing-40</code>, 'Text / S / Bold 16/24', '24px', <><code>--spacing-16</code> (solo icono: <code>--spacing-8</code>)</>, <code>--spacing-4</code>, <code>--spacing-8</code>, <code>--border-radius-lg</code>],
+    ['S', 'Espacios compactos como tablas de datos, tarjetas densas o barras de filtros.', <code>--spacing-32</code>, 'Text / XS / Bold 14/20', '16px', <code>--spacing-8</code>, <code>--spacing-4</code>, <code>--spacing-8</code>, <code>--border-radius-md</code>],
+  ]}
+/>
+
+## Estados interactivos
+
+El estado no es una propiedad en código: lo da el navegador con `:hover`, `:focus-visible`, `:active` y `disabled`. Estas historias fuerzan los estados para poder verlos:
+
+<Canvas of={ButtonStories.Hover} />
+<Canvas of={ButtonStories.Pressed} />
+<Canvas of={ButtonStories.Focus} />
+<Canvas of={ButtonStories.Disable} />
+
+### Primario
+
+<TokenTable
+  caption="Primario"
+  columns={['Estado', 'Background', 'Text', 'Icon', 'Border']}
+  rows={[
+    ['Default', 'Button/Primary/bg', 'Button/Primary/text', 'Icon/inverse', 'No lleva'],
+    ['Hover', 'Button/Primary/bg hover', 'Button/Primary/text', 'Icon/inverse', 'No lleva'],
+    ['Focused', 'Button/Primary/bg focus', 'Button/Primary/text', 'Icon/inverse', 'Focus style'],
+    ['Pressed', 'Button/Primary/bg pressed', 'Button/Primary/text', 'Icon/inverse', 'No lleva'],
+    ['Disabled', 'Surface/Disabled', 'Text/Disabled', 'Icon/subtle', 'No lleva'],
+  ]}
+/>
+
+### Secundario
+
+<TokenTable
+  caption="Secundario · On light"
+  columns={['Estado', 'Background', 'Text', 'Icon', 'Border']}
+  rows={[
+    ['Default', 'Button/Secondary/On light/bg', 'Button/Secondary/On light/text', 'Icon/default', 'Button/Secondary/On light/border'],
+    ['Hover', 'Button/Secondary/On light/bg hover', 'Button/Secondary/On light/text', 'Icon/default', 'Button/Secondary/On light/border'],
+    ['Focused', 'Button/Secondary/On light/bg focus', 'Button/Secondary/On light/text', 'Icon/default', 'Button/Secondary/On light/border + Focus style'],
+    ['Pressed', 'Button/Secondary/On light/bg pressed', 'Button/Secondary/On light/text', 'Icon/default', 'Button/Secondary/On light/border'],
+    ['Disabled', 'Surface/Disabled', 'Text/Disabled', 'Icon/subtle', 'No lleva'],
+  ]}
+/>
+
+<TokenTable
+  caption="Secundario · On dark"
+  columns={['Estado', 'Background', 'Text', 'Icon', 'Border']}
+  rows={[
+    ['Default', 'Button/Secondary/On dark/bg', 'Button/Secondary/On dark/text', 'Icon/inverse', 'Button/Secondary/On dark/border'],
+    ['Hover', 'Button/Secondary/On dark/bg hover', 'Button/Secondary/On dark/text', 'Icon/inverse', 'Button/Secondary/On dark/border'],
+    ['Focused', 'Button/Secondary/On dark/bg focus', 'Button/Secondary/On dark/text', 'Icon/inverse', 'Button/Secondary/On dark/border + Focus style'],
+    ['Pressed', 'Button/Secondary/On dark/bg pressed', 'Button/Secondary/On dark/text', 'Icon/inverse', 'Button/Secondary/On dark/border'],
+    ['Disabled', 'Surface/Disabled', 'Text/Disabled', 'Icon/subtle', 'No lleva'],
+  ]}
+/>
+
+<Canvas of={ButtonStories.HoverOnDark} />
+
+### Ghost
+
+<TokenTable
+  caption="Ghost · On light"
+  columns={['Estado', 'Background', 'Text', 'Icon', 'Border']}
+  rows={[
+    ['Default', 'Button/Ghost/On light/bg', 'Button/Ghost/On light/text', 'Icon/default', 'No lleva'],
+    ['Hover', 'Button/Ghost/On light/bg hover', 'Button/Ghost/On light/text', 'Icon/default', 'No lleva'],
+    ['Focused', 'Button/Ghost/On light/bg focus', 'Button/Ghost/On light/text', 'Icon/default', 'Focus style'],
+    ['Pressed', 'Button/Ghost/On light/bg pressed', 'Button/Ghost/On light/text', 'Icon/default', 'No lleva'],
+    ['Disabled', 'Button/Ghost/On light/bg', 'Text/Disabled', 'Icon/subtle', 'No lleva'],
+  ]}
+/>
+
+<TokenTable
+  caption="Ghost · On dark"
+  columns={['Estado', 'Background', 'Text', 'Icon', 'Border']}
+  rows={[
+    ['Default', 'Button/Ghost/On dark/bg', 'Button/Ghost/On dark/text', 'Icon/inverse', 'No lleva'],
+    ['Hover', 'Button/Ghost/On dark/bg hover', 'Button/Ghost/On dark/text', 'Icon/inverse', 'No lleva'],
+    ['Focused', 'Button/Ghost/On dark/bg focus', 'Button/Ghost/On dark/text', 'Icon/inverse', 'Focus style'],
+    ['Pressed', 'Button/Ghost/On dark/bg pressed', 'Button/Ghost/On dark/text', 'Icon/inverse', 'No lleva'],
+    ['Disabled', 'Button/Ghost/On dark/bg', 'Text/Disabled', 'Icon/subtle', 'No lleva'],
+  ]}
+/>
+
+En **Focused**, «Focus style» es el efecto de foco general: ver [Fundamentos / Foco](?path=/docs/fundamentos-foco--docs).
+
+## Guías de accesibilidad
+
+- **Semántica HTML:** utilizar siempre la etiqueta nativa `<button>` para acciones en la misma pantalla y `<a>` (con aspecto de botón) únicamente cuando navegue a una URL distinta o a un enlace externo.
+- **Nombre accesible:** se respetará siempre el texto que lleve el botón y, si no lleva (botón solo icono), se le dará mediante `aria-label`.
+- **Icono:** si lleva, se marcará como decorativo (`aria-hidden="true"`; el componente lo hace solo).
+- **Tamaño mínimo:** las 3 tallas y sus diferentes versiones cumplen con el mínimo de 24 × 24px en AA. Por buena práctica, en móvil asegurar que el área mínima mida 44px (espacio alrededor).
+- **Teclado:** debe ser alcanzable con Tab y activarse tanto con Enter como con Espacio si es un botón (`<button>`) y activarse solo con Enter si es un enlace (`<a>`).
+
+<Canvas of={ButtonStories.SoloIcono} />
+
+## Do's y Don'ts
+
+<DosAndDonts
+  intro={{ do: 'Guía de recomendaciones para el uso del componente Button:', dont: 'Evita estos errores comunes cuando usas el componente Button:' }}
+  dos={[
+    { text: <>Usa el botón Primario para la acción principal de la página o del flujo. Ejemplo: «Seleccionar butacas», «Ir al pago».</>, example: <Button>Ir al pago</Button> },
+    { text: <>Mantén el texto corto y claro y que indique una acción. Ejemplo: utiliza «Guardar» en lugar de «Pulsa para guardar tus datos».</>, example: <Button variant="Secondary">Guardar</Button> },
+    { text: <>Utiliza iconos que se entiendan fácilmente. Ejemplo: el icono «papelera» significa que va a eliminar algo.</>, example: <Button type="Icon + text" icon="Delete">Eliminar</Button> },
+  ]}
+  donts={[
+    { text: 'No coloques más de un botón Primario dentro de un mismo grupo de acciones. Esto crea confusión sobre cuál es la acción principal.', example: <><Button>Guardar</Button><Button>Continuar</Button></> },
+    { text: 'No uses textos largos, ni a dos líneas.', example: <Button variant="Secondary">Pulsa para guardar tus datos</Button> },
+    { text: 'No uses Ghost para acciones críticas o destructivas. Esto puede confundir a la persona usuaria.', example: <Button variant="Ghost" type="Icon + text" icon="Delete">Eliminar compra</Button> },
+  ]}
+/>
+
+## Combinaciones y grupos de botones
+
+Cuando varios botones aparecen agrupados en una misma sección, barra de herramientas, formulario o ventana modal, deben seguir reglas de jerarquía, espaciado y alineación para evitar la competencia visual y guiar al usuario hacia la acción esperada.
+
+### Reglas de jerarquía y combinación
+
+- **Unicidad de la acción principal:** nunca debe haber más de un botón Primario dentro de un mismo grupo o contenedor funcional. Si existen múltiples acciones con igual peso (por ejemplo, filtros o herramientas de edición), todas deben emplear la variante Secundario o Ghost.
+- **Combinaciones permitidas:**
+  - Acción principal + acción secundaria: Primario + Secundario (ej. Guardar cambios + Cancelar).
+  - Acción principal + acción secundaria + acción terciaria: Primario + Secundario + Ghost (ej. Aceptar + Cancelar + Personalizar).
+  - Múltiples acciones equivalentes: Secundario + Secundario o Ghost + Ghost (ej. Exportar CSV + Exportar PDF).
+- **Coherencia de tamaño:** todos los botones que formen parte de un mismo grupo horizontal o vertical deben compartir exactamente el mismo tamaño (L, M o S).
+
+<Example column>
+  <div role="group" aria-label="Guardar cambios" style={{ display: 'flex', gap: 'var(--spacing-16)' }}>
+    <Button>Guardar cambios</Button>
+    <Button variant="Secondary">Cancelar</Button>
+  </div>
+  <div role="group" aria-label="Preferencias" style={{ display: 'flex', gap: 'var(--spacing-16)' }}>
+    <Button>Aceptar</Button>
+    <Button variant="Secondary">Cancelar</Button>
+    <Button variant="Ghost">Personalizar</Button>
+  </div>
+  <div role="group" aria-label="Exportar" style={{ display: 'flex', gap: 'var(--spacing-16)' }}>
+    <Button variant="Secondary">Exportar CSV</Button>
+    <Button variant="Secondary">Exportar PDF</Button>
+  </div>
+</Example>
+
+### Alineación y orden de lectura
+
+- **Modales, diálogos y drawers** — alineados a la derecha: Ghost → Secundario → Primario (la acción principal se sitúa en el extremo derecho para facilitar el cierre del flujo).
+- **Formularios en página** — alineados a la izquierda: Primario → Secundario → Ghost (siguen el eje de lectura natural de los campos del formulario).
+- **Barras de herramientas** — distribuidos según sección. Agrupados por afinidad funcional usando variantes Ghost o Secundario. Pueden ir en vertical (ejemplo: + y − del plano).
+
+<Example column>
+  <div role="group" aria-label="Acciones del diálogo" style={{ display: 'flex', gap: 'var(--spacing-16)', justifyContent: 'flex-end' }}>
+    <Button variant="Ghost">Personalizar</Button>
+    <Button variant="Secondary">Cancelar</Button>
+    <Button>Aceptar</Button>
+  </div>
+  <div role="group" aria-label="Acciones del formulario" style={{ display: 'flex', gap: 'var(--spacing-16)' }}>
+    <Button>Aceptar</Button>
+    <Button variant="Secondary">Cancelar</Button>
+    <Button variant="Ghost">Personalizar</Button>
+  </div>
+  <div role="group" aria-label="Acciones del plano" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-8)', alignItems: 'flex-start' }}>
+    <Button variant="Secondary" size="M" type="Icon" icon="Add" aria-label="Ampliar plano" />
+    <Button variant="Secondary" size="M" type="Icon" icon="Remove" aria-label="Reducir plano" />
+  </div>
+</Example>
+
+### Espaciado
+
+<DocTable
+  caption="Separación entre botones"
+  columns={['Caso', 'Separación', 'Token']}
+  rows={[
+    ['Horizontal, talla L', '16px', <code>--spacing-16</code>],
+    ['Horizontal, talla M', '12px', <code>--spacing-12</code>],
+    ['Horizontal, talla S', '8px', <code>--spacing-8</code>],
+    ['Vertical, en móvil', '12px', <code>--spacing-12</code>],
+    ['Controles + y − del plano (excepción en desktop por afinidad funcional)', '8px', <code>--spacing-8</code>],
+    ['Entre el grupo de controles y el botón de pantalla completa', '16px', <code>--spacing-16</code>],
+  ]}
+/>
+
+<Canvas of={ButtonStories.Grupo} />
+
+### Accesibilidad de los grupos
+
+- **Orden de foco:** el foco del teclado debe recorrer los botones exactamente en el mismo orden visual en el que aparecen en pantalla (de izquierda a derecha y de arriba a abajo).
+- **Prevención de errores en acciones destructivas:** si un grupo contiene una acción irreversible junto a una acción segura (ej. Eliminar + Cancelar), la acción segura debe ser la que reciba el foco por defecto o situarse como opción Primaria / destacada para evitar activaciones accidentales.
+- **Contenedor semántico:** cuando los botones representen un conjunto de acciones relacionadas dentro de una barra o diálogo, deben agruparse en un contenedor con `role="group"` y un `aria-label` descriptivo (ej. `aria-label="Acciones del plano"`).
+
+<A11yNote title="Propiedad Type en código">
+  `Type` de Figma es la prop `type` del componente (`Text`, `Icon + text`, `Icon`). El atributo `type` del `<button>` nativo se pasa con `htmlType` (`button` por defecto, `submit` en formularios).
+</A11yNote>
+
+## 📋 Criterios de aceptación (QA)
+
+<Acceptance
+  groups={[
+    {
+      title: 'Estructura, tamaños y área táctil',
+      items: [
+        ['Tamaño mínimo de objetivo táctil', 'Dado un botón en su talla más pequeña (S), que mide 32px de alto, o en configuración solo icono 32 × 32px, cuando se inspecciona su caja interactiva en el DOM, el área clicable debe ser de al menos 32 × 32px CSS (asegurar que el área mínima mida 44px en móvil como buena práctica).'],
+        ['Reflujo y zoom al 200 %', 'Cuando el usuario amplía el zoom del navegador al 200 % o activa el espaciado de texto personalizado, la etiqueta del botón no debe cortarse, solaparse con el icono ni desbordar su contenedor.'],
+      ],
+    },
+    {
+      title: 'Navegación por teclado e interacción',
+      items: [
+        ['Semántica nativa', 'Marcar adecuadamente si el componente es un elemento <button> nativo o <a> (únicamente cuando navegue a una URL distinta o a un enlace externo). Botón: se activa con Intro (Enter) y con la barra espaciadora. Enlace (<a> con href): se activa con Intro; con la barra espaciadora el navegador suele desplazar la página en lugar de activarlo.'],
+        ['Indicador de foco visible', 'Cuando el botón recibe foco por teclado (:focus-visible), debe mostrar el doble anillo de foco (Focus ring outer + Focus ring inner) con un contraste ≥ 3:1 tanto sobre superficies claras (On light) como oscuras (On dark).'],
+        ['Estado deshabilitado', 'Cuando un botón está deshabilitado, no debe disparar acciones al hacer clic ni al pulsar Enter/Espacio.'],
+      ],
+    },
+    {
+      title: 'Lectores de pantalla',
+      items: [
+        ['Botón con texto', 'El lector de pantalla debe anunciar el texto visible como nombre accesible y el rol «botón» (ej. «Continuar con la compra, botón»). El icono decorativo interno (<svg>) debe tener aria-hidden="true" y no ser anunciado.'],
+        ['Botón solo icono', 'El botón debe contar obligatoriamente con un aria-label descriptivo de la acción (ej. «Cerrar ventana», «Ampliar mapa de butacas»), anunciando dicho texto junto al rol «botón» y ocultando el <svg> interno.'],
+      ],
+    },
+  ]}
+/>

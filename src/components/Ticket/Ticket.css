@@ -1,0 +1,50 @@
+/* Ticket: Figma «Ticket». Ancho del contenedor (448px en el panel de resumen). */
+.ticket {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  box-sizing: border-box;
+  padding: var(--spacing-12) var(--spacing-16);
+  border: var(--border-width-thin) solid var(--borders-and-dividers-default);
+  border-radius: var(--border-radius-lg);
+  background: var(--surface-default);
+  color: var(--text-primary);
+  font-family: var(--font-family-roboto);
+  font-size: var(--text-xs-regular-fontsize);
+  line-height: var(--text-xs-regular-lineheight);
+  font-weight: var(--text-xs-regular-fontweight);
+  list-style: none;
+}
+
+.ticket strong { font-weight: var(--text-xs-bold-fontweight); }
+
+.ticket__main { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-4); }
+.ticket__info { display: flex; flex-direction: column; gap: var(--spacing-6); min-width: 0; }
+.ticket__info p { margin: 0; }
+
+.ticket__zone { display: flex; align-items: center; gap: var(--spacing-8); font-weight: var(--text-xs-bold-fontweight); }
+
+/* Fila, asiento y tipo: pasan a varias líneas con zoom o en pantallas estrechas, sin truncarse */
+.ticket__location { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--spacing-12); }
+.ticket__field { display: inline-flex; gap: var(--spacing-4); }
+.ticket__divider {
+  align-self: center;
+  width: var(--border-width-thin);
+  height: var(--spacing-16);
+  background: var(--borders-and-dividers-default);
+}
+
+.ticket__delete { flex: none; }
+
+.ticket__price {
+  margin: 0;
+  text-align: end;
+  font-size: var(--text-xs-bold-fontsize);
+  line-height: var(--text-xs-bold-lineheight);
+  font-weight: var(--text-xs-bold-fontweight);
+}
+
+@media (forced-colors: active) {
+  .ticket { border-color: CanvasText; }
+  .ticket__divider { background: CanvasText; }
+}

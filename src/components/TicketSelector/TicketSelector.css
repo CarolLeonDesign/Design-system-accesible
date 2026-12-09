@@ -1,0 +1,75 @@
+/* TicketSelector: Figma «TicketSelector» (Selected × State). Ancho de su columna (416px). */
+.ticket-selector {
+  /* Grosor y color del borde según el estado; el padding compensa para que el contenido no se mueva */
+  --ticket-selector-border-width: var(--border-width-thin);
+  --ticket-selector-border: var(--borders-and-dividers-interactive);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: calc(var(--spacing-12) + var(--border-width-medium) - var(--ticket-selector-border-width))
+    calc(var(--spacing-16) + var(--border-width-medium) - var(--ticket-selector-border-width));
+  border: var(--ticket-selector-border-width) solid var(--ticket-selector-border);
+  border-radius: var(--border-radius-lg);
+  background: var(--surface-default);
+  color: var(--text-primary);
+  font-family: var(--font-family-roboto);
+  text-align: start;
+  cursor: pointer;
+}
+
+.ticket-selector__zone {
+  font-size: var(--text-s-bold-fontsize);
+  line-height: var(--text-s-bold-lineheight);
+  font-weight: var(--text-s-bold-fontweight);
+}
+
+.ticket-selector__prices {
+  font-size: var(--heading-m-fontsize);
+  line-height: var(--heading-m-lineheight);
+  font-weight: var(--heading-m-fontweight);
+}
+
+.ticket-selector__availability {
+  color: var(--status-info-text-accent);
+  font-size: var(--disclaimer-bold-italic-fontsize);
+  line-height: var(--disclaimer-bold-italic-lineheight);
+  font-weight: var(--disclaimer-bold-italic-fontweight);
+  font-style: italic;
+}
+
+/* Hover sin seleccionar: el borde pasa a 2px */
+.ticket-selector:hover { --ticket-selector-border-width: var(--border-width-medium); }
+
+/* Seleccionada (y Pressed): borde Accent de 2px */
+.ticket-selector--selected {
+  --ticket-selector-border-width: var(--border-width-medium);
+  --ticket-selector-border: var(--borders-and-dividers-accent);
+}
+.ticket-selector--selected:hover { --ticket-selector-border: var(--interaction-general-interaction-hover); }
+.ticket-selector--selected:active { --ticket-selector-border: var(--borders-and-dividers-accent); }
+
+/* Focus: doble anillo, distinto del borde de selección */
+.ticket-selector:focus-visible { outline: none; box-shadow: var(--focus-style); }
+
+/* Agotada (Disable): sin borde, Surface/Disabled y textos Text/Disabled */
+.ticket-selector--sold-out,
+.ticket-selector--sold-out:hover {
+  --ticket-selector-border: transparent;
+  --ticket-selector-border-width: var(--border-width-thin);
+  background: var(--surface-disabled);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+.ticket-selector--sold-out .ticket-selector__availability { color: var(--text-disabled); }
+
+@media (forced-colors: active) {
+  .ticket-selector { border-color: ButtonText; }
+  .ticket-selector--selected { border-color: Highlight; }
+  .ticket-selector:focus-visible { outline: var(--border-width-medium) solid Highlight; outline-offset: var(--spacing-2); }
+  .ticket-selector--sold-out { border-color: GrayText; color: GrayText; }
+}

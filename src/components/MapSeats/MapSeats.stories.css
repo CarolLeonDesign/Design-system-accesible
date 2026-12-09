@@ -1,0 +1,10 @@
+.map-seats-stories__flow { display: grid; justify-items: start; gap: var(--spacing-16); }
+.map-seats-stories__flow > .notification { justify-self: stretch; }
+.map-seats-stories__title {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-family-roboto);
+  font-size: var(--heading-m-fontsize);
+  line-height: var(--heading-m-lineheight);
+  font-weight: var(--heading-m-fontweight);
+}

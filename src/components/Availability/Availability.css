@@ -1,0 +1,38 @@
+/* Availability: Figma «Availability» (Type=Low | Moderate). 10 × 10px. */
+.availability {
+  display: block;
+  width: calc(var(--spacing-8) + var(--spacing-2));
+  height: calc(var(--spacing-8) + var(--spacing-2));
+  overflow: visible;
+}
+
+.availability--low .availability__shape { fill: var(--status-error-dark); }
+
+/* Moderate: triángulo con borde blanco de 2px por fuera y esquinas en punta, como en Figma */
+.availability--moderate .availability__shape {
+  fill: var(--status-warning-dark);
+  stroke: var(--borders-and-dividers-inverse);
+  stroke-width: calc(2 * var(--border-width-medium));
+  stroke-linejoin: miter;
+  paint-order: stroke;
+}
+
+@media (forced-colors: active) {
+  .availability__shape { fill: CanvasText; stroke: Canvas; }
+}
+
+/* Leyenda */
+.availability-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-primary);
+  font-family: var(--font-family-roboto);
+  font-size: var(--disclaimer-regular-fontsize);
+  line-height: var(--disclaimer-regular-lineheight);
+  font-weight: var(--disclaimer-regular-fontweight);
+}
+.availability-legend__item { display: inline-flex; align-items: center; gap: var(--spacing-8); }
