@@ -1,0 +1,165 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as NavBarStories from './NavBar.stories';
+import { TokenTable, DocTable, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+import { A11yNote } from '../../docs/blocks/blocks';
+
+<Meta of={NavBarStories} />
+
+# NavBar
+
+El componente NavBar es la barra de navegación global del canal de venta: menú, logotipo con enlace a la cartelera, accesos secundarios y carrito.
+
+Aparece en la parte superior de todas las pantallas del proceso de compra. Incluye el subcomponente _Number, un contador que indica cuántas entradas hay en el carrito.
+
+<Canvas of={NavBarStories.ConEntradas} />
+<Controls of={NavBarStories.ConEntradas} />
+
+## Anatomía
+
+Cada instancia del componente consta de los siguientes elementos estructurales:
+
+1. **Contenedor:** barra de 64px de alto sobre Surface / Dark que ocupa todo el ancho de la ventana.
+2. **Botón menú:** Button / Ghost · Icon · L · On dark con Icon / Menu. Abre el menú principal.
+3. **Logotipo:** enlace a la cartelera de Teatro Lara (imagen con texto alternativo).
+4. **Accesos secundarios:** Button / Ghost · Icon + text · L · On dark: «Tarjeta regalo» y «Ayuda».
+5. **Divisor vertical:** separador decorativo de 2 × 40px entre los accesos y el carrito.
+6. **Botón carrito:** Button / Ghost · Icon · L · On dark con Icon / Cart.
+7. **Contador (_Number):** insignia de 18px con el número de entradas en el carrito. Solo en la variante With ticket(s) = Yes.
+
+**Subcomponente _Number:**
+
+- Círculo de 18px en Surface / Accent con borde blanco de 1px y número en Disclaimer / Bold blanco.
+- Se superpone a la esquina superior derecha del icono del carrito.
+
+## Variantes y estados
+
+NavBar tiene una propiedad de variante: With ticket(s) (`withTickets`), que muestra u oculta el contador del carrito.
+
+### Sin entradas (With ticket(s) = No)
+
+**Uso:** antes de añadir entradas o cuando el carrito está vacío. El carrito no muestra contador.
+
+<Canvas of={NavBarStories.SinEntradas} />
+
+### Con entradas (With ticket(s) = Yes)
+
+**Uso:** cuando hay al menos una entrada en el carrito. El subcomponente _Number muestra la cantidad (`ticketCount`).
+
+### Estados de los botones
+
+Todos los botones heredan los estados de [Button / Ghost · On dark · L](?path=/docs/componentes-button--docs).
+
+<Canvas of={NavBarStories.Hover} />
+
+## Espaciado y dimensiones
+
+La barra ocupa el 100 % del ancho (1440px en escritorio) con una altura fija de 64px.
+
+<DocTable
+  caption="Medidas de NavBar"
+  columns={['Elemento', 'Valor', 'Token']}
+  rows={[
+    ['Altura', '64px', <code>--spacing-64</code>],
+    ['Padding horizontal', '16px', <code>--spacing-16</code>],
+    ['Gap entre botones', '8px', <code>--spacing-8</code>],
+    ['Gap menú – logotipo', '8px', <code>--spacing-8</code>],
+    ['Botones', '48 × 48px', 'Button · Size L'],
+    ['Divisor', '2 × 40px', <><code>--border-width-medium</code> × <code>--spacing-40</code></>],
+    ['_Number', '18 × 18px, radio completo, borde 1px', <><code>--border-radius-full</code> · <code>--border-width-thin</code></>],
+  ]}
+/>
+
+## Tokens y propiedades
+
+Tokens semánticos aplicados a la barra y al subcomponente _Number.
+
+<TokenTable
+  caption="Tokens de NavBar"
+  columns={['Elemento', 'Background', 'Border', 'Texto / Icono']}
+  rows={[
+    ['Contenedor', 'Surface/Dark', '—', '—'],
+    ['Botones · Default', 'Button/Ghost/On dark/bg', '—', 'Button/Ghost/On dark/text + Icon/inverse'],
+    ['Botones · Hover', 'Button/Ghost/On dark/bg hover', '—', 'Button/Ghost/On dark/text + Icon/inverse'],
+    ['Botones · Focus', 'Button/Ghost/On dark/bg focus', 'Focus style', 'Button/Ghost/On dark/text + Icon/inverse'],
+    ['Divisor vertical', '—', 'Borders and dividers/Default', '—'],
+    ['_Number', 'Surface/Accent', 'Borders and dividers/Inverse', 'Text/Inverse'],
+  ]}
+/>
+
+### Propiedades del componente en Figma
+
+<DocTable
+  caption="Propiedades de Figma y props de código"
+  columns={['Propiedad', 'Tipo', 'Valores', 'Uso', 'En código']}
+  rows={[
+    ['With ticket(s)', 'Variante', 'No · Yes', 'Muestra el contador _Number en el carrito.', <><code>withTickets</code> + <code>ticketCount</code></>],
+  ]}
+/>
+
+## Guías de accesibilidad
+
+**Regiones y salto (1.3.1 · 2.4.1):**
+
+- La barra es el `<header>` (banner) y contiene `<nav aria-label="Principal">`.
+- El primer elemento enfocable es un enlace «Saltar al contenido principal», visible al recibir el foco (apunta a `#contenido-principal`; cámbialo con `mainId`).
+
+**Nombres accesibles (1.1.1 · 2.4.4 · 4.1.2):**
+
+- Logotipo: enlace con `alt="Teatro Lara. Ir a inicio"`.
+- Menú: `<button aria-label="Abrir menú" aria-expanded aria-controls="menu-principal">` (`aria-controls` se añade cuando el menú está abierto, porque solo entonces existe).
+- Botones de solo icono con `aria-label`; los iconos con `aria-hidden="true"`.
+
+**Contador del carrito (1.4.1 · 4.1.3):**
+
+- El número forma parte del nombre: «Carrito, 1 entrada»; _Number lleva `aria-hidden="true"`.
+- Al añadir o quitar entradas se anuncia el cambio en `role="status"` (lo hace quien usa la barra).
+- Contraste: número blanco sobre Surface / Accent ≈ 4,9:1; la insignia sobre negro ≈ 4,2:1 y además lleva borde blanco.
+
+**Consistencia, tamaño y reflujo (3.2.3 · 2.5.8 · 1.4.10):**
+
+- Mismo orden y posición en todas las páginas.
+- Botones de 48 × 48px y foco visible sobre fondo oscuro (texto blanco sobre negro 21:1).
+- En pantallas estrechas, «Tarjeta regalo» y «Ayuda» pasan al menú o a botones de icono con nombre accesible.
+
+<A11yNote title="Pendiente en código">
+  La barra ya se adapta al ancho (los grupos pasan a otra línea), pero mover «Tarjeta regalo» y «Ayuda» al menú en pantallas estrechas depende del menú principal, que todavía no es un componente de Figma.
+</A11yNote>
+
+<Canvas of={NavBarStories.OrdenDeFoco} />
+
+## Do's y Don'ts
+
+<DosAndDonts
+  intro={{ do: 'Guía de recomendaciones para el uso del componente NavBar:', dont: 'Evita estos errores comunes cuando usas el componente NavBar:' }}
+  dos={[
+    { text: <><strong>Navegación consistente:</strong> mantén los mismos elementos, en el mismo orden, en todas las pantallas del proceso de compra.</> },
+    { text: <><strong>Etiquetas de texto en escritorio:</strong> acompaña los accesos secundarios con texto visible para que su función sea evidente.</> },
+  ]}
+  donts={[
+    { text: <><strong>No mostrar el contador sin número:</strong> un punto rojo sin cifra no indica cuántas entradas hay ni se puede anunciar.</> },
+    { text: <><strong>No eliminar las etiquetas en escritorio:</strong> iconos solos como «regalo» o «ayuda» son ambiguos si hay espacio para el texto.</> },
+  ]}
+/>
+
+## 📋 Criterios de aceptación (QA)
+
+<Acceptance
+  groups={[
+    { title: 'Estructura y variantes', items: [
+      ['Renderizado', 'La barra muestra menú, logotipo, accesos secundarios, divisor y carrito; con entradas aparece _Number con la cantidad correcta.'],
+      ['Regiones', 'La barra se expone como banner y la navegación como nav «Principal».'],
+    ] },
+    { title: 'Teclado', items: [
+      ['Orden de foco', 'Saltar al contenido → Menú → Logotipo → Tarjeta regalo → Ayuda → Carrito.'],
+      ['Foco visible', 'Cada botón muestra el doble anillo de foco sobre el fondo oscuro.'],
+      ['Menú', 'Enter/Espacio abren el menú, aria-expanded cambia a "true" y Escape lo cierra devolviendo el foco al botón.'],
+    ] },
+    { title: 'Lectores de pantalla', items: [
+      ['Nombres', 'Logotipo anunciado como «Teatro Lara. Ir a inicio, enlace»; carrito como «Carrito, 1 entrada, botón».'],
+      ['Cambios del carrito', 'Al añadir una entrada se anuncia la nueva cantidad sin mover el foco.'],
+    ] },
+    { title: 'Reflujo', items: [
+      ['320px y zoom al 200 %', 'Ningún elemento se superpone ni se corta; los accesos secundarios se reubican en el menú.'],
+    ] },
+  ]}
+/>

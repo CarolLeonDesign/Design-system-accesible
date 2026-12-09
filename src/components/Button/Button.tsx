@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
 import { Icon, type IconName } from '../Icon/Icon';
 import './Button.css';
 
@@ -23,6 +23,8 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   htmlType?: 'button' | 'submit' | 'reset';
   /** Texto del botón. Corto y que indique la acción. */
   children?: ReactNode;
+  /** Referencia al `<button>`, por ejemplo para devolverle el foco. */
+  ref?: Ref<HTMLButtonElement>;
 }
 
 /**

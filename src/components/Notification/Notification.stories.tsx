@@ -1,0 +1,111 @@
+import { useRef, useState } from 'react';
+import preview from '../../../.storybook/preview';
+import { expect, fn } from 'storybook/test';
+import { Notification } from './Notification';
+import { Button } from '../Button/Button';
+import './Notification.stories.css';
+
+const meta = preview.meta({
+  component: Notification,
+  decorators: [(Story) => <div className="notification-stories__frame"><Story /></div>],
+  args: { onDismiss: fn() },
+});
+
+/** Información general o avisos neutros. `role="status"`. */
+export const Info = meta.story({
+  args: { type: 'Info', children: 'Puedes cambiar tus butacas hasta que confirmes la compra.' },
+  play: async ({ canvas }) => {
+    const status = canvas.getByRole('status');
+    await expect(status).toHaveTextContent('Información: Puedes cambiar tus butacas');
+  },
+});
+
+/** Advertencias preventivas. */
+export const Warning = meta.story({
+  args: { type: 'Warning', children: 'Las butacas seleccionadas no son contiguas.' },
+});
+
+/** Errores críticos. `role="alert"`: interrumpe al lector de pantalla. */
+export const ErrorState = meta.story({
+  name: 'Error',
+  args: { type: 'Error', children: 'No se ha podido completar el pago. Revisa los datos de la tarjeta.' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('alert')).toHaveTextContent('Error: No se ha podido completar el pago');
+  },
+});
+
+/** Confirmación positiva. */
+export const Success = meta.story({
+  args: { type: 'Success', children: 'Código promocional aplicado.' },
+});
+
+/** `Dismissible=Yes`: botón de cierre Ghost · Icon · S, con nombre accesible. */
+export const Descartable = meta.story({
+  args: { type: 'Warning', dismissible: 'Yes', dismissLabel: 'Cerrar aviso de butacas no contiguas', children: 'Las butacas seleccionadas no son contiguas.' },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Cerrar aviso de butacas no contiguas' }));
+    await expect(args.onDismiss).toHaveBeenCalledTimes(1);
+  },
+});
+
+/** Mensaje largo: el texto pasa a varias líneas sin solaparse con el icono ni el botón. */
+export const MensajeLargo = meta.story({
+  name: 'Mensaje largo',
+  args: {
+    type: 'Info',
+    dismissible: 'Yes',
+    children: 'Las entradas de movilidad reducida incluyen una plaza para acompañante. Si necesitas más plazas, contacta con la taquilla antes de completar la compra.',
+  },
+});
+
+/** Varias a la vez: orden de criticidad (Error → Warning → Info → Success), 8px entre ellas y 3 como máximo. */
+export const Apiladas = meta.story({
+  render: () => (
+    <div className="notification-stories__stack">
+      <Notification type="Error">El tiempo de compra está a punto de terminar.</Notification>
+      <Notification type="Warning">Las butacas seleccionadas no son contiguas.</Notification>
+      <Notification type="Info">Puedes cambiar tus butacas hasta que confirmes la compra.</Notification>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('alert')).toBeVisible();
+    await expect(canvas.getAllByRole('status')).toHaveLength(2);
+  },
+});
+
+function DismissDemo() {
+  const [open, setOpen] = useState(true);
+  const after = useRef<HTMLButtonElement>(null);
+  return (
+    <div className="notification-stories__stack">
+      {open && (
+        <Notification
+          type="Warning"
+          dismissible="Yes"
+          dismissLabel="Cerrar aviso de butacas no contiguas"
+          onDismiss={() => {
+            setOpen(false);
+            after.current?.focus();
+          }}
+        >
+          Las butacas seleccionadas no son contiguas.
+        </Notification>
+      )}
+      <Button ref={after} variant="Primary">Continuar</Button>
+    </div>
+  );
+}
+
+/** Al cerrarla con teclado, el foco pasa al elemento siguiente y no se pierde en el `<body>`. */
+export const GestionDelFoco = meta.story({
+  parameters: { keepFocus: true },
+  name: 'Gestión del foco al cerrar',
+  render: () => <DismissDemo />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    await expect(canvas.getByRole('button', { name: 'Cerrar aviso de butacas no contiguas' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect(canvas.queryByRole('status')).not.toBeInTheDocument();
+    await expect(canvas.getByRole('button', { name: 'Continuar' })).toHaveFocus();
+  },
+});
