@@ -76,17 +76,17 @@ export const Teclado = meta.story({
   args: { zone: '2', state: 'Default' },
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.tab();
-    const first = canvas.getByRole('button', { name: 'Palco Entresuelo, Fila 6, Asiento 2, Tarifa A, 15 euros' });
+    const first = canvas.getByRole('button', { name: 'Palco Entresuelo, Fila 2, Asiento 12, Tarifa A, 15 euros' });
     await expect(first).toHaveFocus();
     await userEvent.keyboard('{ArrowRight}');
-    const second = canvas.getByRole('button', { name: 'Palco Entresuelo, Fila 6, Asiento 1, Tarifa C, 26 euros' });
+    const second = canvas.getByRole('button', { name: 'Palco Entresuelo, Fila 1, Asiento 11, Tarifa C, 26 euros' });
     await expect(second).toHaveFocus();
     await userEvent.keyboard(' ');
     await expect(second).toHaveAttribute('aria-pressed', 'true');
-    await expect(canvas.getByRole('status')).toHaveTextContent('Asiento 1, Fila 6 añadido. Total: 1 entrada');
+    await expect(canvas.getByRole('status')).toHaveTextContent('Asiento 11, Fila 1 añadido. Total: 1 entrada');
     await expect(args.onSelectionChange).toHaveBeenCalledTimes(1);
     await userEvent.keyboard('{ArrowDown}');
-    await expect(canvas.getByRole('button', { name: /Fila 5, Asiento 1/ })).toHaveFocus();
+    await expect(canvas.getByRole('button', { name: /Fila 1, Asiento 9/ })).toHaveFocus();
   },
 });
 
@@ -95,7 +95,7 @@ export const NoDisponible = meta.story({
   name: 'Butaca no disponible',
   args: { zone: '2', state: 'Various' },
   play: async ({ canvas, userEvent, args }) => {
-    const seat = canvas.getByRole('button', { name: 'Palco Entresuelo, Fila 6, Asiento 1, No disponible' });
+    const seat = canvas.getByRole('button', { name: 'Palco Entresuelo, Fila 1, Asiento 11, No disponible' });
     await expect(seat).toHaveAttribute('aria-disabled', 'true');
     await userEvent.click(seat);
     await expect(seat).toHaveAttribute('aria-pressed', 'false');

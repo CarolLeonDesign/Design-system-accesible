@@ -83,11 +83,12 @@ const zone1: RawSeat[] = zone1Rows.flatMap((r, i) =>
   })),
 );
 
-/* ---------- Zona 2: Palco Entresuelo (2 butacas por fila) ---------- */
+/* ---------- Zona 2: Palco Entresuelo (2 filas verticales de 6 butacas) ----------
+ * Fila 1: las 6 butacas C (columna de la derecha). Fila 2: las 6 butacas A (columna de la izquierda). */
 const zone2Ys = [0, 24, 64, 88, 128, 152];
-const zone2: RawSeat[] = zone2Ys.flatMap((y, i) => [
-  { x: 0, y, rate: 'A' as const, row: zone2Ys.length - i },
-  { x: 24, y, rate: 'C' as const, row: zone2Ys.length - i },
+const zone2: RawSeat[] = zone2Ys.flatMap((y) => [
+  { x: 0, y, rate: 'A' as const, row: 2 },
+  { x: 24, y, rate: 'C' as const, row: 1 },
 ]);
 
 /* ---------- Zona 3: Entresuelo (curva) ----------
@@ -155,7 +156,7 @@ export function getSeats(zone: MapZone, state: MapState): Seat[] {
   raw.forEach((s) => byRow.set(s.row, [...(byRow.get(s.row) ?? []), s]));
   byRow.forEach((seats) => {
     const side = (right: boolean) =>
-      seats.filter((s) => s.x + 12 > centre === right).sort((a, b) => (right ? a.x - b.x : b.x - a.x));
+      seats.filter((s) => s.x + 12 > centre === right).sort((a, b) => (right ? a.x - b.x : b.x - a.x) || b.y - a.y);
     side(true).forEach((s, i) => numbers.set(s, 2 * i + 1));
     side(false).forEach((s, i) => numbers.set(s, 2 * i + 2));
   });

@@ -53,9 +53,9 @@ function tooltipClass(seat: Seat, width: number, height: number) {
 
 /** Butaca más cercana en la dirección de la flecha. */
 function neighbour(seats: Seat[], from: Seat, key: string): Seat | undefined {
-  // Con `navRow` (zona 3) el plano son filas visuales: arriba/abajo cambian de fila y buscan la butaca de x más cercana
-  const rowOf = (s: Seat) => s.navRow ?? s.row;
-  const row = seats.filter((s) => rowOf(s) === rowOf(from)).sort((a, b) => a.x - b.x);
+  // Misma línea: con `navRow` (zona 3), la fila visual; si no, la misma altura
+  const sameLine = (s: Seat) => (from.navRow !== undefined ? s.navRow === from.navRow : s.y === from.y);
+  const row = seats.filter(sameLine).sort((a, b) => a.x - b.x);
   const i = row.indexOf(from);
   if (key === 'ArrowLeft') return row[i - 1];
   if (key === 'ArrowRight') return row[i + 1];
