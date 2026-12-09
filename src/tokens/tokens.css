@@ -1,47 +1,234 @@
 /*
- * Tokens del sistema de diseño.
- * Todos los componentes usan estas variables: cambia un valor aquí
- * y se actualiza en toda la librería.
- * Las parejas texto/fondo cumplen contraste AA (4.5:1) de WCAG 2.2.
+ * ARCHIVO GENERADO: no lo edites a mano.
+ * Origen: Figma "Proyecto - Curso weAAAre" (exportado 2026-12-09T11:21:16.418Z).
+ * Para actualizarlo: vuelve a exportar tokens/figma-variables.json y ejecuta `npm run tokens`.
  */
 :root {
-  /* Color · marca */
-  --ds-color-primary: #1f4fd8;        /* 6.4:1 sobre blanco */
-  --ds-color-primary-hover: #173ca8;
-  --ds-color-primary-subtle: #e8eefc;
-  --ds-color-on-primary: #ffffff;
+  /* Colores primitivos */
+  --primary-400: #701710;
+  --primary-300: #A32117;
+  --primary-200: #D52B1E;
+  --primary-100: #FF3324;
+  --primary-50: #FFD6D3;
+  --neutral-white: #FFFFFF;
+  --neutral-black: #000000;
+  --grey-100: #E8E8E8;
+  --grey-200: #C6C6C6;
+  --grey-300: #A0A0A0;
+  --grey-400: #767676;
+  --grey-500: #252525;
+  --seats-pink: #D53186;
+  --seats-blue: #22799B;
+  --seats-purple: #7145D6;
+  --seats-green: #577A27;
+  --status-info-dark: #006AC8;
+  --status-info-light: #D5F5FF;
+  --status-success-dark: #17884A;
+  --status-success-light: #DDFFD5;
+  --status-warning-dark: #BB8E17;
+  --status-warning-light: #FFF3D5;
+  --status-error-dark: #B60E01;
+  --status-error-light: #FFD5D5;
+  --grey-50: #F8F9FA;
+  --special-color-movilidad-reducida: #202072;
 
-  /* Color · neutros */
-  --ds-color-text: #1a1a1f;           /* 16.9:1 sobre blanco */
-  --ds-color-text-muted: #55555f;     /* 7.4:1 sobre blanco */
-  --ds-color-border: #8a8a96;         /* 3.4:1, suficiente para bordes (1.4.11) */
-  --ds-color-surface: #ffffff;
-  --ds-color-surface-alt: #f4f4f6;
+  /* Colores semanticos */
+  --surface-default: var(--neutral-white);
+  --surface-sunken: var(--grey-100);
+  --surface-disabled: var(--grey-200);
+  --text-primary: var(--grey-500);
+  --text-secondary: var(--grey-400);
+  --text-disabled: var(--grey-400);
+  --text-inverse: var(--neutral-white);
+  --interaction-focus-ring-outer: var(--neutral-black);
+  --interaction-focus-ring-inner: var(--neutral-white);
+  --interaction-general-interaction-hover: var(--primary-300);
+  --interaction-general-interaction-text-link: var(--primary-200);
+  --interaction-general-interaction-text-link-hover: var(--primary-300);
+  --button-primary-bg: var(--primary-200);
+  --button-primary-bg-hover: var(--primary-300);
+  --button-primary-bg-focus: var(--primary-200);
+  --button-primary-bg-pressed: var(--primary-200);
+  --button-primary-text: var(--neutral-white);
+  --button-secondary-on-light-bg: var(--neutral-white);
+  --button-secondary-on-light-bg-hover: var(--grey-100);
+  --button-secondary-on-light-bg-pressed: var(--neutral-white);
+  --button-secondary-on-light-bg-focus: var(--grey-200);
+  --button-secondary-on-light-text: var(--grey-500);
+  --button-secondary-on-light-border: var(--grey-500);
+  --button-secondary-on-dark-border: var(--neutral-white);
+  --button-secondary-on-dark-bg: transparent;
+  --button-secondary-on-dark-bg-hover: var(--grey-500);
+  --button-secondary-on-dark-bg-pressed: transparent;
+  --button-secondary-on-dark-bg-focus: var(--grey-400);
+  --button-secondary-on-dark-text: var(--neutral-white);
+  --button-ghost-on-light-bg-focus: var(--grey-200);
+  --button-ghost-on-light-bg-hover: var(--grey-100);
+  --button-ghost-on-light-bg-pressed: var(--neutral-white);
+  --button-ghost-on-light-text: var(--grey-500);
+  --button-ghost-on-light-bg: var(--neutral-white);
+  --status-error-bg: var(--neutral-white);
+  --status-error-text: var(--grey-500);
+  --status-error-border: var(--status-error-dark);
+  --status-warning-bg: var(--neutral-white);
+  --status-warning-text: var(--grey-500);
+  --status-warning-border: var(--status-warning-dark);
+  --status-success-bg: var(--neutral-white);
+  --status-success-text: var(--grey-500);
+  --status-success-border: var(--status-success-dark);
+  --status-info-bg: var(--neutral-white);
+  --status-info-text: var(--grey-500);
+  --status-info-border: var(--status-info-dark);
+  --borders-and-dividers-default: var(--grey-200);
+  --borders-and-dividers-subtle: var(--grey-100);
+  --borders-and-dividers-strong: var(--grey-500);
+  --seat-bg-selected: var(--grey-500);
+  --seat-bg-unavailable: var(--grey-400);
+  --seat-bg-available-price-1: var(--seats-purple);
+  --seat-bg-available-price-2: var(--seats-green);
+  --seat-bg-available-price-3: var(--seats-blue);
+  --seat-bg-available-price-4: var(--seats-pink);
+  --icon-default: var(--grey-500);
+  --icon-subtle: var(--grey-400);
+  --icon-inverse: var(--neutral-white);
+  --icon-brand: var(--primary-200);
+  --icon-error: var(--status-error-dark);
+  --icon-warning: var(--status-warning-dark);
+  --icon-success: var(--status-success-dark);
+  --icon-info: var(--status-info-dark);
+  --button-ghost-on-dark-bg: transparent;
+  --button-ghost-on-dark-bg-hover: var(--grey-500);
+  --button-ghost-on-dark-bg-pressed: transparent;
+  --button-ghost-on-dark-bg-focus: var(--grey-400);
+  --button-ghost-on-dark-text: var(--neutral-white);
+  --surface-dark: var(--neutral-black);
+  --borders-and-dividers-inverse: var(--neutral-white);
+  --borders-and-dividers-accent: var(--primary-200);
+  --surface-accent: var(--primary-200);
+  --surface-accent-2: var(--primary-50);
+  --borders-and-dividers-medium: var(--grey-300);
+  --status-error-text-accent: var(--status-error-dark);
+  --status-success-text-accent: var(--status-success-dark);
+  --status-info-text-accent: var(--status-info-dark);
+  --borders-and-dividers-interactive: var(--grey-400);
 
-  /* Color · estados */
-  --ds-color-danger: #b3261e;         /* 6.5:1 sobre blanco */
-  --ds-color-success: #1b6e3a;        /* 6.3:1 sobre blanco */
-  --ds-color-focus: #1f4fd8;
+  /* Texto primitivos */
+  --font-family-roboto: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-size-16: 1rem;
+  --font-size-40: 2.5rem;
+  --font-size-32: 2rem;
+  --font-size-24: 1.5rem;
+  --font-size-20: 1.25rem;
+  --font-size-18: 1.125rem;
+  --font-size-14: 0.875rem;
+  --font-size-12: 0.75rem;
+  --line-height-16: 1rem;
+  --line-height-48: 3rem;
+  --line-height-44: 2.75rem;
+  --line-height-32: 2rem;
+  --line-height-28: 1.75rem;
+  --line-height-24: 1.5rem;
+  --line-height-20: 1.25rem;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-regular: 400;
+  --decoration-underline: underline;
+  --font-weight-bold-italic: 700;
 
-  /* Tipografía */
-  --ds-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --ds-font-size-sm: 0.875rem;
-  --ds-font-size-md: 1rem;
-  --ds-font-size-lg: 1.125rem;
-  --ds-font-weight-regular: 400;
-  --ds-font-weight-bold: 600;
-  --ds-line-height: 1.5;
+  /* Texto semanticos */
+  --heading-xl-fontsize: var(--font-size-40);
+  --heading-xl-lineheight: var(--line-height-48);
+  --heading-l-fontsize: var(--font-size-32);
+  --heading-l-lineheight: var(--line-height-44);
+  --heading-m-fontsize: var(--font-size-24);
+  --heading-m-lineheight: var(--line-height-32);
+  --heading-s-fontsize: var(--font-size-20);
+  --heading-s-lineheight: var(--line-height-28);
+  --text-m-bold-fontsize: var(--font-size-18);
+  --text-m-bold-lineheight: var(--line-height-28);
+  --text-m-regular-fontsize: var(--font-size-18);
+  --text-m-regular-lineheight: var(--line-height-28);
+  --text-s-bold-fontsize: var(--font-size-16);
+  --text-s-bold-lineheight: var(--line-height-24);
+  --text-s-regular-fontsize: var(--font-size-16);
+  --text-s-regular-lineheight: var(--line-height-24);
+  --text-xs-bold-fontsize: var(--font-size-14);
+  --text-xs-bold-lineheight: var(--line-height-20);
+  --text-xs-regular-fontsize: var(--font-size-14);
+  --text-xs-regular-lineheight: var(--line-height-20);
+  --disclaimer-regular-fontsize: var(--font-size-12);
+  --disclaimer-regular-lineheight: var(--line-height-16);
+  --disclaimer-bold-fontsize: var(--font-size-12);
+  --disclaimer-bold-lineheight: var(--line-height-16);
+  --disclaimer-bold-italic-fontsize: var(--font-size-12);
+  --disclaimer-bold-italic-lineheight: var(--line-height-16);
+  --heading-xl-fontweight: var(--font-weight-extrabold);
+  --heading-l-fontweight: var(--font-weight-extrabold);
+  --heading-m-fontweight: var(--font-weight-extrabold);
+  --heading-s-fontweight: var(--font-weight-bold);
+  --text-m-bold-fontweight: var(--font-weight-bold);
+  --text-m-regular-fontweight: var(--font-weight-regular);
+  --text-s-bold-fontweight: var(--font-weight-bold);
+  --text-s-regular-fontweight: var(--font-weight-regular);
+  --text-xs-bold-fontweight: var(--font-weight-bold);
+  --text-xs-regular-fontweight: var(--font-weight-regular);
+  --disclaimer-regular-fontweight: var(--font-weight-regular);
+  --disclaimer-bold-fontweight: var(--font-weight-bold);
+  --disclaimer-bold-italic-fontweight: var(--font-weight-bold-italic);
+  --highlighted-fontsize: var(--font-size-16);
+  --highlighted-lineheight: var(--line-height-16);
+  --highlighted-fontweight: var(--font-weight-bold);
+  --links-m-fontsize: var(--font-size-16);
+  --links-m-lineheight: var(--line-height-24);
+  --links-m-fontweight: var(--font-weight-bold);
+  --links-m-textdecoration: var(--decoration-underline);
+  --links-s-fontsize: var(--font-size-14);
+  --links-s-lineheight: var(--line-height-20);
+  --links-s-fontweight: var(--font-weight-bold);
+  --links-s-textdecoration: var(--decoration-underline);
 
-  /* Espaciado (escala de 4px) */
-  --ds-space-1: 0.25rem;
-  --ds-space-2: 0.5rem;
-  --ds-space-3: 0.75rem;
-  --ds-space-4: 1rem;
-  --ds-space-6: 1.5rem;
-  --ds-space-8: 2rem;
+  /* Spacing */
+  --spacing-0: 0;
+  --spacing-2: 0.125rem;
+  --spacing-4: 0.25rem;
+  --spacing-8: 0.5rem;
+  --spacing-12: 0.75rem;
+  --spacing-16: 1rem;
+  --spacing-20: 1.25rem;
+  --spacing-24: 1.5rem;
+  --spacing-32: 2rem;
+  --spacing-40: 2.5rem;
+  --spacing-48: 3rem;
+  --spacing-56: 3.5rem;
+  --spacing-64: 4rem;
+  --spacing-80: 5rem;
+  --spacing-88: 5.5rem;
+  --spacing-96: 6rem;
+  --spacing-104: 6.5rem;
+  --spacing-112: 7rem;
+  --spacing-120: 7.5rem;
+  --spacing-6: 0.375rem;
 
-  /* Bordes */
-  --ds-radius-sm: 4px;
-  --ds-radius-md: 8px;
-  --ds-focus-ring: 0 0 0 3px var(--ds-color-surface), 0 0 0 5px var(--ds-color-focus);
+  /* Border radius */
+  --border-radius-none: 0px;
+  --border-radius-xs: 2px;
+  --border-radius-sm: 4px;
+  --border-radius-md: 6px;
+  --border-radius-lg: 8px;
+  --border-radius-xl: 12px;
+  --border-radius-2xl: 16px;
+  --border-radius-3xl: 24px;
+  --border-radius-full: 9999px;
+
+  /* Border width */
+  --border-width-none: 0px;
+  --border-width-thin: 1px;
+  --border-width-medium: 2px;
+  --border-width-thick: 4px;
+
+  /* Estilos de efecto */
+  --focus-style: 0 0 0 2px var(--interaction-focus-ring-inner), 0 0 0 4px var(--interaction-focus-ring-outer);
+  --elevation-s: 0 1px 4px 0 rgba(0, 0, 0, 0.2);
+  --elevation-m: 0 2px 8px 0 rgba(0, 0, 0, 0.2);
+  --elevation-l: 0 4px 12px 0 rgba(0, 0, 0, 0.2);
 }

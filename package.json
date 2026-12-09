@@ -9,9 +9,11 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "tokens": "node scripts/build-tokens.mjs"
   },
   "dependencies": {
+    "@fontsource/roboto": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

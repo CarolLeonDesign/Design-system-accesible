@@ -1,0 +1,3100 @@
+{
+  "source": {
+    "fileKey": "PRuMLMUFA37ZjOFAmy5YD4",
+    "fileName": "Proyecto - Curso weAAAre",
+    "exportedAt": "2026-12-09T11:21:16.418Z"
+  },
+  "collections": [
+    {
+      "name": "Colores primitivos",
+      "modes": [
+        "Mode 1"
+      ]
+    },
+    {
+      "name": "Texto primitivos",
+      "modes": [
+        "Mode 1"
+      ]
+    },
+    {
+      "name": "Texto semanticos",
+      "modes": [
+        "Mode 1"
+      ]
+    },
+    {
+      "name": "Colores semanticos",
+      "modes": [
+        "Mode 1"
+      ]
+    },
+    {
+      "name": "Border radius",
+      "modes": [
+        "Mode 1"
+      ]
+    },
+    {
+      "name": "Spacing",
+      "modes": [
+        "Mode 1"
+      ]
+    },
+    {
+      "name": "Border width",
+      "modes": [
+        "Mode 1"
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "collection": "Colores primitivos",
+      "name": "Primary/400",
+      "type": "COLOR",
+      "value": {
+        "r": 0.43921568989753723,
+        "g": 0.09019608050584793,
+        "b": 0.062745101749897,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Primary/300",
+      "type": "COLOR",
+      "value": {
+        "r": 0.6392157077789307,
+        "g": 0.12941177189350128,
+        "b": 0.09019608050584793,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Primary/200",
+      "type": "COLOR",
+      "value": {
+        "r": 0.8352941274642944,
+        "g": 0.16862745583057404,
+        "b": 0.11764705926179886,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Primary/100",
+      "type": "COLOR",
+      "value": {
+        "r": 1,
+        "g": 0.20000000298023224,
+        "b": 0.1411764770746231,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Primary/50",
+      "type": "COLOR",
+      "value": {
+        "r": 1,
+        "g": 0.8392156958580017,
+        "b": 0.8274509906768799,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Neutral/White",
+      "type": "COLOR",
+      "value": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Neutral/Black",
+      "type": "COLOR",
+      "value": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Grey/100",
+      "type": "COLOR",
+      "value": {
+        "r": 0.9098039269447327,
+        "g": 0.9098039269447327,
+        "b": 0.9098039269447327,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Grey/200",
+      "type": "COLOR",
+      "value": {
+        "r": 0.7764706015586853,
+        "g": 0.7764706015586853,
+        "b": 0.7764706015586853,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Grey/300",
+      "type": "COLOR",
+      "value": {
+        "r": 0.6274510025978088,
+        "g": 0.6274510025978088,
+        "b": 0.6274510025978088,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Grey/400",
+      "type": "COLOR",
+      "value": {
+        "r": 0.4627451002597809,
+        "g": 0.4627451002597809,
+        "b": 0.4627451002597809,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Grey/500",
+      "type": "COLOR",
+      "value": {
+        "r": 0.14509804546833038,
+        "g": 0.14509804546833038,
+        "b": 0.14509804546833038,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Seats/Pink",
+      "type": "COLOR",
+      "value": {
+        "r": 0.8352941274642944,
+        "g": 0.1921568661928177,
+        "b": 0.5254902243614197,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Seats/Blue",
+      "type": "COLOR",
+      "value": {
+        "r": 0.13333334028720856,
+        "g": 0.4745098054409027,
+        "b": 0.6078431606292725,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Seats/Purple",
+      "type": "COLOR",
+      "value": {
+        "r": 0.4431372582912445,
+        "g": 0.2705882489681244,
+        "b": 0.8392156958580017,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Seats/Green",
+      "type": "COLOR",
+      "value": {
+        "r": 0.34117648005485535,
+        "g": 0.47843137383461,
+        "b": 0.15294118225574493,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Status/Info/Dark",
+      "type": "COLOR",
+      "value": {
+        "r": 0,
+        "g": 0.4156862795352936,
+        "b": 0.7843137383460999,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Status/Info/Light",
+      "type": "COLOR",
+      "value": {
+        "r": 0.8352941274642944,
+        "g": 0.9607843160629272,
+        "b": 1,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Status/Success/Dark",
+      "type": "COLOR",
+      "value": {
+        "r": 0.08893795311450958,
+        "g": 0.5318697690963745,
+        "b": 0.28897157311439514,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Status/Success/Light",
+      "type": "COLOR",
+      "value": {
+        "r": 0.8666666746139526,
+        "g": 1,
+        "b": 0.8352941274642944,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Status/Warning/Dark",
+      "type": "COLOR",
+      "value": {
+        "r": 0.7333333492279053,
+        "g": 0.5568627715110779,
+        "b": 0.09019608050584793,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Status/Warning/Light",
+      "type": "COLOR",
+      "value": {
+        "r": 1,
+        "g": 0.9529411792755127,
+        "b": 0.8352941274642944,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Status/Error/Dark",
+      "type": "COLOR",
+      "value": {
+        "r": 0.7137255072593689,
+        "g": 0.054901961237192154,
+        "b": 0.003921568859368563,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Status/Error/Light",
+      "type": "COLOR",
+      "value": {
+        "r": 1,
+        "g": 0.8352941274642944,
+        "b": 0.8352941274642944,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Font Family/Roboto",
+      "type": "STRING",
+      "value": "Roboto",
+      "scopes": [
+        "FONT_FAMILY"
+      ],
+      "description": "Font Family variable for Roboto"
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Font Size/16",
+      "type": "FLOAT",
+      "value": 16,
+      "scopes": [],
+      "description": "Font Size variable for 16"
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Font Size/40",
+      "type": "FLOAT",
+      "value": 40,
+      "scopes": [],
+      "description": "Font Size variable for 40"
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Font Size/32",
+      "type": "FLOAT",
+      "value": 32,
+      "scopes": [],
+      "description": "Font Size variable for 32"
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Font Size/24",
+      "type": "FLOAT",
+      "value": 24,
+      "scopes": [],
+      "description": "Font Size variable for 24"
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Font Size/20",
+      "type": "FLOAT",
+      "value": 20,
+      "scopes": [],
+      "description": "Font Size variable for 20"
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Font Size/18",
+      "type": "FLOAT",
+      "value": 18,
+      "scopes": [],
+      "description": "Font Size variable for 18"
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Font Size/14",
+      "type": "FLOAT",
+      "value": 14,
+      "scopes": [],
+      "description": "Font Size variable for 14"
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Font Size/12",
+      "type": "FLOAT",
+      "value": 12,
+      "scopes": [],
+      "description": "Font Size variable for 12"
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Line Height/16",
+      "type": "FLOAT",
+      "value": 16,
+      "scopes": [],
+      "description": "Line Height variable for 16"
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Line Height/48",
+      "type": "FLOAT",
+      "value": 48,
+      "scopes": [],
+      "description": "Line Height variable for 48"
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Line Height/44",
+      "type": "FLOAT",
+      "value": 44,
+      "scopes": [],
+      "description": "Line Height variable for 44"
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Line Height/32",
+      "type": "FLOAT",
+      "value": 32,
+      "scopes": [],
+      "description": "Line Height variable for 32"
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Line Height/28",
+      "type": "FLOAT",
+      "value": 28,
+      "scopes": [],
+      "description": "Line Height variable for 28"
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Line Height/24",
+      "type": "FLOAT",
+      "value": 24,
+      "scopes": [],
+      "description": "Line Height variable for 24"
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Line Height/20",
+      "type": "FLOAT",
+      "value": 20,
+      "scopes": [],
+      "description": "Line Height variable for 20"
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Heading/XL/FontSize",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Font Size/40",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Heading/XL/LineHeight",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Line Height/48",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Heading/L/FontSize",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Font Size/32",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Heading/L/LineHeight",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Line Height/44",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Heading/M/FontSize",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Font Size/24",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Heading/M/LineHeight",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Line Height/32",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Heading/S/FontSize",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Font Size/20",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Heading/S/LineHeight",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Line Height/28",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Text/M Bold/FontSize",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Font Size/18",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Text/M Bold/LineHeight",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Line Height/28",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Text/M Regular/FontSize",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Font Size/18",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Text/M Regular/LineHeight",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Line Height/28",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Text/S Bold/FontSize",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Font Size/16",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Text/S Bold/LineHeight",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Line Height/24",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Text/S Regular/FontSize",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Font Size/16",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Text/S Regular/LineHeight",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Line Height/24",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Text/XS Bold/FontSize",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Font Size/14",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Text/XS Bold/LineHeight",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Line Height/20",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Text/XS Regular/FontSize",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Font Size/14",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Text/XS Regular/LineHeight",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Line Height/20",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Disclaimer/Regular/FontSize",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Font Size/12",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Disclaimer/Regular/LineHeight",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Line Height/16",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Disclaimer/Bold/FontSize",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Font Size/12",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Disclaimer/Bold/LineHeight",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Line Height/16",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Disclaimer/Bold Italic/FontSize",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Font Size/12",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Disclaimer/Bold Italic/LineHeight",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Line Height/16",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Font Weight/Bold",
+      "type": "STRING",
+      "value": "Bold",
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Font Weight/ExtraBold",
+      "type": "STRING",
+      "value": "ExtraBold",
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Font Weight/Regular",
+      "type": "STRING",
+      "value": "Regular",
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Heading/XL/FontWeight",
+      "type": "STRING",
+      "value": {
+        "alias": "Font Weight/ExtraBold",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_STYLE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Heading/L/FontWeight",
+      "type": "STRING",
+      "value": {
+        "alias": "Font Weight/ExtraBold",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_STYLE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Heading/M/FontWeight",
+      "type": "STRING",
+      "value": {
+        "alias": "Font Weight/ExtraBold",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_STYLE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Heading/S/FontWeight",
+      "type": "STRING",
+      "value": {
+        "alias": "Font Weight/Bold",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_STYLE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Text/M Bold/FontWeight",
+      "type": "STRING",
+      "value": {
+        "alias": "Font Weight/Bold",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_STYLE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Text/M Regular/FontWeight",
+      "type": "STRING",
+      "value": {
+        "alias": "Font Weight/Regular",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_STYLE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Text/S Bold/FontWeight",
+      "type": "STRING",
+      "value": {
+        "alias": "Font Weight/Bold",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_STYLE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Text/S Regular/FontWeight",
+      "type": "STRING",
+      "value": {
+        "alias": "Font Weight/Regular",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_STYLE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Text/XS Bold/FontWeight",
+      "type": "STRING",
+      "value": {
+        "alias": "Font Weight/Bold",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_STYLE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Text/XS Regular/FontWeight",
+      "type": "STRING",
+      "value": {
+        "alias": "Font Weight/Regular",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_STYLE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Disclaimer/Regular/FontWeight",
+      "type": "STRING",
+      "value": {
+        "alias": "Font Weight/Regular",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_STYLE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Disclaimer/Bold/FontWeight",
+      "type": "STRING",
+      "value": {
+        "alias": "Font Weight/Bold",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_STYLE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Disclaimer/Bold Italic/FontWeight",
+      "type": "STRING",
+      "value": {
+        "alias": "Font Weight/Bold Italic",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_STYLE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Highlighted/FontSize",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Font Size/16",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Highlighted/LineHeight",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Line Height/16",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Highlighted/FontWeight",
+      "type": "STRING",
+      "value": {
+        "alias": "Font Weight/Bold",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_STYLE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Decoration/Underline",
+      "type": "STRING",
+      "value": "Underline",
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Links/M/FontSize",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Font Size/16",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Links/M/LineHeight",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Line Height/24",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Links/M/FontWeight",
+      "type": "STRING",
+      "value": {
+        "alias": "Font Weight/Bold",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_STYLE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Links/M/TextDecoration",
+      "type": "STRING",
+      "value": {
+        "alias": "Decoration/Underline",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Links/S/FontSize",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Font Size/14",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Links/S/LineHeight",
+      "type": "FLOAT",
+      "value": {
+        "alias": "Line Height/20",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Links/S/FontWeight",
+      "type": "STRING",
+      "value": {
+        "alias": "Font Weight/Bold",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [
+        "FONT_STYLE"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Texto semanticos",
+      "name": "Links/S/TextDecoration",
+      "type": "STRING",
+      "value": {
+        "alias": "Decoration/Underline",
+        "aliasCollection": "Texto primitivos"
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Texto primitivos",
+      "name": "Font Weight/Bold Italic",
+      "type": "STRING",
+      "value": "BoldItalic",
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Grey/50",
+      "type": "COLOR",
+      "value": {
+        "r": 0.9725490212440491,
+        "g": 0.9764705896377563,
+        "b": 0.9803921580314636,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Surface/Default",
+      "type": "COLOR",
+      "value": {
+        "alias": "Neutral/White",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Surface/Sunken",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/100",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Surface/Disabled",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/200",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Text/Primary",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/500",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Text/Secondary",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/400",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Text/Disabled",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/400",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Text/Inverse",
+      "type": "COLOR",
+      "value": {
+        "alias": "Neutral/White",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Interaction/Focus/Ring outer",
+      "type": "COLOR",
+      "value": {
+        "alias": "Neutral/Black",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Interaction/Focus/Ring inner",
+      "type": "COLOR",
+      "value": {
+        "alias": "Neutral/White",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Interaction/General interaction/Hover",
+      "type": "COLOR",
+      "value": {
+        "alias": "Primary/300",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Interaction/General interaction/Text link",
+      "type": "COLOR",
+      "value": {
+        "alias": "Primary/200",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Interaction/General interaction/Text link hover",
+      "type": "COLOR",
+      "value": {
+        "alias": "Primary/300",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Primary/bg",
+      "type": "COLOR",
+      "value": {
+        "alias": "Primary/200",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Primary/bg hover",
+      "type": "COLOR",
+      "value": {
+        "alias": "Primary/300",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Primary/bg focus",
+      "type": "COLOR",
+      "value": {
+        "alias": "Primary/200",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Primary/bg pressed",
+      "type": "COLOR",
+      "value": {
+        "alias": "Primary/200",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Primary/text",
+      "type": "COLOR",
+      "value": {
+        "alias": "Neutral/White",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Secondary/On light/bg",
+      "type": "COLOR",
+      "value": {
+        "alias": "Neutral/White",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Secondary/On light/bg hover",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/100",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Secondary/On light/bg pressed",
+      "type": "COLOR",
+      "value": {
+        "alias": "Neutral/White",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Secondary/On light/bg focus",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/200",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Secondary/On light/text",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/500",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Secondary/On light/border",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/500",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Secondary/On dark/border",
+      "type": "COLOR",
+      "value": {
+        "alias": "Neutral/White",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Secondary/On dark/bg",
+      "type": "COLOR",
+      "value": {
+        "color": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:89:5819"
+        },
+        "opacity": 0
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Secondary/On dark/bg hover",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/500",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Secondary/On dark/bg pressed",
+      "type": "COLOR",
+      "value": {
+        "color": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:89:5819"
+        },
+        "opacity": 0
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Secondary/On dark/bg focus",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/400",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Secondary/On dark/text",
+      "type": "COLOR",
+      "value": {
+        "alias": "Neutral/White",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Ghost/On light/bg focus",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/200",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Ghost/On light/bg hover",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/100",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Ghost/On light/bg pressed",
+      "type": "COLOR",
+      "value": {
+        "alias": "Neutral/White",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Ghost/On light/text",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/500",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Ghost/On light/bg",
+      "type": "COLOR",
+      "value": {
+        "alias": "Neutral/White",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Status/Error/bg",
+      "type": "COLOR",
+      "value": {
+        "alias": "Neutral/White",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Status/Error/text",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/500",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Status/Error/border",
+      "type": "COLOR",
+      "value": {
+        "alias": "Status/Error/Dark",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Status/Warning/bg",
+      "type": "COLOR",
+      "value": {
+        "alias": "Neutral/White",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Status/Warning/text",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/500",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Status/Warning/border",
+      "type": "COLOR",
+      "value": {
+        "alias": "Status/Warning/Dark",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Status/Success/bg",
+      "type": "COLOR",
+      "value": {
+        "alias": "Neutral/White",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Status/Success/text",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/500",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Status/Success/border",
+      "type": "COLOR",
+      "value": {
+        "alias": "Status/Success/Dark",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Status/Info/bg",
+      "type": "COLOR",
+      "value": {
+        "alias": "Neutral/White",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Status/Info/text",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/500",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Status/Info/border",
+      "type": "COLOR",
+      "value": {
+        "alias": "Status/Info/Dark",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Borders and dividers/Default",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/200",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Borders and dividers/Subtle",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/100",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Borders and dividers/Strong",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/500",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Seat/bg selected",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/500",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Seat/bg unavailable",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/400",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Seat/bg available price 1",
+      "type": "COLOR",
+      "value": {
+        "alias": "Seats/Purple",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Seat/bg available price 2",
+      "type": "COLOR",
+      "value": {
+        "alias": "Seats/Green",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Seat/bg available price 3",
+      "type": "COLOR",
+      "value": {
+        "alias": "Seats/Blue",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Seat/bg available price 4",
+      "type": "COLOR",
+      "value": {
+        "alias": "Seats/Pink",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Icon/default",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/500",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Icon/subtle",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/400",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Icon/inverse",
+      "type": "COLOR",
+      "value": {
+        "alias": "Neutral/White",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Icon/brand",
+      "type": "COLOR",
+      "value": {
+        "alias": "Primary/200",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Icon/error",
+      "type": "COLOR",
+      "value": {
+        "alias": "Status/Error/Dark",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Icon/warning",
+      "type": "COLOR",
+      "value": {
+        "alias": "Status/Warning/Dark",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Icon/success",
+      "type": "COLOR",
+      "value": {
+        "alias": "Status/Success/Dark",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Icon/info",
+      "type": "COLOR",
+      "value": {
+        "alias": "Status/Info/Dark",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Ghost/On dark/bg",
+      "type": "COLOR",
+      "value": {
+        "color": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:89:5819"
+        },
+        "opacity": 0
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Ghost/On dark/bg hover",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/500",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Ghost/On dark/bg pressed",
+      "type": "COLOR",
+      "value": {
+        "color": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:89:5819"
+        },
+        "opacity": 0
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Ghost/On dark/bg focus",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/400",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Button/Ghost/On dark/text",
+      "type": "COLOR",
+      "value": {
+        "alias": "Neutral/White",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Surface/Dark",
+      "type": "COLOR",
+      "value": {
+        "alias": "Neutral/Black",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Borders and dividers/Inverse",
+      "type": "COLOR",
+      "value": {
+        "alias": "Neutral/White",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Border radius",
+      "name": "None",
+      "type": "FLOAT",
+      "value": 0,
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Border radius",
+      "name": "XS",
+      "type": "FLOAT",
+      "value": 2,
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Border radius",
+      "name": "SM",
+      "type": "FLOAT",
+      "value": 4,
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Border radius",
+      "name": "MD",
+      "type": "FLOAT",
+      "value": 6,
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Border radius",
+      "name": "LG",
+      "type": "FLOAT",
+      "value": 8,
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Border radius",
+      "name": "XL",
+      "type": "FLOAT",
+      "value": 12,
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Border radius",
+      "name": "2XL",
+      "type": "FLOAT",
+      "value": 16,
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Border radius",
+      "name": "3XL",
+      "type": "FLOAT",
+      "value": 24,
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Border radius",
+      "name": "Full",
+      "type": "FLOAT",
+      "value": 9999,
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Borders and dividers/Accent",
+      "type": "COLOR",
+      "value": {
+        "alias": "Primary/200",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Spacing",
+      "name": "0",
+      "type": "FLOAT",
+      "value": 0,
+      "scopes": [
+        "GAP"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Spacing",
+      "name": "2",
+      "type": "FLOAT",
+      "value": 2,
+      "scopes": [
+        "GAP"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Spacing",
+      "name": "4",
+      "type": "FLOAT",
+      "value": 4,
+      "scopes": [
+        "GAP"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Spacing",
+      "name": "8",
+      "type": "FLOAT",
+      "value": 8,
+      "scopes": [
+        "GAP"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Spacing",
+      "name": "12",
+      "type": "FLOAT",
+      "value": 12,
+      "scopes": [
+        "GAP"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Spacing",
+      "name": "16",
+      "type": "FLOAT",
+      "value": 16,
+      "scopes": [
+        "GAP"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Spacing",
+      "name": "20",
+      "type": "FLOAT",
+      "value": 20,
+      "scopes": [
+        "GAP"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Spacing",
+      "name": "24",
+      "type": "FLOAT",
+      "value": 24,
+      "scopes": [
+        "GAP"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Spacing",
+      "name": "32",
+      "type": "FLOAT",
+      "value": 32,
+      "scopes": [
+        "GAP"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Spacing",
+      "name": "40",
+      "type": "FLOAT",
+      "value": 40,
+      "scopes": [
+        "GAP"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Spacing",
+      "name": "48",
+      "type": "FLOAT",
+      "value": 48,
+      "scopes": [
+        "GAP"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Spacing",
+      "name": "56",
+      "type": "FLOAT",
+      "value": 56,
+      "scopes": [
+        "GAP"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Spacing",
+      "name": "64",
+      "type": "FLOAT",
+      "value": 64,
+      "scopes": [
+        "GAP"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Spacing",
+      "name": "80",
+      "type": "FLOAT",
+      "value": 80,
+      "scopes": [
+        "GAP"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Spacing",
+      "name": "88",
+      "type": "FLOAT",
+      "value": 88,
+      "scopes": [
+        "GAP"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Spacing",
+      "name": "96",
+      "type": "FLOAT",
+      "value": 96,
+      "scopes": [
+        "GAP"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Spacing",
+      "name": "104",
+      "type": "FLOAT",
+      "value": 104,
+      "scopes": [
+        "GAP"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Spacing",
+      "name": "112",
+      "type": "FLOAT",
+      "value": 112,
+      "scopes": [
+        "GAP"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Spacing",
+      "name": "120",
+      "type": "FLOAT",
+      "value": 120,
+      "scopes": [
+        "GAP"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Surface/Accent",
+      "type": "COLOR",
+      "value": {
+        "alias": "Primary/200",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Surface/Accent 2",
+      "type": "COLOR",
+      "value": {
+        "alias": "Primary/50",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Borders and dividers/Medium",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/300",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Status/Error/text accent",
+      "type": "COLOR",
+      "value": {
+        "alias": "Status/Error/Dark",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Status/Success/text accent",
+      "type": "COLOR",
+      "value": {
+        "alias": "Status/Success/Dark",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Status/Info/text accent",
+      "type": "COLOR",
+      "value": {
+        "alias": "Status/Info/Dark",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores primitivos",
+      "name": "Special color/Movilidad reducida",
+      "type": "COLOR",
+      "value": {
+        "r": 0.125490203499794,
+        "g": 0.125490203499794,
+        "b": 0.4470588266849518,
+        "a": 1
+      },
+      "scopes": [],
+      "description": ""
+    },
+    {
+      "collection": "Spacing",
+      "name": "6",
+      "type": "FLOAT",
+      "value": 6,
+      "scopes": [
+        "GAP"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Border width",
+      "name": "none",
+      "type": "FLOAT",
+      "value": 0,
+      "scopes": [
+        "STROKE_FLOAT"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Border width",
+      "name": "thin",
+      "type": "FLOAT",
+      "value": 1,
+      "scopes": [
+        "STROKE_FLOAT"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Border width",
+      "name": "medium",
+      "type": "FLOAT",
+      "value": 2,
+      "scopes": [
+        "STROKE_FLOAT"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Border width",
+      "name": "thick",
+      "type": "FLOAT",
+      "value": 4,
+      "scopes": [
+        "STROKE_FLOAT"
+      ],
+      "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Borders and dividers/Interactive",
+      "type": "COLOR",
+      "value": {
+        "alias": "Grey/400",
+        "aliasCollection": "Colores primitivos"
+      },
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "description": ""
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "Highlighted",
+      "description": "",
+      "fontFamily": "Roboto",
+      "fontStyle": "Bold",
+      "fontSize": 16,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 16
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textCase": "UPPER",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "fontSize": "Highlighted/FontSize",
+        "fontStyle": "Highlighted/FontWeight",
+        "fontFamily": "Font Family/Roboto",
+        "lineHeight": "Highlighted/LineHeight"
+      }
+    },
+    {
+      "name": "Heading/XL",
+      "description": "",
+      "fontFamily": "Roboto",
+      "fontStyle": "ExtraBold",
+      "fontSize": 40,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 48
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "fontSize": "Heading/XL/FontSize",
+        "fontStyle": "Heading/XL/FontWeight",
+        "fontFamily": "Font Family/Roboto",
+        "lineHeight": "Heading/XL/LineHeight"
+      }
+    },
+    {
+      "name": "Heading/L",
+      "description": "",
+      "fontFamily": "Roboto",
+      "fontStyle": "ExtraBold",
+      "fontSize": 32,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 44
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "fontSize": "Heading/L/FontSize",
+        "fontStyle": "Heading/L/FontWeight",
+        "fontFamily": "Font Family/Roboto",
+        "lineHeight": "Heading/L/LineHeight"
+      }
+    },
+    {
+      "name": "Heading/M",
+      "description": "",
+      "fontFamily": "Roboto",
+      "fontStyle": "ExtraBold",
+      "fontSize": 24,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 32
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "fontSize": "Heading/M/FontSize",
+        "fontStyle": "Heading/M/FontWeight",
+        "fontFamily": "Font Family/Roboto",
+        "lineHeight": "Heading/M/LineHeight"
+      }
+    },
+    {
+      "name": "Heading/S",
+      "description": "",
+      "fontFamily": "Roboto",
+      "fontStyle": "Bold",
+      "fontSize": 20,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 28
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "fontSize": "Heading/S/FontSize",
+        "fontStyle": "Heading/S/FontWeight",
+        "fontFamily": "Font Family/Roboto",
+        "lineHeight": "Heading/S/LineHeight"
+      }
+    },
+    {
+      "name": "Text/M/Bold",
+      "description": "",
+      "fontFamily": "Roboto",
+      "fontStyle": "Bold",
+      "fontSize": 18,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 28
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "fontSize": "Text/M Bold/FontSize",
+        "fontStyle": "Text/M Bold/FontWeight",
+        "fontFamily": "Font Family/Roboto",
+        "lineHeight": "Text/M Bold/LineHeight"
+      }
+    },
+    {
+      "name": "Text/M/Regular",
+      "description": "",
+      "fontFamily": "Roboto",
+      "fontStyle": "Regular",
+      "fontSize": 18,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 28
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "fontSize": "Text/M Regular/FontSize",
+        "fontStyle": "Text/M Regular/FontWeight",
+        "fontFamily": "Font Family/Roboto",
+        "lineHeight": "Text/M Regular/LineHeight"
+      }
+    },
+    {
+      "name": "Text/S/Bold",
+      "description": "",
+      "fontFamily": "Roboto",
+      "fontStyle": "Bold",
+      "fontSize": 16,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 24
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "fontSize": "Text/S Bold/FontSize",
+        "fontStyle": "Text/S Bold/FontWeight",
+        "fontFamily": "Font Family/Roboto",
+        "lineHeight": "Text/S Bold/LineHeight"
+      }
+    },
+    {
+      "name": "Text/S/Regular",
+      "description": "",
+      "fontFamily": "Roboto",
+      "fontStyle": "Regular",
+      "fontSize": 16,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 24
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "fontSize": "Text/S Regular/FontSize",
+        "fontStyle": "Text/S Regular/FontWeight",
+        "fontFamily": "Font Family/Roboto",
+        "lineHeight": "Text/S Regular/LineHeight"
+      }
+    },
+    {
+      "name": "Text/XS/Bold",
+      "description": "",
+      "fontFamily": "Roboto",
+      "fontStyle": "Bold",
+      "fontSize": 14,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 20
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "fontSize": "Text/XS Bold/FontSize",
+        "fontStyle": "Text/XS Bold/FontWeight",
+        "fontFamily": "Font Family/Roboto",
+        "lineHeight": "Text/XS Bold/LineHeight"
+      }
+    },
+    {
+      "name": "Text/XS/Regular",
+      "description": "",
+      "fontFamily": "Roboto",
+      "fontStyle": "Regular",
+      "fontSize": 14,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 20
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "fontSize": "Text/XS Regular/FontSize",
+        "fontStyle": "Text/XS Regular/FontWeight",
+        "fontFamily": "Font Family/Roboto",
+        "lineHeight": "Text/XS Regular/LineHeight"
+      }
+    },
+    {
+      "name": "Disclaimer/Regular",
+      "description": "",
+      "fontFamily": "Roboto",
+      "fontStyle": "Regular",
+      "fontSize": 12,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 16
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "fontSize": "Disclaimer/Regular/FontSize",
+        "fontStyle": "Disclaimer/Regular/FontWeight",
+        "fontFamily": "Font Family/Roboto",
+        "lineHeight": "Disclaimer/Regular/LineHeight"
+      }
+    },
+    {
+      "name": "Disclaimer/Bold",
+      "description": "",
+      "fontFamily": "Roboto",
+      "fontStyle": "Bold",
+      "fontSize": 12,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 16
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "fontSize": "Disclaimer/Bold/FontSize",
+        "fontStyle": "Disclaimer/Bold/FontWeight",
+        "fontFamily": "Font Family/Roboto",
+        "lineHeight": "Disclaimer/Bold/LineHeight"
+      }
+    },
+    {
+      "name": "Disclaimer/Bold Italic",
+      "description": "",
+      "fontFamily": "Roboto",
+      "fontStyle": "Bold Italic",
+      "fontSize": 12,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 16
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "boundVariables": {
+        "fontSize": "Disclaimer/Bold Italic/FontSize",
+        "fontStyle": "Disclaimer/Bold Italic/FontWeight",
+        "fontFamily": "Font Family/Roboto",
+        "lineHeight": "Disclaimer/Bold Italic/LineHeight"
+      }
+    },
+    {
+      "name": "Link/M",
+      "description": "",
+      "fontFamily": "Roboto",
+      "fontStyle": "Bold",
+      "fontSize": 16,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 24
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textCase": "ORIGINAL",
+      "textDecoration": "UNDERLINE",
+      "boundVariables": {
+        "fontSize": "Links/M/FontSize",
+        "fontStyle": "Links/M/FontWeight",
+        "fontFamily": "Font Family/Roboto",
+        "lineHeight": "Links/M/LineHeight"
+      }
+    },
+    {
+      "name": "Link/S",
+      "description": "",
+      "fontFamily": "Roboto",
+      "fontStyle": "Bold",
+      "fontSize": 14,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 20
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textCase": "ORIGINAL",
+      "textDecoration": "UNDERLINE",
+      "boundVariables": {
+        "fontSize": "Links/S/FontSize",
+        "fontStyle": "Links/S/FontWeight",
+        "fontFamily": "Font Family/Roboto",
+        "lineHeight": "Links/S/LineHeight"
+      }
+    }
+  ],
+  "effectStyles": [
+    {
+      "name": "Focus style",
+      "description": "",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "radius": 0,
+          "spread": 4,
+          "boundColor": "Interaction/Focus/Ring outer"
+        },
+        {
+          "type": "DROP_SHADOW",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "radius": 0,
+          "spread": 2,
+          "boundColor": "Interaction/Focus/Ring inner"
+        }
+      ]
+    },
+    {
+      "name": "Elevation/S",
+      "description": "Separación sutil del fondo. Para elementos que están sobre la superficie pero muy pegados a ella: pestañas seleccionadas, tarjetas en reposo o cabeceras fijas al hacer scroll. box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2).",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 0.20000000298023224
+          },
+          "offset": {
+            "x": 0,
+            "y": 1
+          },
+          "radius": 4,
+          "spread": 0,
+          "boundColor": null
+        }
+      ]
+    },
+    {
+      "name": "Elevation/M",
+      "description": "Elementos flotantes y temporales que se superponen al contenido sin bloquearlo: tooltips, menús desplegables y popovers. box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2).",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 0.20000000298023224
+          },
+          "offset": {
+            "x": 0,
+            "y": 2
+          },
+          "radius": 8,
+          "spread": 0,
+          "boundColor": null
+        }
+      ]
+    },
+    {
+      "name": "Elevation/L",
+      "description": "La capa más alta: modales, diálogos y paneles laterales que bloquean el contenido de debajo. Úsala junto con un fondo oscurecido (scrim) detrás. box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2).",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 0.20000000298023224
+          },
+          "offset": {
+            "x": 0,
+            "y": 4
+          },
+          "radius": 12,
+          "spread": 0,
+          "boundColor": null
+        }
+      ]
+    }
+  ]
+}

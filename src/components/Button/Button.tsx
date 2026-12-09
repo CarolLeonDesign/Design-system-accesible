@@ -1,44 +1,67 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { Icon, type IconName } from '../Icon/Icon';
 import './Button.css';
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Estilo visual del botón */
-  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
-  /** Tamaño. Todos miden al menos 24×24px (WCAG 2.5.8); `md` y `lg` llegan a 44px. */
-  size?: 'sm' | 'md' | 'lg';
-  /** Ocupa todo el ancho disponible */
-  fullWidth?: boolean;
-  /** Texto o contenido del botón */
-  children: ReactNode;
+export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  /** Jerarquía, como los componentes de Figma `Button / Primary`, `Button / Secondary` y `Button / Ghost`. */
+  variant?: 'Primary' | 'Secondary' | 'Ghost';
+  /** Propiedad `Size` de Figma: L (48px de alto), M (40px) o S (32px). */
+  size?: 'L' | 'M' | 'S';
+  /**
+   * Propiedad `Background` de Figma: la superficie sobre la que va el botón.
+   * Solo cambia Secondary y Ghost; Primary es igual en los dos fondos.
+   */
+  background?: 'On light' | 'On dark';
+  /**
+   * Propiedad `Type` de Figma: solo texto, icono a la izquierda + texto, o solo icono.
+   * Con `Icon` es obligatorio `aria-label`, porque no hay texto visible.
+   */
+  type?: 'Text' | 'Icon + text' | 'Icon';
+  /** Icono para `Icon + text` e `Icon` (propiedades `Icon normal` / `Icon small` de Figma). */
+  icon?: IconName;
+  /** Atributo `type` del `<button>` nativo. Se llama así porque `type` es la propiedad `Type` de Figma. */
+  htmlType?: 'button' | 'submit' | 'reset';
+  /** Texto del botón. Corto y que indique la acción. */
+  children?: ReactNode;
 }
 
 /**
- * Botón para acciones. Usa un `<button>` nativo, así que funciona con teclado
- * (Tab, Enter y Espacio) y con lectores de pantalla sin trabajo extra.
- * Para navegar a otra página usa un enlace, no un botón.
+ * Botón para acciones en la misma pantalla. Usa un `<button>` nativo: se alcanza con Tab y
+ * se activa con Enter y con Espacio. Para navegar a otra URL usa un enlace (`<a>`), no un botón.
+ *
+ * El estado (`State` en Figma: Hover, Focus, Active, Disable) no es una prop:
+ * lo da el propio navegador con `:hover`, `:focus-visible`, `:active` y `disabled`.
  */
 export function Button({
-  variant = 'primary',
-  size = 'md',
-  fullWidth = false,
-  type = 'button',
+  variant = 'Primary',
+  size = 'L',
+  background = 'On light',
+  type = 'Text',
+  icon = 'Left',
+  htmlType = 'button',
   className,
   children,
   ...rest
 }: ButtonProps) {
+  if (import.meta.env.DEV && type === 'Icon' && !rest['aria-label'] && !rest['aria-labelledby']) {
+    console.warn('Button: un botón con type="Icon" necesita aria-label, porque no tiene texto visible.');
+  }
+
   const classes = [
-    'ds-button',
-    `ds-button--${variant}`,
-    `ds-button--${size}`,
-    fullWidth && 'ds-button--full',
+    'button',
+    `button--${variant.toLowerCase()}`,
+    `button--size-${size.toLowerCase()}`,
+    variant !== 'Primary' && background === 'On dark' && 'button--on-dark',
+    type === 'Icon' && 'button--icon-only',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
   return (
-    <button type={type} className={classes} {...rest}>
-      {children}
+    <button type={htmlType} className={classes} {...rest}>
+      {type !== 'Text' && <Icon name={icon} size={size === 'S' ? '16px' : '24px'} className="button__icon" />}
+      {type !== 'Icon' && <span className="button__label">{children}</span>}
     </button>
   );
 }
