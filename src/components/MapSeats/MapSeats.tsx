@@ -53,13 +53,19 @@ function tooltipClass(seat: Seat, width: number, height: number) {
 
 /** Butaca más cercana en la dirección de la flecha. */
 function neighbour(seats: Seat[], from: Seat, key: string): Seat | undefined {
-  const row = seats.filter((s) => s.row === from.row).sort((a, b) => a.x - b.x);
+  // Con `navRow` (zona 3) el plano son filas visuales: arriba/abajo cambian de fila y buscan la butaca de x más cercana
+  const rowOf = (s: Seat) => s.navRow ?? s.row;
+  const row = seats.filter((s) => rowOf(s) === rowOf(from)).sort((a, b) => a.x - b.x);
   const i = row.indexOf(from);
   if (key === 'ArrowLeft') return row[i - 1];
   if (key === 'ArrowRight') return row[i + 1];
   if (key === 'Home') return row[0];
   if (key === 'End') return row[row.length - 1];
   const up = key === 'ArrowUp';
+  if (from.navRow !== undefined) {
+    const target = seats.filter((s) => s.navRow === from.navRow! + (up ? 1 : -1));
+    return target.sort((a, b) => Math.abs(a.x - from.x) - Math.abs(b.x - from.x))[0];
+  }
   const candidates = seats.filter((s) => (up ? s.y < from.y - 4 : s.y > from.y + 4));
   if (!candidates.length) return undefined;
   const dy = (s: Seat) => Math.abs(s.y - from.y);
@@ -83,8 +89,13 @@ function MapSeatsInner({ zone = '1', state = 'Default', onSelectionChange, class
   const layout = ZONES[zone];
   const baseId = useId();
   const [seats, setSeats] = useState(() => getSeats(zone, state));
-  // Tab entra por la butaca de la esquina superior izquierda
-  const [activeId, setActiveId] = useState(() => [...seats].sort((a, b) => a.y - b.y || a.x - b.x)[0].id);
+  // Tab entra por la primera butaca de la primera fila: la de la esquina superior izquierda,
+  // o, en un plano con `navRow`, la primera de la fila 1
+  const [activeId, setActiveId] = useState(() =>
+    [...seats].sort((a, b) =>
+      a.navRow !== undefined && b.navRow !== undefined ? a.navRow - b.navRow || a.x - b.x : a.y - b.y || a.x - b.x,
+    )[0].id,
+  );
   const [tipId, setTipId] = useState<string | null>(null);
   // El anillo se pinta solo mientras una butaca tiene foco de teclado y la ventana está activa
   const [ringOn, setRingOn] = useState(false);
