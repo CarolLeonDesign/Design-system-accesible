@@ -1,0 +1,64 @@
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  border: 2px solid transparent;
+  border-radius: var(--ds-radius-md);
+  font-family: var(--ds-font-family);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-line-height);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+/* Foco visible solo con teclado (WCAG 2.4.7) */
+.ds-button:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Tamaños */
+.ds-button--sm { min-height: 32px; padding: var(--ds-space-1) var(--ds-space-3); font-size: var(--ds-font-size-sm); }
+.ds-button--md { min-height: 44px; padding: var(--ds-space-2) var(--ds-space-4); font-size: var(--ds-font-size-md); }
+.ds-button--lg { min-height: 52px; padding: var(--ds-space-3) var(--ds-space-6); font-size: var(--ds-font-size-lg); }
+.ds-button--full { width: 100%; }
+
+/* Variantes */
+.ds-button--primary {
+  background: var(--ds-color-primary);
+  color: var(--ds-color-on-primary);
+}
+.ds-button--primary:hover:not(:disabled) { background: var(--ds-color-primary-hover); }
+
+.ds-button--secondary {
+  background: var(--ds-color-surface);
+  color: var(--ds-color-primary);
+  border-color: var(--ds-color-primary);
+}
+.ds-button--secondary:hover:not(:disabled) { background: var(--ds-color-primary-subtle); }
+
+.ds-button--ghost {
+  background: transparent;
+  color: var(--ds-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ds-button--ghost:hover:not(:disabled) { background: var(--ds-color-primary-subtle); }
+
+.ds-button--danger {
+  background: var(--ds-color-danger);
+  color: var(--ds-color-on-primary);
+}
+.ds-button--danger:hover:not(:disabled) { filter: brightness(0.85); }
+
+/* Modo alto contraste de Windows */
+@media (forced-colors: active) {
+  .ds-button { border-color: ButtonText; }
+  .ds-button:focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+}

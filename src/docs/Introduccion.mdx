@@ -1,0 +1,22 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introducción" />
+
+# Sistema de diseño
+
+Librería de componentes en React para construir interfaces **coherentes y accesibles**.
+
+## Principios
+
+- **Accesible por defecto**: cada componente cumple WCAG 2.2 nivel AA (contraste, foco visible, uso con teclado y lector de pantalla).
+- **Basado en tokens**: colores, tipografía y espaciado salen de un único archivo, `src/tokens/tokens.css`.
+- **HTML semántico primero**: usamos elementos nativos (`<button>`, `<a>`, `<label>`…) antes que ARIA.
+
+## Cómo está organizado
+
+- **Fundamentos**: los tokens (colores, tipografía y espaciado).
+- **Componentes**: cada componente con sus variantes, controles y documentación.
+
+## Revisar la accesibilidad
+
+En cada historia, abre la pestaña **Accessibility** del panel inferior: revisa el componente automáticamente con axe y lista las infracciones.

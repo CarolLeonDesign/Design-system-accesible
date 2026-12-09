@@ -1,0 +1,45 @@
+import { Meta, ColorPalette, ColorItem, Typeset } from '@storybook/addon-docs/blocks';
+
+<Meta title="Fundamentos/Tokens" />
+
+# Tokens
+
+Los valores vienen de `src/tokens/tokens.css`. Úsalos siempre como variables CSS (`var(--ds-color-primary)`), nunca con el valor escrito a mano.
+
+## Color
+
+<ColorPalette>
+  <ColorItem
+    title="Marca"
+    subtitle="--ds-color-primary · hover · subtle"
+    colors={{ primary: '#1f4fd8', 'primary-hover': '#173ca8', 'primary-subtle': '#e8eefc' }}
+  />
+  <ColorItem
+    title="Texto"
+    subtitle="--ds-color-text · text-muted · border"
+    colors={{ text: '#1a1a1f', 'text-muted': '#55555f', border: '#8a8a96' }}
+  />
+  <ColorItem
+    title="Superficies"
+    subtitle="--ds-color-surface · surface-alt"
+    colors={{ surface: '#ffffff', 'surface-alt': '#f4f4f6' }}
+  />
+  <ColorItem
+    title="Estados"
+    subtitle="--ds-color-danger · success"
+    colors={{ danger: '#b3261e', success: '#1b6e3a' }}
+  />
+</ColorPalette>
+
+## Tipografía
+
+<Typeset
+  fontSizes={['0.875rem', '1rem', '1.125rem']}
+  fontWeight={400}
+  sampleText="Un sistema de diseño accesible para todas las personas"
+  fontFamily="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+/>
+
+## Espaciado
+
+Escala de 4px: `--ds-space-1` (4px), `-2` (8px), `-3` (12px), `-4` (16px), `-6` (24px), `-8` (32px).

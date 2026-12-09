@@ -1,0 +1,47 @@
+/*
+ * Tokens del sistema de diseño.
+ * Todos los componentes usan estas variables: cambia un valor aquí
+ * y se actualiza en toda la librería.
+ * Las parejas texto/fondo cumplen contraste AA (4.5:1) de WCAG 2.2.
+ */
+:root {
+  /* Color · marca */
+  --ds-color-primary: #1f4fd8;        /* 6.4:1 sobre blanco */
+  --ds-color-primary-hover: #173ca8;
+  --ds-color-primary-subtle: #e8eefc;
+  --ds-color-on-primary: #ffffff;
+
+  /* Color · neutros */
+  --ds-color-text: #1a1a1f;           /* 16.9:1 sobre blanco */
+  --ds-color-text-muted: #55555f;     /* 7.4:1 sobre blanco */
+  --ds-color-border: #8a8a96;         /* 3.4:1, suficiente para bordes (1.4.11) */
+  --ds-color-surface: #ffffff;
+  --ds-color-surface-alt: #f4f4f6;
+
+  /* Color · estados */
+  --ds-color-danger: #b3261e;         /* 6.5:1 sobre blanco */
+  --ds-color-success: #1b6e3a;        /* 6.3:1 sobre blanco */
+  --ds-color-focus: #1f4fd8;
+
+  /* Tipografía */
+  --ds-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ds-font-size-sm: 0.875rem;
+  --ds-font-size-md: 1rem;
+  --ds-font-size-lg: 1.125rem;
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-bold: 600;
+  --ds-line-height: 1.5;
+
+  /* Espaciado (escala de 4px) */
+  --ds-space-1: 0.25rem;
+  --ds-space-2: 0.5rem;
+  --ds-space-3: 0.75rem;
+  --ds-space-4: 1rem;
+  --ds-space-6: 1.5rem;
+  --ds-space-8: 2rem;
+
+  /* Bordes */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 8px;
+  --ds-focus-ring: 0 0 0 3px var(--ds-color-surface), 0 0 0 5px var(--ds-color-focus);
+}
