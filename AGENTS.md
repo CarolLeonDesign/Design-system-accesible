@@ -28,6 +28,17 @@ Archivo de Figma: [Proyecto - Curso weAAAre · Foundations & Components](https:/
 - `src/tokens/tokens.css` y `src/tokens/tokens.ts` se generan con `npm run tokens`. No se editan a mano.
 - Los valores en crudo (hex, px, rgba…) solo existen en esos archivos generados. Componentes, estilos y documentación usan `var(--token)`.
 
+### Comprobación automática de tokens
+
+Esta regla no depende de que alguien la lea: `npm run lint:tokens` (`scripts/check-tokens.mjs` + `stylelint.config.mjs`) falla si encuentra un color o una medida escritos a mano en CSS o en los `style={{…}}` de TSX y MDX. Se ejecuta:
+
+- **Después de cada edición de Claude Code** (hook en `.claude/settings.json`): si hay un valor a mano, el agente recibe el error y tiene que corregirlo.
+- **En cada commit** (pre-commit con `simple-git-hooks` + `lint-staged`), para cualquier agente o persona.
+- **En cada pull request** (GitHub Action «Accesibilidad y calidad», dentro de `npm run lint`).
+- **En el build de Vercel**: nada con valores a mano llega a publicarse.
+
+No hay excepciones: los comentarios `stylelint-disable` se ignoran. Se permiten solo palabras clave que no son ni color ni medida (`0`, `auto`, `none`, `transparent`, `currentColor`, `inherit`, `100%`…), los colores del sistema en `@media (forced-colors: active)` y los `px` de los puntos de corte en `@media`. Los valores de las props de Figma (`<Icon size="16px">`) no son estilos y no cuentan. Si falta el token que necesitas, no inventes un valor: pregunta, porque el token se crea en Figma.
+
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
 
