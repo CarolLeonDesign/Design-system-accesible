@@ -1,7 +1,7 @@
 import './Availability.css';
 
 export interface AvailabilityProps {
-  /** Propiedad `Type` de Figma: `Low` (círculo, poca disponibilidad) o `Moderate` (triángulo, disponibilidad moderada). */
+  /** Propiedad `Type` de Figma: `Low` (círculo, poca disponibilidad) o `Moderate` (triángulo equilátero, disponibilidad moderada). */
   type: 'Low' | 'Moderate';
   /**
    * Texto para lectores de pantalla. Por defecto la forma es decorativa (`aria-hidden`):
@@ -27,7 +27,8 @@ export function Availability({ type, label, className }: AvailabilityProps) {
       {type === 'Low' ? (
         <circle className="availability__shape" cx="5" cy="5" r="4" />
       ) : (
-        <polygon className="availability__shape" points="5,0 10,10 0,10" />
+        // Geometría de Figma: triángulo equilátero de 8,66 × 7,5 arriba del cuadro de 10 × 10
+        <polygon className="availability__shape" points="5,0 9.33,7.5 0.67,7.5" />
       )}
     </svg>
   );

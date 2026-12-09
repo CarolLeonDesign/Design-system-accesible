@@ -119,6 +119,7 @@ export const Disable = meta.story({
 
 /** Estado `Focus`: al llegar con Tab se ve el anillo doble del «Focus style». */
 export const Focus = meta.story({
+  parameters: { keepFocus: true },
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab();
     await expect(canvas.getByRole('button')).toHaveFocus();

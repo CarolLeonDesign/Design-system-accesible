@@ -31,6 +31,7 @@ export const ConEntradas = meta.story({
 
 /** Orden de tabulación: Saltar al contenido → Menú → logo → Tarjeta regalo → Ayuda → Carrito. */
 export const OrdenDeFoco = meta.story({
+  parameters: { keepFocus: true },
   name: 'Orden de foco',
   args: { withTickets: 'Yes', ticketCount: 1 },
   play: async ({ canvas, userEvent }) => {

@@ -86,12 +86,25 @@ function MapSeatsInner({ zone = '1', state = 'Default', onSelectionChange, class
   // Tab entra por la butaca de la esquina superior izquierda
   const [activeId, setActiveId] = useState(() => [...seats].sort((a, b) => a.y - b.y || a.x - b.x)[0].id);
   const [tipId, setTipId] = useState<string | null>(null);
+  // El anillo se pinta solo mientras una butaca tiene foco de teclado y la ventana está activa
+  const [ringOn, setRingOn] = useState(false);
   const [message, setMessage] = useState('');
   const refs = useRef(new Map<string, SVGGElement | null>());
   const hideTimer = useRef<number | undefined>(undefined);
   const byId = useMemo(() => new Map(seats.map((s) => [s.id, s])), [seats]);
 
   useEffect(() => () => window.clearTimeout(hideTimer.current), []);
+
+  // Si el foco sale del documento (otra ventana, la interfaz del navegador…), quita anillo y tooltip
+  useEffect(() => {
+    const onWindowBlur = () => {
+      setRingOn(false);
+      window.clearTimeout(hideTimer.current);
+      setTipId(null);
+    };
+    window.addEventListener('blur', onWindowBlur);
+    return () => window.removeEventListener('blur', onWindowBlur);
+  }, []);
 
   const showTip = (id: string) => {
     window.clearTimeout(hideTimer.current);
@@ -170,8 +183,12 @@ function MapSeatsInner({ zone = '1', state = 'Default', onSelectionChange, class
                 .join(' ')}
               onClick={() => { setActiveId(s.id); toggle(s); }}
               onKeyDown={(e) => onKeyDown(e, s)}
-              onFocus={() => { setActiveId(s.id); showTip(s.id); }}
-              onBlur={hideTip}
+              onFocus={(e) => {
+                setActiveId(s.id);
+                setRingOn(e.currentTarget.matches(':focus-visible'));
+                showTip(s.id);
+              }}
+              onBlur={() => { setRingOn(false); hideTip(); }}
               onPointerEnter={() => showTip(s.id)}
               onPointerLeave={hideTip}
             >
@@ -186,7 +203,8 @@ function MapSeatsInner({ zone = '1', state = 'Default', onSelectionChange, class
                 <circle className="map-seats__circle" cx="12" cy="12" r="8" />
               )}
               {s.status === 'available' && (
-                <text className="map-seats__letter" x="12" y="12" aria-hidden="true">{s.rate}</text>
+                // Centrada por la altura de las mayúsculas de Roboto (0,71 em), no por la caja de la fuente
+                <text className="map-seats__letter" x="12" y="12" dy="0.355em" aria-hidden="true">{s.rate}</text>
               )}
               {s.status === 'selected' && (
                 <path className="map-seats__check" d={CHECK} transform="translate(4 4) scale(0.6667)" />
@@ -203,7 +221,7 @@ function MapSeatsInner({ zone = '1', state = 'Default', onSelectionChange, class
           ))}
 
           {/* Anillo de foco por encima de las butacas vecinas */}
-          {active && (
+          {active && ringOn && (
             <g className="map-seats__focus-ring" transform={`translate(${active.x} ${active.y})`} aria-hidden="true">
               <circle className="map-seats__ring-outer" cx="12" cy="12" r="12" />
               <circle className="map-seats__ring-inner" cx="12" cy="12" r="9" />

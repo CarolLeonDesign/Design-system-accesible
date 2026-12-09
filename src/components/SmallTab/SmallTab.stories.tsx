@@ -34,6 +34,7 @@ export const Focus = meta.story({ parameters: { pseudo: { focusVisible: true } }
 
 /** Teclado: Tab llega solo a la pestaña activa; las flechas cambian de pestaña y de panel. */
 export const Teclado = meta.story({
+  parameters: { keepFocus: true },
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.tab();
     await expect(canvas.getByRole('tab', { name: 'Precios' })).toHaveFocus();

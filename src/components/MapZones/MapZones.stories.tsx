@@ -21,6 +21,7 @@ export const Hover = meta.story({ parameters: { pseudo: { hover: ['.map-zones__z
 
 /** Focus: anillo de 4px por fuera y 2px blanco. Con teclado se recorre Entresuelo → Patio → Palco. */
 export const Focus = meta.story({
+  parameters: { keepFocus: true },
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.tab();
     await expect(canvas.getByRole('button', { name: 'Entresuelo' })).toHaveFocus();

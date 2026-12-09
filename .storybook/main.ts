@@ -38,7 +38,6 @@ export default defineMain({
           "Icon",
           "NavBar",
           "DateHourSelector",
-          "Availability",
           "TicketSelector",
           "SmallTab",
           "MapZones",
