@@ -20,6 +20,8 @@ export interface Seat {
   lowVision: boolean;
   pmr: boolean;
   status: SeatStatus;
+  /** Fila visual para moverse con las flechas, cuando difiere de la numeración (zona 3: 1 = la curva, 2 = las 6 butacas de arriba). */
+  navRow?: number;
 }
 
 export interface ZoneLayout {
@@ -45,7 +47,7 @@ export const ZONES: Record<MapZone, ZoneLayout> = {
   },
 };
 
-type RawSeat = { x: number; y: number; rate: Rate; lowVision?: boolean; pmr?: boolean; row: number };
+type RawSeat = { x: number; y: number; rate: Rate; lowVision?: boolean; pmr?: boolean; row: number; navRow?: number };
 const key = (x: number, y: number) => `${x},${y}`;
 const range = (from: number, to: number) => Array.from({ length: (to - from) / 24 + 1 }, (_, i) => from + i * 24);
 
@@ -110,6 +112,8 @@ const zone3: RawSeat[] = zone3Groups.flatMap((g) =>
     y,
     rate: g.rate,
     row: g.row,
+    // Para el teclado el plano son 2 filas: la curva (butacas C de los lados y D) y las 6 butacas C de arriba
+    navRow: g.row === 2 ? 2 : 1,
     lowVision: g.lowVision?.some(([lx, ly]) => lx === x && ly === y),
   })),
 );
@@ -164,6 +168,7 @@ export function getSeats(zone: MapZone, state: MapState): Seat[] {
       lowVision: Boolean(s.lowVision),
       pmr: Boolean(s.pmr),
       status,
+      navRow: s.navRow,
     };
   });
 }
