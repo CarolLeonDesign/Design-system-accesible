@@ -1,0 +1,50 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { IconGallery, IconSizes, A11yNote } from '../blocks/blocks';
+
+<Meta title="Fundamentos/Iconos" />
+
+# 👌 Iconos
+
+Los 34 iconos del frame **Icons** de Figma (`Icon / Gift`, `Icon / Help`…), exportados como SVG. En código se usan con el componente [`Icon`](?path=/docs/componentes-icon--docs):
+
+```tsx
+import { Icon } from 'design-system';
+
+<Icon name="Cart" size="24px" />
+```
+
+- `name` es el nombre de Figma sin «Icon / ».
+- `size` tiene los mismos valores que la propiedad `Size` de Figma: `16px`, `24px`, `32px` o `40px`. En Figma las cuatro variantes son el mismo dibujo escalado, así que en código se guarda una sola geometría.
+- El icono toma el color del texto (`currentColor`). Por defecto usa `Icon/default`; cámbialo con los tokens `--icon-*`.
+
+## Tamaños
+
+<IconSizes />
+
+## Catálogo
+
+<IconGallery />
+
+## Accesibilidad
+
+<A11yNote title="Iconos decorativos e informativos (WCAG 1.1.1)">
+  <div>
+    <strong>Decorativo</strong> (acompaña a un texto que ya dice lo mismo, como en un botón con texto): sin
+    <code>label</code>. El componente pone <code>aria-hidden="true"</code> y el lector de pantalla lo ignora.
+  </div>
+  <div>
+    <strong>Informativo</strong> (transmite algo por sí solo): <code>&lt;Icon name="Warning" label="Atención" /&gt;</code>.
+    Se anuncia como imagen con ese texto.
+  </div>
+  <div>
+    <strong>Dentro de un botón sin texto</strong>, el nombre accesible lo da el botón (<code>aria-label</code>), no el icono.
+  </div>
+</A11yNote>
+
+<A11yNote title="Contraste y tamaño (WCAG 1.4.11 y 2.5.8)">
+  <div>
+    Un icono que informa necesita 3:1 frente a su fondo: usa los tokens <code>Icon/*</code> (ver
+    <a href="?path=/docs/fundamentos-accesibilidad-del-color--docs">Accesibilidad del color</a>). Si un icono de 16px es interactivo,
+    su área de clic tiene que medir al menos 24×24px o estar separado lo suficiente de otros objetivos.
+  </div>
+</A11yNote>

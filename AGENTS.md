@@ -1,3 +1,31 @@
+## Sistema de diseño: Figma es la fuente de verdad
+
+Archivo de Figma: [Proyecto - Curso weAAAre · Foundations & Components](https://www.figma.com/design/PRuMLMUFA37ZjOFAmy5YD4/Proyecto---Curso-weAAAre?node-id=106-2352)
+
+### Reglas
+
+- El diseño es la fuente de verdad y está en Figma.
+- Usamos siempre los mismos nombres que en Figma, tanto en los tokens como en los componentes y en sus propiedades.
+- Solo se usan tokens: nada de valores en crudo ni medidas escritas a mano.
+- Si el código y Figma no coinciden, pregunta antes de cambiar nada.
+
+### Cómo se traducen los nombres de Figma
+
+- **Tokens**: la ruta de la variable en minúsculas, cambiando `/` y los espacios por `-`.
+  `Button/Secondary/On light/bg hover` → `--button-secondary-on-light-bg-hover`.
+- Las colecciones cuyas variables tienen nombres sueltos llevan delante el nombre de la colección:
+  `Spacing/8` → `--spacing-8`, `Border radius/LG` → `--border-radius-lg`, `Border width/thin` → `--border-width-thin`.
+- Los estilos de efecto también son tokens: `Focus style` → `--focus-style`, `Elevation/S` → `--elevation-s`.
+- **Componentes**: el nombre del componente de Figma (`Button / Primary` → `<Button variant="Primary">`, `Icon / Gift` → `<Icon name="Gift">`).
+- **Propiedades**: el nombre de la propiedad de Figma en camelCase y sus valores literales (`Size=L` → `size="L"`, `Background=On dark` → `background="On dark"`, `Type=Icon + text` → `type="Icon + text"`).
+  El estado (`State`) no es una prop: se resuelve con `:hover`, `:focus-visible`, `:active` y `disabled`.
+
+### Tokens
+
+- `tokens/figma-variables.json` es una exportación de las variables y estilos de Figma. No se edita a mano: se vuelve a exportar desde Figma.
+- `src/tokens/tokens.css` y `src/tokens/tokens.ts` se generan con `npm run tokens`. No se editan a mano.
+- Los valores en crudo (hex, px, rgba…) solo existen en esos archivos generados. Componentes, estilos y documentación usan `var(--token)`.
+
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
 

@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ColorPrimitives } from '../blocks/blocks';
+
+<Meta title="Fundamentos/Color primitivo" />
+
+# 🎨 Color y tokens primitivos
+
+La colección **Colores primitivos** de Figma es la paleta en bruto: cada color tiene un nombre que dice *qué color es*, no *para qué sirve*.
+
+**No uses los primitivos directamente en los componentes.** Usa los [tokens semánticos](?path=/docs/fundamentos-color-semántico--docs), que apuntan a estos colores y dicen para qué sirve cada uno (`Surface/Default`, `Text/Primary`, `Button/Primary/bg`…). Así, cambiar un color de marca es cambiar un único primitivo.
+
+Los valores rgb y hsl se calculan a partir del hex de cada variable.
+
+## Primary
+
+El color de marca, de más claro (50) a más oscuro (400). `Primary/200` es el color principal de botones, enlaces y acentos.
+
+<ColorPrimitives group="Primary" />
+
+## Neutral
+
+<ColorPrimitives group="Neutral" />
+
+## Grey
+
+La escala de grises para textos, bordes y superficies. `Grey/500` es el color del texto principal y `Grey/400`, el del texto secundario.
+
+<ColorPrimitives group="Grey" />
+
+## Seats
+
+Los cuatro colores de las butacas disponibles, uno por precio. Tienen contraste suficiente frente al fondo para identificarse, pero **el precio nunca se indica solo con el color**: va acompañado de texto o de una forma (ver [Accesibilidad del color](?path=/docs/fundamentos-accesibilidad-del-color--docs)).
+
+<ColorPrimitives group="Seats" />
+
+## Status
+
+Cada estado (Info, Success, Warning, Error) tiene un tono oscuro, para bordes, iconos y texto de acento, y uno claro, para fondos.
+
+<ColorPrimitives group="Status" />
+
+## Special color
+
+`Movilidad reducida` identifica las butacas y los espacios para personas con movilidad reducida (PMR).
+
+<ColorPrimitives group="Special color" />

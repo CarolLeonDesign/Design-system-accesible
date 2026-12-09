@@ -1,0 +1,23 @@
+.button-stories__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-16);
+}
+
+.button-stories__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+.button-stories__dark {
+  padding: var(--spacing-24);
+  border-radius: var(--border-radius-lg);
+  background: var(--surface-dark);
+}
+
+.button-stories__group { display: flex; flex-wrap: wrap; align-items: center; }
+.button-stories__group--l { gap: var(--spacing-16); }
+.button-stories__group--m { gap: var(--spacing-12); }
+.button-stories__group--s { gap: var(--spacing-8); }

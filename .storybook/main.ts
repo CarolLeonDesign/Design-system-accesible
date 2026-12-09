@@ -3,7 +3,8 @@ import { defineMain } from '@storybook/react-vite/node';
 export default defineMain({
   "stories": [
     "../src/**/*.mdx",
-    "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"
+    // Los títulos de los componentes se derivan de la carpeta: src/components/Button → Componentes/Button
+    { "directory": "../src/components", "files": "**/*.stories.@(js|jsx|mjs|ts|tsx)", "titlePrefix": "Componentes" }
   ],
   "addons": [
     "@chromatic-com/storybook",
@@ -11,5 +12,26 @@ export default defineMain({
     "@storybook/addon-a11y",
     "@storybook/addon-docs"
   ],
-  "framework": "@storybook/react-vite"
+  "framework": "@storybook/react-vite",
+  // Orden de la barra lateral. Fundamentos sigue el orden de los frames de Figma.
+  "storySorts": [
+    {
+      "order": [
+        "Introducción",
+        "Fundamentos",
+        [
+          "Tipografía",
+          "Color primitivo",
+          "Color semántico",
+          "Accesibilidad del color",
+          "Elevaciones",
+          "Iconos",
+          "Espaciado",
+          "Radios y bordes",
+          "Foco"
+        ],
+        "Componentes"
+      ]
+    }
+  ]
 });

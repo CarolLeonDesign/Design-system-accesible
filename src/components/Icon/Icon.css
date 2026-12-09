@@ -1,0 +1,17 @@
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  color: var(--icon-default);
+  vertical-align: middle;
+}
+
+/* Tamaños: mismos valores que la propiedad Size de Figma */
+.icon--16px { width: var(--spacing-16); height: var(--spacing-16); }
+.icon--24px { width: var(--spacing-24); height: var(--spacing-24); }
+.icon--32px { width: var(--spacing-32); height: var(--spacing-32); }
+.icon--40px { width: var(--spacing-40); height: var(--spacing-40); }
+
+/* Modo alto contraste: el icono toma el color del texto del sistema */
+@media (forced-colors: active) {
+  .icon { color: CanvasText; }
+}

@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ElevationSamples, A11yNote } from '../blocks/blocks';
+
+<Meta title="Fundamentos/Elevaciones" />
+
+# ❏ Elevaciones
+
+La elevación indica qué capas están por encima de otras. Hay tres **estilos de efecto** en Figma (`Elevation/S`, `M` y `L`), con una única sombra negra al 20 %: cuanto más alto el nivel, más desplazamiento y desenfoque. Usa siempre estos estilos: no inventes sombras nuevas.
+
+```css
+.tooltip {
+  box-shadow: var(--elevation-m);
+}
+```
+
+## Niveles de elevación
+
+<ElevationSamples />
+
+## Accesibilidad
+
+<A11yNote title="La sombra no basta como borde (WCAG 1.4.11)">
+  <div>
+    <strong>Añade un borde o contraste de fondo.</strong> Una sombra negra al 20 % no llega a 3:1 frente al fondo. Si la
+    sombra es lo único que delimita un elemento interactivo (por ejemplo, una tarjeta clicable), añade un borde
+    <code>Borders and dividers/Interactive</code>.
+  </div>
+  <div>
+    <strong>Modo de alto contraste.</strong> Con <code>forced-colors</code> (alto contraste de Windows) las sombras
+    desaparecen. Da a los elementos elevados un borde, aunque sea transparente en CSS: ese modo lo hace visible.
+  </div>
+</A11yNote>
+
+<A11yNote title="Capas y foco (WCAG 2.4.11 y 2.4.3)">
+  <div>
+    <strong>No tapes el foco.</strong> Un elemento elevado (cabecera fija, tooltip, banner) nunca puede ocultar el
+    elemento que tiene el foco del teclado.
+  </div>
+  <div>
+    <strong>Modales (nivel L).</strong> Al abrir un modal, el foco pasa a su interior y no sale de él hasta cerrarlo
+    (también con Esc). Al cerrarlo, vuelve al elemento que lo abrió. Usa <code>role="dialog"</code> y
+    <code>aria-modal="true"</code>, o el elemento nativo <code>&lt;dialog&gt;</code>.
+  </div>
+</A11yNote>

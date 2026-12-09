@@ -1,0 +1,86 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ContrastMatrix, NonTextContrast, A11yNote } from '../blocks/blocks';
+
+<Meta title="Fundamentos/Accesibilidad del color" />
+
+# 🎨 Color – Accesibilidad
+
+Las tablas de esta página **se calculan en vivo** a partir de los tokens, con la fórmula de contraste de WCAG 2.2. Si un color cambia en Figma, las ratios se actualizan al regenerar los tokens. Las ratios se redondean hacia abajo, para no dar por bueno un 4,49:1.
+
+## Matriz de contraste textual (texto y superficies)
+
+<div className="sb-unstyled ds-doc">
+  <table className="ds-doc__table">
+    <caption>Niveles de contraste para texto</caption>
+    <thead><tr><th scope="col">Nivel</th><th scope="col">Ratio mínima</th><th scope="col">Para</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><strong>AAA</strong></th><td>7:1</td><td>Texto normal, nivel reforzado (1.4.6)</td></tr>
+      <tr><th scope="row"><strong>AA</strong></th><td>4,5:1</td><td>Texto normal (1.4.3). Es el mínimo del sistema</td></tr>
+      <tr><th scope="row"><strong>AA texto grande</strong></th><td>3:1</td><td>Solo texto grande: desde 24px regular o 18,66px en negrita</td></tr>
+      <tr><th scope="row"><strong>No cumple</strong></th><td>menos de 3:1</td><td>No usar esa combinación para texto</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<ContrastMatrix
+  surfaces={['Surface/Default', 'Surface/Sunken', 'Surface/Dark', 'Surface/Accent', 'Surface/Accent 2']}
+  texts={[
+    'Text/Primary',
+    'Text/Secondary',
+    'Text/Inverse',
+    'Text/Disabled',
+    'Status/Error/text accent',
+    'Interaction/General interaction/Text link',
+  ]}
+/>
+
+Algunas cosas que se deducen de la matriz:
+
+- Sobre `Surface/Default` todo el texto cumple AA salvo `Text/Inverse`, que es blanco.
+- `Text/Secondary` sobre `Surface/Sunken` no llega a 4,5:1: solo vale para texto grande.
+- Sobre `Surface/Dark` y `Surface/Accent` el texto va siempre en `Text/Inverse`.
+- `Text/Disabled` está exento por WCAG (un control deshabilitado no tiene requisito de contraste), pero conviene que se siga leyendo.
+
+## Matriz de contraste no textual (bordes e iconos)
+
+Según el criterio **1.4.11 (Contraste no textual)**, los bordes que identifican un control, los iconos informativos y el indicador de foco necesitan **al menos 3:1** frente a la superficie que tienen al lado. Los separadores decorativos no lo necesitan.
+
+<NonTextContrast
+  rows={[
+    { token: 'Borders and dividers/Strong', surface: 'Surface/Default', use: 'Bordes de campos de formulario completados y de botones Secondary On light.' },
+    { token: 'Borders and dividers/Interactive', surface: 'Surface/Default', use: 'Bordes de campos de formulario y selectores en estado Default sin seleccionar.' },
+    { token: 'Borders and dividers/Medium', surface: 'Surface/Default', use: 'Solo separadores o elementos decorativos: no identifica controles.' },
+    { token: 'Borders and dividers/Default', surface: 'Surface/Default', use: 'Solo separadores o elementos decorativos.' },
+    { token: 'Borders and dividers/Subtle', surface: 'Surface/Default', use: 'Solo separadores o elementos decorativos.' },
+    { token: 'Borders and dividers/Accent', surface: 'Surface/Default', use: 'Bordes de selectores seleccionados y del indicador de escenario en el plano.' },
+    { token: 'Borders and dividers/Inverse', surface: 'Surface/Dark', use: 'Bordes de botones Secondary On dark.' },
+    { token: 'Status/Error/border', surface: 'Surface/Default', use: 'Borde de las notificaciones de error.' },
+    { token: 'Status/Warning/border', surface: 'Surface/Default', use: 'Borde de las notificaciones de aviso.' },
+    { token: 'Status/Success/border', surface: 'Surface/Default', use: 'Borde de las notificaciones de éxito.' },
+    { token: 'Status/Info/border', surface: 'Surface/Default', use: 'Borde de las notificaciones informativas.' },
+    { token: 'Icon/default', surface: 'Surface/Default', use: 'Iconos de botones Secondary y Ghost On light, y de elementos principales que no son de estado.' },
+    { token: 'Icon/subtle', surface: 'Surface/Default', use: 'Iconos de menor énfasis y de botones deshabilitados.' },
+    { token: 'Icon/inverse', surface: 'Surface/Dark', use: 'Iconos de botones Primary, y de Secondary y Ghost On dark.' },
+    { token: 'Icon/brand', surface: 'Surface/Default', use: 'Iconos de marca.' },
+    { token: 'Icon/error', surface: 'Surface/Default', use: 'Icono de las notificaciones de error y de error en campos de formulario.' },
+    { token: 'Icon/warning', surface: 'Surface/Default', use: 'Icono de las notificaciones de aviso.' },
+    { token: 'Icon/success', surface: 'Surface/Default', use: 'Icono de las notificaciones de éxito.' },
+    { token: 'Icon/info', surface: 'Surface/Default', use: 'Icono de las notificaciones informativas.' },
+  ]}
+/>
+
+<A11yNote title="Independencia del color (WCAG 1.4.1)">
+  <div>Ningún estado, error, enlace o dato de una gráfica se transmite <strong>solo</strong> con el color.</div>
+  <div>
+    <strong>Estados</strong> (Error, Success, Warning, Info): color + un icono propio (Error, Check, Warning, Info) +
+    un texto que lo diga.
+  </div>
+  <div>
+    <strong>Enlaces dentro de párrafos</strong>: color + subrayado por defecto (<code>--links-m-textdecoration</code>),
+    o un contraste de al menos 3:1 frente al texto de alrededor y un cambio visual en hover y en foco.
+  </div>
+  <div>
+    <strong>Butacas</strong>: cada precio tiene su color (<code>Seat/bg available price 1–4</code>), pero el precio
+    se indica también con texto o con una forma.
+  </div>
+</A11yNote>
