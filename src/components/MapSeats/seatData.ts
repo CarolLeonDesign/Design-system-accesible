@@ -87,7 +87,9 @@ const zone2: RawSeat[] = zone2Ys.flatMap((y, i) => [
   { x: 24, y, rate: 'C' as const, row: zone2Ys.length - i },
 ]);
 
-/* ---------- Zona 3: Entresuelo (curva) ---------- */
+/* ---------- Zona 3: Entresuelo (curva) ----------
+ * Son 2 filas: la 1 es la curva, de izquierda a derecha (2 C baja visibilidad, 4 C, 16 D y 3 C),
+ * y la 2 son las 6 butacas C de arriba. */
 const zone3Groups: { row: number; rate: Rate; seats: [number, number][]; lowVision?: [number, number][] }[] = [
   {
     row: 1,
@@ -99,12 +101,12 @@ const zone3Groups: { row: number; rate: Rate; seats: [number, number][]; lowVisi
   },
   { row: 2, rate: 'C', seats: [[180, 31], [204, 25], [227, 19], [250, 12], [273, 6], [296, 0]] },
   {
-    row: 3,
+    row: 1,
     rate: 'C',
     seats: [[3, 147], [24, 135], [45, 123], [65, 111], [86, 99], [107, 87]],
     lowVision: [[3, 147], [24, 135]],
   },
-  { row: 4, rate: 'C', seats: [[599, 87], [620, 99], [641, 111]] },
+  { row: 1, rate: 'C', seats: [[599, 87], [620, 99], [641, 111]] },
 ];
 const zone3: RawSeat[] = zone3Groups.flatMap((g) =>
   g.seats.map(([x, y]) => ({
@@ -112,8 +114,7 @@ const zone3: RawSeat[] = zone3Groups.flatMap((g) =>
     y,
     rate: g.rate,
     row: g.row,
-    // Para el teclado el plano son 2 filas: la curva (butacas C de los lados y D) y las 6 butacas C de arriba
-    navRow: g.row === 2 ? 2 : 1,
+    navRow: g.row,
     lowVision: g.lowVision?.some(([lx, ly]) => lx === x && ly === y),
   })),
 );

@@ -51,22 +51,22 @@ export const Zona3Teclado = meta.story({
     const seat = (name: RegExp) => canvas.getByRole('button', { name });
     await userEvent.tab();
     // Entra por la primera butaca de la fila 1: C de baja visibilidad
-    await expect(seat(/Fila 3, Asiento 1, Tarifa C, Baja visibilidad/)).toHaveFocus();
+    await expect(seat(/Fila 1, Asiento 1, Tarifa C, Baja visibilidad/)).toHaveFocus();
     await userEvent.keyboard('{ArrowRight}{ArrowRight}');
-    await expect(seat(/Fila 3, Asiento 3, Tarifa C, 26/)).toHaveFocus();
+    await expect(seat(/Fila 1, Asiento 3, Tarifa C, 26/)).toHaveFocus();
     await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}');
     // Tras las C de la izquierda siguen las D
-    await expect(seat(/Fila 1, Asiento 1, Tarifa D/)).toHaveFocus();
+    await expect(seat(/Fila 1, Asiento 7, Tarifa D/)).toHaveFocus();
     await userEvent.keyboard('{ArrowUp}');
     await expect(seat(/Fila 2, Asiento 1, Tarifa C/)).toHaveFocus();
     await userEvent.keyboard('{ArrowRight}');
     await expect(seat(/Fila 2, Asiento 2, Tarifa C/)).toHaveFocus();
     await userEvent.keyboard('{ArrowDown}');
-    await expect(seat(/Fila 1, Asiento 3, Tarifa D/)).toHaveFocus();
+    await expect(seat(/Fila 1, Asiento 9, Tarifa D/)).toHaveFocus();
     await userEvent.keyboard('{End}');
-    await expect(seat(/Fila 4, Asiento 3, Tarifa C/)).toHaveFocus();
+    await expect(seat(/Fila 1, Asiento 25, Tarifa C/)).toHaveFocus();
     await userEvent.keyboard('{ArrowDown}');
-    await expect(seat(/Fila 4, Asiento 3, Tarifa C/)).toHaveFocus();
+    await expect(seat(/Fila 1, Asiento 25, Tarifa C/)).toHaveFocus();
   },
 });
 
