@@ -127,6 +127,36 @@ export const Focus = meta.story({
 });
 
 /**
+ * Teclado del patrón Button de la APG (ver Button.a11y.ts): Tab llega al botón
+ * y tanto Enter como Espacio lo activan.
+ */
+export const Teclado = meta.story({
+  parameters: { keepFocus: true },
+  play: async ({ canvas, userEvent, args, step }) => {
+    const button = canvas.getByRole('button', { name: 'Seleccionar butacas' });
+
+    await step('Tab: el botón recibe el foco', async () => {
+      await userEvent.tab();
+      await expect(button).toHaveFocus();
+    });
+
+    await step('Enter: activa el botón', async () => {
+      await userEvent.keyboard('{Enter}');
+      await expect(args.onClick).toHaveBeenCalledTimes(1);
+    });
+
+    await step('Espacio: activa el botón', async () => {
+      await userEvent.keyboard(' ');
+      await expect(args.onClick).toHaveBeenCalledTimes(2);
+    });
+
+    await step('Tras activarlo, el foco se queda en el botón', async () => {
+      await expect(button).toHaveFocus();
+    });
+  },
+});
+
+/**
  * Grupo de botones: como mucho un Primary por grupo, todos de la misma talla
  * y con `role="group"` y un `aria-label`. Separación: L 16px, M 12px, S 8px.
  */

@@ -1,7 +1,8 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as DateHourSelectorStories from './DateHourSelector.stories';
+import contract from './DateHourSelector.a11y';
 import { Availability, AvailabilityLegend } from '../Availability/Availability';
-import { TokenTable, DocTable, Example, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+import { TokenTable, DocTable, Example, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
 import { A11yNote } from '../../docs/blocks/blocks';
 
 <Meta of={DateHourSelectorStories} />
@@ -134,11 +135,18 @@ Tokens semánticos aplicados por estado y por el subcomponente Availability.
 
 ## Guías de accesibilidad
 
+<A11yContractDoc contract={contract} />
+
+<Canvas of={DateHourSelectorStories.Teclado} />
+
+<A11yNote title="Botones conmutables que se recorren con flechas">
+  Como pide la ficha de Figma, el calendario es una sola parada de Tab y se recorre con las flechas, Inicio y Fin. Cada fecha sigue siendo un botón con `aria-pressed` (no el patrón Radio Group de la APG): las flechas solo mueven el foco y Enter o Espacio seleccionan. El foco itinerante lo da `useRovingFocus` (`src/a11y/useRovingFocus.ts`).
+</A11yNote>
+
 **Grupo de opción única (1.3.1 · 4.1.2):**
 
-- Los selectores de fecha forman parte de un calendario. Tab entra al calendario (en la fecha seleccionada o en la primera con función) y con las flechas va pasando de día.
-- Cada selector es un botón con `aria-pressed`.
-- Se selecciona con Intro o Espacio.
+- Los selectores de fecha forman parte de un calendario: un `role="group"` con `aria-labelledby` apuntando al mes. Tab entra al calendario en la fecha seleccionada y con las flechas va pasando de día.
+- Cada selector es un botón con `aria-pressed`; solo uno del grupo está pulsado. Se selecciona con Intro o Espacio.
 
 **Nombre accesible completo:**
 
@@ -184,7 +192,7 @@ Tokens semánticos aplicados por estado y por el subcomponente Availability.
       ['Selección única', 'Solo una tarjeta del grupo tiene Selected = Yes; al elegir otra, la anterior se deselecciona.'],
     ] },
     { title: 'Teclado', items: [
-      ['Navegación', 'Tab entra al grupo en la tarjeta seleccionada; las flechas recorren las funciones; Espacio o Intro selecciona.'],
+      ['Navegación', 'Tab entra al grupo en la tarjeta seleccionada y el siguiente Tab sale del calendario; las flechas, Inicio y Fin recorren las funciones sin seleccionar; Espacio o Intro selecciona.'],
     ] },
     { title: 'Lectores de pantalla', items: [
       ['Nombre completo', 'Se anuncia fecha completa (día de la semana, día y mes) u hora, precio desde, disponibilidad y estado («pulsado»).'],

@@ -82,6 +82,8 @@ export function SmallTab({ items, defaultSelected = 0, selected, onChange, class
           role="tabpanel"
           id={`${baseId}-panel-${i}`}
           aria-labelledby={`${baseId}-tab-${i}`}
+          // APG Tabs: el panel entra en el orden de tabulación porque su primer contenido no es enfocable
+          tabIndex={0}
           hidden={i !== current}
           className="small-tab__panel"
         >

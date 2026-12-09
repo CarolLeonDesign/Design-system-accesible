@@ -1,6 +1,7 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as TicketSelectorStories from './TicketSelector.stories';
-import { TokenTable, DocTable, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+import contract from './TicketSelector.a11y';
+import { TokenTable, DocTable, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
 
 <Meta of={TicketSelectorStories} />
 
@@ -110,6 +111,10 @@ Tokens semánticos aplicados por variante y estado.
 
 ## Guías de accesibilidad
 
+<A11yContractDoc contract={contract} />
+
+<Canvas of={TicketSelectorStories.Teclado} />
+
 **Nombre accesible completo:**
 
 - El lector anuncia: «Patio de butacas de 18,00 € a 28,00 €, 24 entradas disponibles, botón de alternar, no pulsado» y, por estar en una lista, «1 de 3».
@@ -151,6 +156,7 @@ Tokens semánticos aplicados por variante y estado.
     ] },
     { title: 'Teclado', items: [
       ['Foco visible', 'La tarjeta con foco muestra el doble anillo, distinto del borde de selección.'],
+      ['Navegación', 'Tab y Mayús + Tab recorren las zonas una a una, también las agotadas; Espacio o Intro selecciona; las flechas no hacen nada.'],
     ] },
     { title: 'Lectores de pantalla', items: [
       ['Nombre, rol y estado', 'Se anuncia nombre de la zona, rango de precios legible, disponibilidad y que es un botón de selección.'],
