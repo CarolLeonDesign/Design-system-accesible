@@ -1,0 +1,164 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TicketSelectorStories from './TicketSelector.stories';
+import { TokenTable, DocTable, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+
+<Meta of={TicketSelectorStories} />
+
+# TicketSelector
+
+El componente TicketSelector es una tarjeta seleccionable que presenta una zona del teatro con su rango de precios y las entradas disponibles.
+
+Se usa en la pantalla «Elige tus entradas» para escoger la zona antes de seleccionar butacas. Las tarjetas funcionan como un grupo de opción única.
+
+<Canvas of={TicketSelectorStories.SinSeleccionar} />
+<Controls of={TicketSelectorStories.SinSeleccionar} />
+
+## Anatomía
+
+Cada instancia del componente consta de los siguientes elementos estructurales:
+
+1. **Contenedor:** superficie blanca con borde y radio LG. El grosor y color del borde comunican el estado (1px sin seleccionar, 2px seleccionado).
+2. **Nombre de la zona:** Text / S / Bold en Text / Primary.
+3. **Rango de precios:** precio mínimo y máximo de la zona (Heading / M).
+4. **Disponibilidad:** número de entradas libres (Disclaimer / Bold Italic) en Status / Info / text accent.
+
+## Variantes y estados
+
+Dos variantes de selección (No / Yes) combinadas con los estados de interacción.
+
+### Sin seleccionar (Selected = No)
+
+**Uso:** zonas disponibles que la persona aún no ha elegido.
+
+**Superficie:** borde Interactive de 1px.
+
+### Seleccionada (Selected = Yes)
+
+**Uso:** zona elegida actualmente. Solo puede haber una seleccionada.
+
+**Superficie:** borde Accent de 2px (cambia color y grosor).
+
+<Canvas of={TicketSelectorStories.Seleccionada} />
+
+### Estados de interacción
+
+<DocTable
+  caption="Estados por variante"
+  columns={['Estado', 'Selected = No', 'Selected = Yes', 'En código']}
+  rows={[
+    ['Default', 'Borde Interactive 1px', 'Borde Accent 2px', <code>selected</code>],
+    ['Hover', 'El borde pasa a 2px', 'Borde Interaction / Hover', <code>:hover</code>],
+    ['Focus', 'Doble anillo', 'Doble anillo', <code>:focus-visible</code>],
+    ['Pressed', '— No aplica', 'Igual que Default', <code>:active</code>],
+    ['Disable', 'Surface / Disabled, sin borde, textos Text / Disabled y «Entradas agotadas»', '— No aplica', <code>soldOut</code>],
+  ]}
+/>
+
+Ver [especificaciones de foco](?path=/docs/fundamentos-foco--docs).
+
+<Canvas of={TicketSelectorStories.Hover} />
+<Canvas of={TicketSelectorStories.HoverSeleccionada} />
+<Canvas of={TicketSelectorStories.Focus} />
+<Canvas of={TicketSelectorStories.Agotada} />
+
+## Espaciado y dimensiones
+
+La tarjeta ocupa el ancho de su columna (416px en escritorio) y crece en altura con el contenido.
+
+<DocTable
+  caption="Medidas de TicketSelector"
+  columns={['Elemento', 'Valor', 'Token']}
+  rows={[
+    ['Padding vertical', '12px', <code>--spacing-12</code>],
+    ['Padding horizontal', '16px', <code>--spacing-16</code>],
+    ['Gap entre bloques', '4px', <code>--spacing-4</code>],
+    ['Radio de borde', '8px', <code>--border-radius-lg</code>],
+    ['Borde', '1px (sin seleccionar) / 2px (seleccionada y hover)', <><code>--border-width-thin</code> · <code>--border-width-medium</code></>],
+    ['Separación entre tarjetas', '16px', <code>--spacing-16</code>],
+    ['Tipografía', '—', 'Text / S / Bold · Heading / M · Disclaimer / Bold Italic'],
+  ]}
+/>
+
+## Tokens y propiedades
+
+Tokens semánticos aplicados por variante y estado.
+
+<TokenTable
+  caption="Tokens por variante y estado"
+  columns={['Variante · Estado', 'Background', 'Border', 'Texto']}
+  rows={[
+    ['No · Default', 'Surface/Default', 'Borders and dividers/Interactive', 'Text/Primary'],
+    ['No · Hover', 'Surface/Default', 'Borders and dividers/Interactive', 'Text/Primary'],
+    ['No · Disable', 'Surface/Disabled', '—', 'Text/Disabled'],
+    ['Yes · Default / Pressed', 'Surface/Default', 'Borders and dividers/Accent', 'Text/Primary'],
+    ['Yes · Hover', 'Surface/Default', 'Interaction/General interaction/Hover', 'Text/Primary'],
+    ['Focus (ambas)', 'Surface/Default', 'Focus style', 'Text/Primary'],
+    ['Disponibilidad', '—', '—', 'Status/Info/text accent'],
+  ]}
+/>
+
+### Propiedades del componente en Figma
+
+<DocTable
+  caption="Propiedades de Figma y props de código"
+  columns={['Propiedad', 'Tipo', 'Valores', 'Uso', 'En código']}
+  rows={[
+    ['Selected', 'Variante', 'No · Yes', 'Indica si la zona está elegida.', <code>selected</code>],
+    ['State', 'Variante', 'Default · Hover · Focus · Pressed · Disable', 'Estado de interacción (Pressed solo con Selected = Yes; Disable solo con Selected = No).', <>pseudoclases y <code>soldOut</code></>],
+  ]}
+/>
+
+## Guías de accesibilidad
+
+**Nombre accesible completo:**
+
+- El lector anuncia: «Patio de butacas de 18,00 € a 28,00 €, 24 entradas disponibles, botón de alternar, no pulsado» y, por estar en una lista, «1 de 3».
+- Cada tarjeta es un `<li>` dentro de una lista `<ul aria-label="Zonas entradas">`, para que el lector anuncie «lista, 3 elementos».
+
+**Estado seleccionado (1.4.1 · 1.4.11):**
+
+- La selección cambia color y grosor del borde (1px → 2px) y se expone con `aria-pressed`. Al hacer clic se recarga y va a esa zona del mapa.
+- Borde Accent sobre blanco: 4,9:1 (≥ 3:1).
+
+**Disponibilidad y contraste (1.4.3):**
+
+- Texto Status / Info / text accent sobre blanco: 5,1:1 (AA). Es texto de 12px: no lo reduzcas más.
+- Si una zona se agota, comunícalo con texto («Entradas agotadas») y `aria-disabled`, no solo atenuando la tarjeta.
+- Variante Disable (Selected = No): fondo Surface / Disabled, texto Text / Disabled y «Entradas agotadas». Su contraste está exento por 1.4.3 al ser un control inactivo, pero el estado nunca se comunica solo por el color.
+
+<Canvas of={TicketSelectorStories.Grupo} />
+
+## Do's y Don'ts
+
+<DosAndDonts
+  intro={{ do: 'Guía de recomendaciones para el uso del componente TicketSelector:', dont: 'Evita estos errores comunes cuando usas el componente TicketSelector:' }}
+  dos={[
+    { text: <><strong>Información comparable:</strong> muestra en todas las tarjetas los mismos datos y en el mismo orden (zona, precios, disponibilidad) para facilitar la comparación.</> },
+    { text: <><strong>Disponibilidad en texto:</strong> indica el número de entradas con palabras; no uses solo un color o un indicador gráfico.</> },
+  ]}
+  donts={[
+    { text: <><strong>No ocultar la disponibilidad:</strong> sin ese dato la persona no sabe si la zona tiene sitio hasta entrar al mapa.</> },
+    { text: <><strong>No abreviar los precios:</strong> quitar la moneda o los decimales hace ambiguo el rango, también para el lector de pantalla.</> },
+  ]}
+/>
+
+## 📋 Criterios de aceptación (QA)
+
+<Acceptance
+  groups={[
+    { title: 'Estructura y variantes', items: [
+      ['Renderizado', 'Cada tarjeta muestra zona, rango de precios con moneda y entradas disponibles.'],
+    ] },
+    { title: 'Teclado', items: [
+      ['Foco visible', 'La tarjeta con foco muestra el doble anillo, distinto del borde de selección.'],
+    ] },
+    { title: 'Lectores de pantalla', items: [
+      ['Nombre, rol y estado', 'Se anuncia nombre de la zona, rango de precios legible, disponibilidad y que es un botón de selección.'],
+      ['Agotado', 'Una zona sin entradas se anuncia como no disponible: Selected = No · State = Disable, con aria-disabled="true", y no se puede seleccionar con clic ni con teclado.'],
+    ] },
+    { title: 'Contraste y reflujo', items: [
+      ['Contraste', 'Textos ≥ 4,5:1 y bordes de estado ≥ 3:1 sobre la superficie. La variante Disable queda exenta, pero se distingue por el texto «Entradas agotadas».'],
+      ['Zoom al 200 % y 320px', 'Las tarjetas se apilan a una columna y el rango de precios pasa de línea sin truncarse.'],
+    ] },
+  ]}
+/>

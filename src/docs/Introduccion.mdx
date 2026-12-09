@@ -31,7 +31,13 @@ El diseño vive en Figma: [Proyecto – Curso weAAAre · Foundations & Component
 ## Cómo está organizado
 
 - **Fundamentos**: una página por cada frame de la sección *Foundations* de Figma: tipografía, color, accesibilidad del color, elevaciones, iconos, espaciado, radios y bordes, y foco.
-- **Componentes**: cada componente con sus variantes, controles y documentación.
+- **Componentes**: los componentes de la sección *Componentes + documentación* de Figma, en el orden del proceso de compra. Cada uno tiene una página **Docs** con las mismas secciones que su frame «Documentation» de Figma (anatomía, variantes, espaciado, tokens, accesibilidad, Do's y Don'ts y criterios de aceptación) y una historia por variante y estado:
+  - Navegación: NavBar.
+  - Fecha y hora: DateHourSelector y Availability.
+  - Zona y butacas: TicketSelector, SmallTab, MapZones, MapSeats, SeatsTypes y Tooltip.
+  - Resumen de compra: TimerAdvice, Ticket, Notification y TextField.
+  - Base: Button e Icon.
+- Los estados de interacción (Hover, Focus, Pressed) se ven en historias que los fuerzan con el addon *Pseudo States*; en código los da el navegador.
 
 ## Revisar la accesibilidad
 

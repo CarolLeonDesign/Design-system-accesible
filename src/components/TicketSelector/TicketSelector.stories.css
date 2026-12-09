@@ -1,0 +1,3 @@
+/* Columna de 416px, como en Figma; 16px entre tarjetas */
+.ticket-selector-stories__column { max-width: calc(var(--spacing-120) * 3 + var(--spacing-56)); }
+.ticket-selector-stories__list { display: grid; gap: var(--spacing-16); margin: 0; padding: 0; list-style: none; }

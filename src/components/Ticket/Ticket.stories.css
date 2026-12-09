@@ -1,0 +1,18 @@
+/* Ancho del panel de resumen en Figma: 448px. Separación entre tickets: 8px */
+.ticket-stories__list {
+  display: grid;
+  gap: var(--spacing-8);
+  max-width: calc(var(--spacing-120) * 3 + var(--spacing-88));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ticket-stories__panel { display: grid; gap: var(--spacing-12); }
+.ticket-stories__title {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-family-roboto);
+  font-size: var(--text-s-bold-fontsize);
+  line-height: var(--text-s-bold-lineheight);
+  font-weight: var(--text-s-bold-fontweight);
+}

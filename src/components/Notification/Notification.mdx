@@ -1,0 +1,186 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as NotificationStories from './Notification.stories';
+import { Notification } from './Notification';
+import { TokenTable, DocTable, Example, Anatomy, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+
+<Meta of={NotificationStories} />
+
+# Notification
+
+El componente Notification comunica mensajes relevantes, cambios de estado o retroalimentación del sistema a la persona usuaria sin interrumpir necesariamente su flujo de trabajo principal.
+
+Se sitúan en el panel derecho del proceso de compra o en la parte superior de la pantalla de resumen.
+
+<Canvas of={NotificationStories.Info} />
+<Controls of={NotificationStories.Info} />
+
+## Anatomía
+
+Cada instancia del componente consta de los siguientes elementos estructurales:
+
+<Anatomy
+  parts={[
+    'Contenedor',
+    'Icono de estado: refuerza visualmente el tipo de notificación sin depender únicamente del color.',
+    'Mensaje',
+    'Botón de cierre (opcional): permite descartar manualmente la notificación.',
+  ]}
+>
+  <Notification type="Warning" dismissible="Yes" dismissLabel="Cerrar aviso de ejemplo">Las butacas seleccionadas no son contiguas.</Notification>
+</Anatomy>
+
+**Configuraciones de cierre:**
+
+- **Persistente** (`dismissible="No"`): sin botón de cierre; permanece visible mientras persista la condición o el contexto del mensaje.
+- **Descartable** (`dismissible="Yes"`): incluye el botón de cierre a la derecha.
+
+## Variantes y superficies
+
+El sistema contempla cuatro variantes semánticas de estado, diseñadas para funcionar sobre superficies claras.
+
+<DocTable
+  caption="Variantes de Notification"
+  columns={['Variante', 'Uso', 'Superficie', 'Icono', 'Ejemplo']}
+  rows={[
+    ['Info', 'Información general, avisos neutrales del sistema o cambios que no requieren una acción inmediata.', 'Contenedor claro con borde e icono «i» en azul semántico.', 'Icon / Info', <Notification type="Info">Puedes cambiar tus butacas hasta que confirmes la compra.</Notification>],
+    ['Warning', 'Advertencias preventivas, estados que requieren atención o información de ayuda contextual.', 'Contenedor claro con borde e icono «!» en amarillo oscuro semántico.', 'Icon / Warning', <Notification type="Warning">Las butacas seleccionadas no son contiguas.</Notification>],
+    ['Error', 'Errores críticos, fallos en el envío de un formulario o acciones que no han podido completarse.', 'Contenedor claro con borde e icono «x» en rojo semántico.', 'Icon / Error', <Notification type="Error">No se ha podido completar el pago.</Notification>],
+    ['Success', 'Confirmación positiva tras completar una acción con éxito.', 'Contenedor claro con borde e icono «✓» en verde semántico.', 'Icon / Check', <Notification type="Success">Código promocional aplicado.</Notification>],
+  ]}
+/>
+
+## Espaciado y dimensiones
+
+El componente se adapta al ancho del contenedor padre (Fill container) y mantiene una estructura interna constante:
+
+<DocTable
+  caption="Medidas de Notification"
+  columns={['Elemento', 'Valor', 'Token']}
+  rows={[
+    ['Padding vertical', '8px', <code>--spacing-8</code>],
+    ['Padding horizontal', '8px', <code>--spacing-8</code>],
+    ['Gap icono de estado – texto', '8px', <code>--spacing-8</code>],
+    ['Texto – botón de cierre', '8px', <code>--spacing-8</code>],
+    ['Radio de borde', '8px', <code>--border-radius-lg</code>],
+    ['Grosor del borde', '2px', <code>--border-width-medium</code>],
+    ['Icono de estado', '24px', 'Icon size 24px'],
+    ['Botón de cierre', '32 × 32px', 'Button / Ghost · Icon · S · On light'],
+    ['Tipografía del mensaje', '16/24 Bold', 'Text / S / Bold'],
+  ]}
+/>
+
+## Tokens y propiedades por variante
+
+<TokenTable
+  caption="Tokens por variante"
+  columns={['Variante', 'Background', 'Border', 'Leading icon', 'Text']}
+  rows={[
+    ['Info', 'Status/Info/bg', 'Status/Info/border', 'Icon/info', 'Status/Info/text'],
+    ['Warning', 'Status/Warning/bg', 'Status/Warning/border', 'Icon/warning', 'Status/Warning/text'],
+    ['Error', 'Status/Error/bg', 'Status/Error/border', 'Icon/error', 'Status/Error/text'],
+    ['Success', 'Status/Success/bg', 'Status/Success/border', 'Icon/success', 'Status/Success/text'],
+  ]}
+/>
+
+### Estados interactivos del botón de cierre (Dismiss)
+
+Ver [Button / Ghost · On light · S](?path=/docs/componentes-button--docs).
+
+<Canvas of={NotificationStories.Descartable} />
+
+## Guías de accesibilidad
+
+**Regiones vivas:**
+
+- Las variantes **Error** se declaran con `role="alert"` para interrumpir al lector de pantalla ante problemas críticos (ej.: cuando se va a acabar el tiempo de compra de entrada).
+- Las variantes **Info, Success y Warning** usan `role="status"` para anunciarse cuando el usuario finalice su lectura actual (ej.: las butacas seleccionadas no son contiguas).
+
+**Identificación no dependiente del color (1.4.1):**
+
+- El estado se transmite mediante icono específico (i, x, ✓, !) y texto oculto que le da un nombre accesible (`sr-only`, ej. «Error: »), nunca solo por el color del borde.
+- El SVG del icono lleva `aria-hidden="true"`.
+
+**Botón de cierre y tamaño de objetivo (2.5.8):**
+
+- Debe ser un `<button type="button">` nativo con `aria-label="Cerrar notificación"` (mejor si dice qué se cierra: `dismissLabel`).
+- Área táctil de 32 × 32px CSS.
+- Al cerrarse con teclado, el foco debe reubicarse en el elemento anterior o posterior y no perderse en el `<body>`. El componente avisa con `onDismiss`; quien lo usa mueve el foco:
+
+<Canvas of={NotificationStories.GestionDelFoco} />
+
+## Do's y Don'ts
+
+<DosAndDonts
+  intro={{ do: 'Guía de recomendaciones para el uso del componente Notification:', dont: 'Evita estos errores comunes cuando usas el componente Notification:' }}
+  dos={[
+    { text: <><strong>Mensajes breves y accionables:</strong> redacta textos directos (1 o 2 líneas máximo) explicando qué ocurrió y, en caso de error, cómo resolverlo.</>, example: <Notification type="Error">El código no es válido. Revísalo e inténtalo de nuevo.</Notification> },
+    { text: <><strong>Ubicación contextual:</strong> sitúa la notificación justo encima del bloque o formulario al que hace referencia.</> },
+  ]}
+  donts={[
+    { text: <><strong>No mezclar semánticas:</strong> no utilices la variante Error para avisos neutrales ni Warning para confirmaciones positivas.</>, example: <Notification type="Warning">Código promocional aplicado.</Notification> },
+    { text: <><strong>No ocultar mensajes críticos:</strong> evita la variante que se puede cerrar en notificaciones que contengan instrucciones o errores importantes.</>, example: <Notification type="Error" dismissible="Yes" dismissLabel="Cerrar error de ejemplo">No se ha podido completar el pago.</Notification> },
+  ]}
+/>
+
+## Composición y grupos de notificaciones
+
+Cuando coinciden varias notificaciones en pantalla o se integran dentro de un flujo complejo, deben seguir estas pautas de jerarquía y orden:
+
+### Jerarquía y límite simultáneo
+
+- **Prioridad de visualización:** si ocurren varios estados a la vez, se muestran en orden de criticidad de arriba hacia abajo: Error → Warning → Info → Success.
+- **Límite recomendado:** evita apilar más de 3 notificaciones simultáneas en una misma vista para no desplazar el contenido principal fuera del área visible.
+
+<Canvas of={NotificationStories.Apiladas} />
+
+### Alineación y ubicación
+
+- **Notificaciones de página (page-level):** se alinean en la parte superior del área de contenido principal, ocupando el 100 % del ancho de la columna.
+- **Notificaciones en formulario (inline / section-level):** se sitúan inmediatamente debajo del título del formulario y antes del primer campo de entrada.
+
+### Espaciado (stacking)
+
+- Separación vertical entre notificaciones apiladas: **8px** (`--spacing-8`).
+- Margen inferior respecto al contenido siguiente: **mínimo 16px** (`--spacing-16`).
+
+### Accesibilidad
+
+- **Orden de tabulación:** si hay varias notificaciones descartables apiladas, el foco del teclado recorre los botones de cierre en el mismo orden visual de arriba hacia abajo.
+- **No robar el foco al aparecer:** la aparición dinámica de una notificación no debe mover automáticamente el foco del teclado del usuario (el anuncio se delega en `role="alert"` o `role="status"`).
+
+<Canvas of={NotificationStories.MensajeLargo} />
+
+## 📋 Criterios de aceptación (QA)
+
+<Acceptance
+  groups={[
+    {
+      title: 'Estructura, variantes y contraste visual',
+      items: [
+        ['Renderizado y variantes semánticas', 'El componente, en cualquiera de sus 4 variantes (Info, Warning, Error, Success), cuando se muestra en pantalla, debe aplicar el contenedor con el borde y el icono correspondientes a su token semántico.'],
+        ['Independencia del color', 'Cada variante debe mostrar obligatoriamente su icono de estado específico y un prefijo textual accesible (sr-only: «Error:», «Aviso:», «Éxito:», «Información:»).'],
+      ],
+    },
+    {
+      title: 'Regiones vivas y lectores de pantalla',
+      items: [
+        ['Anuncio dinámico sin robar el foco', 'Cuando una notificación aparece dinámicamente en pantalla (por ejemplo, al seleccionar butacas no contiguas o al fallar un pago), el lector de pantalla debe anunciarla automáticamente sin mover el foco del teclado del elemento en el que estaba el usuario.'],
+        ['Prioridad según severidad', 'Error se declara con role="alert"; Info, Success y Warning con role="status".'],
+      ],
+    },
+    {
+      title: 'Botón de cierre e interacción',
+      items: [
+        ['Semántica y nombre accesible', 'Si la notificación es descartable, el botón de cierre debe ser un <button type="button"> nativo con un aria-label descriptivo (ej. «Cerrar notificación» o «Cerrar aviso de butacas no contiguas») y su icono interno oculto con aria-hidden="true".'],
+        ['Navegación por teclado', 'El botón de cierre debe ser alcanzable con Tab, mostrar el doble anillo de foco y cerrarse al pulsar Enter o Espacio.'],
+        ['Gestión del foco al cerrar', 'Al cerrarse, el foco debe reubicarse en el elemento anterior o posterior.'],
+      ],
+    },
+    {
+      title: 'Reflujo',
+      items: [
+        ['Zoom al 200 % y contenido multilínea', 'Con mensajes largos (2 o más líneas) o al ampliar el navegador al 200 %, el texto debe fluir correctamente sin truncarse ni solaparse con el icono de estado o el botón de cierre.'],
+      ],
+    },
+  ]}
+/>
