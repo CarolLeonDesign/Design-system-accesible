@@ -1,0 +1,33 @@
+/* TimerAdvice: Figma «TimerAdvice». 48px de alto, ancho del contenedor. */
+.timer-advice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--spacing-48);
+  padding: var(--spacing-8);
+  border: var(--border-width-thin) solid var(--borders-and-dividers-strong);
+  border-radius: var(--border-radius-lg);
+  background: var(--status-info-bg);
+  font-family: var(--font-family-roboto);
+}
+
+.timer-advice__message { display: flex; flex: 1; align-items: center; gap: var(--spacing-8); min-width: 0; }
+.timer-advice__icon { flex: none; color: var(--icon-default); }
+
+.timer-advice__text {
+  margin: 0;
+  color: var(--status-info-text);
+  font-size: var(--text-xs-bold-fontsize);
+  line-height: var(--text-xs-bold-lineheight);
+  font-weight: var(--text-xs-bold-fontweight);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: active) {
+  .timer-advice { border-color: CanvasText; }
+  .timer-advice__icon { color: CanvasText; }
+}

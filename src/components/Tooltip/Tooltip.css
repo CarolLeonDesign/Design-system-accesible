@@ -1,0 +1,55 @@
+/* Tooltip: Figma «Tooltip» (Type × Available). */
+.tooltip {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  box-sizing: border-box;
+  padding: var(--spacing-12) var(--spacing-16);
+  border: var(--border-width-thin) solid var(--borders-and-dividers-default);
+  border-radius: var(--border-radius-lg);
+  background: var(--surface-default);
+  box-shadow: var(--elevation-m);
+  color: var(--text-primary);
+  font-family: var(--font-family-roboto);
+  font-size: var(--text-xs-regular-fontsize);
+  line-height: var(--text-xs-regular-lineheight);
+  font-weight: var(--text-xs-regular-fontweight);
+}
+.tooltip--unavailable { background: var(--surface-sunken); }
+
+.tooltip p { margin: 0; }
+.tooltip strong { font-weight: var(--text-xs-bold-fontweight); }
+
+.tooltip__main { display: flex; flex-direction: column; gap: var(--spacing-12); }
+.tooltip__main--divided {
+  padding-block-end: var(--spacing-4);
+  border-bottom: var(--border-width-thin) solid var(--borders-and-dividers-default);
+}
+
+.tooltip__zone,
+.tooltip__seat-type {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  font-weight: var(--text-xs-bold-fontweight);
+  white-space: nowrap;
+}
+
+.tooltip__location { display: flex; align-items: center; gap: var(--spacing-12); white-space: nowrap; }
+.tooltip__divider { width: var(--border-width-thin); height: var(--spacing-16); background: var(--borders-and-dividers-default); }
+
+.tooltip__price {
+  font-size: var(--text-m-bold-fontsize);
+  line-height: var(--text-m-bold-lineheight);
+  font-weight: var(--text-m-bold-fontweight);
+}
+
+.tooltip__pmr { width: var(--spacing-24); height: var(--spacing-24); }
+
+/* Icono PMR */
+.map-pmr__bg { fill: var(--special-color-movilidad-reducida); }
+.map-pmr__symbol { fill: var(--neutral-white); }
+
+@media (forced-colors: active) {
+  .tooltip { border-color: CanvasText; }
+}

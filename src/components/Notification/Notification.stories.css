@@ -1,0 +1,4 @@
+/* Ancho del panel de resumen en Figma: 448px */
+.notification-stories__frame { max-width: calc(var(--spacing-120) * 3 + var(--spacing-88)); }
+.notification-stories__stack { display: grid; gap: var(--spacing-8); justify-items: start; }
+.notification-stories__stack > .notification { justify-self: stretch; }

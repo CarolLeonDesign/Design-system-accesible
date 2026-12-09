@@ -1,0 +1,70 @@
+/* Bloques de documentación de componentes. Solo tokens. */
+
+/* ---------- Celda de token ---------- */
+.ds-doc__token { display: flex; align-items: flex-start; gap: var(--spacing-8); }
+.ds-doc__token + .ds-doc__token { margin-block-start: var(--spacing-8); }
+.ds-doc__token-swatch {
+  flex: none;
+  width: var(--spacing-24);
+  height: var(--spacing-24);
+  border: var(--border-width-thin) solid var(--borders-and-dividers-default);
+  border-radius: var(--border-radius-sm);
+}
+.ds-doc__token-text { display: flex; flex-direction: column; gap: var(--spacing-2); min-width: 0; }
+.ds-doc__token-text .ds-doc__code { align-self: flex-start; }
+
+/* ---------- Ejemplos ---------- */
+.ds-doc__example-figure { margin: 0 0 var(--spacing-16); }
+.ds-doc__example-figure figcaption { margin-block-start: var(--spacing-8); }
+.ds-doc__example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-16);
+  padding: var(--spacing-24);
+  border: var(--border-width-thin) solid var(--borders-and-dividers-default);
+  border-radius: var(--border-radius-lg);
+}
+.ds-doc__example--column { flex-direction: column; align-items: stretch; }
+.ds-doc__example--default { background: var(--surface-default); }
+.ds-doc__example--sunken { background: var(--surface-sunken); }
+.ds-doc__example--dark { background: var(--surface-dark); color: var(--text-inverse); }
+
+/* ---------- Anatomía ---------- */
+.ds-doc__anatomy { display: grid; gap: var(--spacing-16); margin-block-end: var(--spacing-16); }
+.ds-doc__anatomy-list { display: grid; gap: var(--spacing-4); margin: 0; padding-inline-start: var(--spacing-24); }
+
+/* ---------- Do's y Don'ts ---------- */
+.ds-doc__guides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--spacing-120) * 3), 1fr));
+  gap: var(--spacing-24);
+  margin-block-end: var(--spacing-16);
+}
+.ds-doc__guide {
+  padding: var(--spacing-16);
+  border-block-start: var(--border-width-thick) solid var(--status-success-border);
+  border-radius: var(--border-radius-lg);
+  background: var(--surface-sunken);
+}
+.ds-doc__guide--dont { border-block-start-color: var(--status-error-border); }
+.ds-doc__guide-title {
+  margin: 0 0 var(--spacing-8);
+  font-size: var(--heading-s-fontsize);
+  line-height: var(--heading-s-lineheight);
+  font-weight: var(--heading-s-fontweight);
+}
+.ds-doc__guide-list { display: grid; gap: var(--spacing-16); margin: 0; padding: 0; list-style: none; }
+.ds-doc__guide-list .ds-doc__example { padding: var(--spacing-16); }
+
+/* ---------- Criterios de aceptación ---------- */
+.ds-doc__qa { margin-block-end: var(--spacing-16); }
+.ds-doc__qa-title {
+  margin: 0 0 var(--spacing-8);
+  font-size: var(--text-m-bold-fontsize);
+  line-height: var(--text-m-bold-lineheight);
+  font-weight: var(--text-m-bold-fontweight);
+}
+.ds-doc__qa-list { display: grid; gap: var(--spacing-12); margin: 0; }
+.ds-doc__qa-list dt { font-weight: var(--font-weight-bold); }
+.ds-doc__qa-list dd { margin: var(--spacing-2) 0 0 var(--spacing-24); }

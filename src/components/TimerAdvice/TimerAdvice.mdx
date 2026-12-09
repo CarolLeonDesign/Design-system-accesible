@@ -1,0 +1,147 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TimerAdviceStories from './TimerAdvice.stories';
+import { TokenTable, DocTable, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+
+<Meta of={TimerAdviceStories} />
+
+# TimerAdvice
+
+El componente TimerAdvice informa del tiempo que queda para completar la compra mientras las butacas están bloqueadas, y permite ampliarlo.
+
+Se sitúa en la parte superior del panel de resumen durante la selección de butacas y en la pantalla de resumen de compra, siempre visible.
+
+<Canvas of={TimerAdviceStories.CuentaAtras} />
+<Controls of={TimerAdviceStories.CuentaAtras} />
+
+## Anatomía
+
+Cada instancia del componente consta de los siguientes elementos estructurales:
+
+1. **Contenedor:** superficie blanca con borde Strong de 1px y radio LG. Distribuye mensaje y acción en los extremos.
+2. **Icono de temporizador:** Icon / Timer 24px. Refuerza el significado del mensaje; es decorativo para tecnologías de apoyo.
+3. **Mensaje y tiempo restante:** texto fijo + cuenta atrás en formato mm:ss (Text / XS / Bold).
+4. **Botón ampliar tiempo:** Button / Secondary · Icon + text · S · On light con icono Refresh y texto «10 min». Añade 10 minutos al temporizador.
+
+## Configuraciones y estados
+
+TimerAdvice es un componente único (sin variantes). Solo cambia el valor de la cuenta atrás y el estado del botón de ampliar. En código, `timeLeft` (segundos) es el valor que se muestra y `onExtend` se llama al pulsar «10 min»: la cuenta atrás la lleva quien lo usa.
+
+### Cuenta atrás en curso
+
+**Uso:** mientras la persona elige butacas o revisa el resumen. El tiempo se actualiza cada segundo de forma visual.
+
+**Superficie:** contenedor blanco con borde oscuro (Borders and dividers / Strong).
+
+### Últimos minutos
+
+**Uso:** cuando queda poco tiempo se mantiene el mismo componente; el aviso se refuerza con un anuncio a lectores de pantalla (ver Guías de accesibilidad), no solo con el valor.
+
+<Canvas of={TimerAdviceStories.UltimosMinutos} />
+
+### Estados del botón ampliar
+
+El botón hereda los estados de [Button / Secondary · On light · S](?path=/docs/componentes-button--docs).
+
+<Canvas of={TimerAdviceStories.BotonHover} />
+<Canvas of={TimerAdviceStories.BotonFocus} />
+
+## Espaciado y dimensiones
+
+El componente ocupa el ancho del contenedor padre (Fill container, 448px en el panel de resumen) con una altura de 48px.
+
+<DocTable
+  caption="Medidas de TimerAdvice"
+  columns={['Elemento', 'Valor', 'Token']}
+  rows={[
+    ['Altura mínima', '48px', <code>--spacing-48</code>],
+    ['Padding', '8px', <code>--spacing-8</code>],
+    ['Gap icono – texto', '8px', <code>--spacing-8</code>],
+    ['Mensaje – botón', 'Space between', '—'],
+    ['Radio del contenedor', '8px', <code>--border-radius-lg</code>],
+    ['Borde', '1px', <code>--border-width-thin</code>],
+    ['Icono', '24px', 'Icon size 24px'],
+    ['Botón', '32px de alto', 'Button / Secondary · On light · S'],
+    ['Tipografía del mensaje', '14/20 Bold', 'Text / XS / Bold'],
+  ]}
+/>
+
+## Tokens y propiedades
+
+Tokens semánticos aplicados a cada elemento del componente.
+
+<TokenTable
+  caption="Tokens de TimerAdvice"
+  columns={['Elemento', 'Background', 'Border', 'Texto / Icono']}
+  rows={[
+    ['Contenedor', 'Status/Info/bg', 'Borders and dividers/Strong', '—'],
+    ['Mensaje y tiempo', '—', '—', 'Status/Info/text + Icon/default'],
+    ['Botón ampliar', 'Button/Secondary/On light/bg', 'Button/Secondary/On light/border', 'Button/Secondary/On light/text'],
+    ['Botón ampliar · hover', 'Button/Secondary/On light/bg hover', 'Button/Secondary/On light/border', 'Button/Secondary/On light/text'],
+    ['Botón ampliar · focus', 'Button/Secondary/On light/bg focus', 'Focus style', 'Button/Secondary/On light/text'],
+  ]}
+/>
+
+## Guías de accesibilidad
+
+**Tiempo ajustable (2.2.1 · Nivel A):**
+
+- La persona debe poder ampliar el tiempo antes de que expire, con una acción simple (el botón «10 min»), al menos 10 veces.
+- Avisa con margen suficiente (mínimo 20 segundos) antes de liberar las butacas.
+
+**Anuncios sin saturar (4.1.3):**
+
+- La cuenta atrás usa `role="timer"` (no anuncia cada segundo).
+- Los hitos (5 min, 1 min) se anuncian en una región `role="status"` separada; al quedar menos de 1 minuto, `role="alert"`. El componente también avisa a los 20 segundos.
+- La aparición o actualización del aviso no mueve el foco.
+
+**Nombre del botón (2.5.3 · 4.1.2):**
+
+- El nombre accesible contiene el texto visible: `aria-label="Añadir 10 min al tiempo de compra"`.
+- Los iconos Timer y Refresh llevan `aria-hidden="true"`.
+- Área de 84 × 32px (supera el mínimo de 24 × 24px) y doble anillo de foco.
+
+**Lectura del tiempo:**
+
+- La cifra va acompañada de un texto oculto «Tiempo para completar la compra, 9 minutos 54 segundos» para evitar lecturas ambiguas de «09:54».
+
+<Canvas of={TimerAdviceStories.Interactivo} />
+
+## Do's y Don'ts
+
+<DosAndDonts
+  intro={{ do: 'Guía de recomendaciones para el uso del componente TimerAdvice:', dont: 'Evita estos errores comunes cuando usas el componente TimerAdvice:' }}
+  dos={[
+    { text: <><strong>Siempre visible:</strong> mantén el aviso en la misma posición, en la parte superior del panel de resumen, en todas las pantallas del proceso de compra.</> },
+    { text: <><strong>Ofrece ampliar antes de que acabe:</strong> el botón de ampliar debe estar disponible durante toda la cuenta atrás, no solo al expirar.</> },
+  ]}
+  donts={[
+    { text: <><strong>No ocultar la acción de ampliar:</strong> sin el botón, la persona no puede pedir más tiempo y se incumple 2.2.1.</> },
+    { text: <><strong>No mostrar solo la cifra:</strong> sin el texto, el tiempo no tiene contexto ni para personas videntes ni para lectores de pantalla.</> },
+  ]}
+/>
+
+## 📋 Criterios de aceptación (QA)
+
+<Acceptance
+  groups={[
+    { title: 'Estructura y contenido', items: [
+      ['Renderizado', 'El aviso muestra icono, mensaje completo, cuenta atrás en formato mm:ss y botón «10 min».'],
+      ['Persistencia', 'El componente aparece en la misma posición en todas las pantallas con butacas bloqueadas.'],
+    ] },
+    { title: 'Tiempo ajustable', items: [
+      ['Ampliación', 'Al activar el botón se suman 10 minutos a la cuenta atrás; la acción puede repetirse al menos 10 veces.'],
+      ['Aviso previo', 'Antes de liberar las butacas se avisa con al menos 20 segundos de margen.'],
+    ] },
+    { title: 'Lectores de pantalla', items: [
+      ['Sin saturación', 'El lector no anuncia el tiempo cada segundo.'],
+      ['Hitos anunciados', 'A los 5 min y 1 min restantes se anuncia el tiempo («Quedan 5 minutos para completar la compra») sin mover el foco.'],
+    ] },
+    { title: 'Botón e interacción', items: [
+      ['Nombre accesible', 'El botón se anuncia como «Añadir 10 min al tiempo de compra, botón».'],
+      ['Teclado', 'Se alcanza con Tab, muestra el doble anillo de foco y se activa con Enter o Espacio.'],
+    ] },
+    { title: 'Reflujo', items: [
+      ['Zoom al 200 % y 320px de ancho', 'El mensaje pasa a dos líneas y el botón se mantiene visible, sin solaparse ni truncarse.'],
+    ] },
+  ]}
+/>

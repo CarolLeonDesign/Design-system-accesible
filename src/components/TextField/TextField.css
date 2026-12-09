@@ -1,0 +1,71 @@
+/* TextField: Figma «TextField» (Size × State × With help text). 328px por defecto. */
+.text-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  width: 100%;
+  max-width: calc(var(--spacing-120) * 2 + var(--spacing-88));
+  font-family: var(--font-family-roboto);
+}
+
+.text-field__label,
+.text-field__help {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--disclaimer-regular-fontsize);
+  line-height: var(--disclaimer-regular-lineheight);
+  font-weight: var(--disclaimer-regular-fontweight);
+}
+
+.text-field__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--spacing-48);
+  margin: 0;
+  padding: var(--spacing-8) var(--spacing-16);
+  border: var(--border-width-thin) solid var(--borders-and-dividers-interactive);
+  border-radius: var(--border-radius-lg);
+  background: var(--surface-default);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--text-s-regular-fontsize);
+  line-height: var(--text-s-regular-lineheight);
+  font-weight: var(--text-s-regular-fontweight);
+}
+.text-field--size-s .text-field__input { min-height: var(--spacing-40); }
+
+.text-field__input::placeholder { color: var(--text-secondary); opacity: 1; }
+
+/* Completed: el campo tiene valor */
+.text-field__input:not(:placeholder-shown) { border-color: var(--borders-and-dividers-strong); }
+
+/* Focus: «Focus style» de Figma, solo con teclado o al escribir */
+.text-field__input:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-style);
+}
+
+/* Error: borde de 2px, icono y mensaje (no solo color) */
+.text-field--invalid .text-field__input {
+  border: var(--border-width-medium) solid var(--status-error-border);
+  /* compensa el borde más grueso para que el texto no se mueva */
+  padding-inline: calc(var(--spacing-16) - var(--border-width-thin));
+}
+.text-field--invalid .text-field__help { color: var(--status-error-text-accent); }
+
+.text-field__help { display: flex; align-items: flex-start; gap: var(--spacing-4); }
+.text-field__help-icon { flex: none; color: var(--icon-subtle); }
+.text-field--invalid .text-field__help-icon { color: var(--icon-error); }
+
+/* Disable */
+.text-field--disabled .text-field__label,
+.text-field--disabled .text-field__help,
+.text-field__input:disabled,
+.text-field__input:disabled::placeholder { color: var(--text-disabled); }
+.text-field__input:disabled { border-color: transparent; background: var(--surface-disabled); cursor: not-allowed; }
+
+@media (forced-colors: active) {
+  .text-field__input { border-color: CanvasText; }
+  .text-field__input:focus-visible { outline: var(--border-width-medium) solid Highlight; }
+  .text-field__input:disabled { border-color: GrayText; }
+}

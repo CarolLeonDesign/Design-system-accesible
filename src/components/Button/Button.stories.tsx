@@ -7,7 +7,6 @@ import './Button.stories.css';
 const meta = preview.meta({
   component: Button,
   parameters: { layout: 'centered' },
-  tags: ['autodocs'],
   args: { children: 'Seleccionar butacas', onClick: fn() },
   argTypes: {
     icon: { control: 'select', options: iconNames },
@@ -83,6 +82,33 @@ export const OnDark = meta.story({
 });
 
 /** Estado `Disable`: no dispara la acción. */
+const variants = (background: 'On light' | 'On dark' = 'On light') => (
+  <div className="button-stories__row">
+    <Button variant="Primary">Seleccionar butacas</Button>
+    <Button variant="Secondary" background={background}>Cancelar</Button>
+    <Button variant="Ghost" background={background} type="Icon + text" icon="Edit">Personalizar</Button>
+  </div>
+);
+
+/** Hover: cada variante cambia su fondo al token `bg hover`. */
+export const Hover = meta.story({
+  render: () => variants(),
+  parameters: { pseudo: { hover: true } },
+});
+
+/** Pressed (`:active`): fondo `bg pressed`. */
+export const Pressed = meta.story({
+  render: () => variants(),
+  parameters: { pseudo: { active: true } },
+});
+
+/** Hover sobre superficie oscura (On dark). */
+export const HoverOnDark = meta.story({
+  name: 'Hover · On dark',
+  render: () => <div className="button-stories__dark">{variants('On dark')}</div>,
+  parameters: { pseudo: { hover: true } },
+});
+
 export const Disable = meta.story({
   args: { disabled: true },
   play: async ({ canvas, args }) => {

@@ -1,0 +1,44 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as MapZonesStories from './MapZones.stories';
+import { TokenTable } from '../../docs/blocks/component-blocks';
+
+<Meta of={MapZonesStories} />
+
+# MapZones
+
+Plano general esquemático del teatro: el primer nivel del flujo de selección de localidades. Muestra el Escenario y las tres zonas que se pueden comprar (Patio de butacas, Palco Entresuelo y Entresuelo) y la zona de impares, siempre no disponible, con trama rayada. Al elegir una zona se carga su [MapSeats](?path=/docs/componentes-mapseats--docs).
+
+Figma no tiene una página de documentación propia para MapZones: sus reglas están en la de MapSeats («Composición y grupos de zonas»).
+
+<Canvas of={MapZonesStories.Default} />
+<Controls of={MapZonesStories.Default} />
+
+## Estados de cada zona
+
+<TokenTable
+  caption="Tokens por estado"
+  columns={['Estado', 'Relleno', 'Texto', 'Borde / efecto']}
+  rows={[
+    ['Default', 'Surface/Accent', 'Text/Inverse', '—'],
+    ['Hover', 'Interaction/General interaction/Hover', 'Text/Inverse', '—'],
+    ['Focus', 'Surface/Accent', 'Text/Inverse', 'Borders and dividers/Strong + Borders and dividers/Inverse'],
+    ['Pressed', 'Surface/Accent', 'Text/Inverse', '—'],
+    ['Disable (agotada)', 'Surface/Disabled', 'Text/Disabled', '—'],
+    ['Impares (no disponible)', 'Surface/Disabled + Surface/Default', '—', 'Trama rayada'],
+  ]}
+/>
+
+El foco es un anillo de 4px Borders and dividers / Strong por fuera y 2px blanco pegado a la forma, porque las zonas no son rectangulares.
+
+<Canvas of={MapZonesStories.Hover} />
+<Canvas of={MapZonesStories.Focus} />
+
+## Accesibilidad
+
+- Cada zona es un botón con su nombre («Patio de butacas»). El grupo se llama «Plano del teatro: elige una zona» y el escenario se anuncia como «Ubicación del escenario».
+- Orden de foco: Entresuelo → Patio de butacas → Palco Entresuelo; Enter o Espacio la eligen.
+- **Zona agotada:** `aria-disabled="true"` y nombre explícito («Palco Entresuelo, butacas agotadas»). Recibe el foco para explicar por qué está desactivada, pero clic, Enter y Espacio no hacen nada.
+- **Palco de impares:** siempre no disponible; no recibe el foco y está oculto a los lectores.
+- Al volver desde MapSeats, el foco regresa a la zona elegida (ver la historia «Flujo con MapZones» de MapSeats).
+
+<Canvas of={MapZonesStories.ZonaAgotada} />

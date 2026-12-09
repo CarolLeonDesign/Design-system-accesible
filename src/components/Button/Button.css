@@ -50,6 +50,8 @@
 }
 .button--size-l { min-height: var(--spacing-48); padding-inline: var(--spacing-24); }
 .button--size-m { min-height: var(--spacing-40); padding-inline: var(--spacing-16); }
+/* Ghost en talla L lleva 16px de padding horizontal (como M), no 24px */
+.button--ghost.button--size-l { padding-inline: var(--spacing-16); }
 .button--size-s {
   min-height: var(--spacing-32);
   padding-block: var(--spacing-4);

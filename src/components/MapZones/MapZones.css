@@ -1,0 +1,50 @@
+/* MapZones: Figma «MapZones» (estados Default, Hover, Focus, Pressed y Disable de cada zona). */
+.map-zones { font-family: var(--font-family-roboto); }
+.map-zones__svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+
+.map-zones__zone { --zone-fill: var(--surface-accent); --zone-text: var(--text-inverse); cursor: pointer; outline: none; }
+.map-zones__zone:hover { --zone-fill: var(--interaction-general-interaction-hover); }
+.map-zones__zone:active { --zone-fill: var(--surface-accent); }
+.map-zones__zone--disabled,
+.map-zones__zone--disabled:hover,
+.map-zones__zone--disabled:active { --zone-fill: var(--surface-disabled); --zone-text: var(--text-disabled); cursor: not-allowed; }
+
+.map-zones__shape { fill: var(--zone-fill); }
+
+/* Foco: anillo de 4px Strong por fuera y 2px blanco pegado a la zona */
+.map-zones__focus { display: none; fill: none; stroke: var(--borders-and-dividers-strong); stroke-width: calc(var(--border-width-thick) * 3); }
+.map-zones__zone:focus-visible .map-zones__focus { display: inline; }
+.map-zones__zone:focus-visible .map-zones__shape {
+  stroke: var(--borders-and-dividers-inverse);
+  stroke-width: calc(var(--border-width-medium) * 2);
+  paint-order: stroke;
+}
+
+.map-zones__label {
+  fill: var(--zone-text);
+  font-size: var(--heading-s-fontsize);
+  font-weight: var(--heading-s-fontweight);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+/* La etiqueta del palco va fuera de la forma, en Text/Primary */
+.map-zones__label--outside { fill: var(--text-primary); text-anchor: start; }
+.map-zones__zone--disabled .map-zones__label--outside { fill: var(--text-disabled); }
+.map-zones__leader { stroke: var(--borders-and-dividers-strong); stroke-width: var(--border-width-thin); }
+
+.map-zones__hatch-bg { fill: var(--surface-disabled); }
+.map-zones__hatch-line { fill: var(--surface-default); }
+
+.map-zones__stage { fill: var(--surface-default); stroke: var(--borders-and-dividers-accent); stroke-width: var(--border-width-medium); }
+.map-zones__stage-text {
+  fill: var(--text-primary);
+  font-size: var(--heading-s-fontsize);
+  font-weight: var(--heading-s-fontweight);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+@media (forced-colors: active) {
+  .map-zones__zone { forced-color-adjust: none; }
+  .map-zones__focus { stroke: Highlight; }
+}

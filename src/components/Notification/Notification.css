@@ -1,0 +1,66 @@
+/* Notification: Figma «Notification» (Type × Dismissible). Ocupa el ancho del contenedor. */
+.notification {
+  --notification-bg: var(--status-info-bg);
+  --notification-border: var(--status-info-border);
+  --notification-icon: var(--icon-info);
+  --notification-text: var(--status-info-text);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--spacing-8);
+  border: var(--border-width-medium) solid var(--notification-border);
+  border-radius: var(--border-radius-lg);
+  background: var(--notification-bg);
+  font-family: var(--font-family-roboto);
+}
+
+.notification--warning {
+  --notification-bg: var(--status-warning-bg);
+  --notification-border: var(--status-warning-border);
+  --notification-icon: var(--icon-warning);
+  --notification-text: var(--status-warning-text);
+}
+.notification--error {
+  --notification-bg: var(--status-error-bg);
+  --notification-border: var(--status-error-border);
+  --notification-icon: var(--icon-error);
+  --notification-text: var(--status-error-text);
+}
+.notification--success {
+  --notification-bg: var(--status-success-bg);
+  --notification-border: var(--status-success-border);
+  --notification-icon: var(--icon-success);
+  --notification-text: var(--status-success-text);
+}
+
+.notification__content {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: var(--spacing-8);
+  min-width: 0;
+}
+
+.notification__icon { flex: none; color: var(--notification-icon); }
+
+.notification__message {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--notification-text);
+  font-size: var(--text-s-bold-fontsize);
+  line-height: var(--text-s-bold-lineheight);
+  font-weight: var(--text-s-bold-fontweight);
+  overflow-wrap: anywhere;
+}
+
+.notification__dismiss { flex: none; align-self: flex-start; }
+
+@media (forced-colors: active) {
+  .notification { border-color: CanvasText; }
+  .notification__icon { color: CanvasText; }
+}
