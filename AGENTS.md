@@ -9,6 +9,7 @@ Archivo de Figma: [Proyecto - Curso weAAAre · Foundations & Components](https:/
 - Solo se usan tokens: nada de valores en crudo ni medidas escritas a mano.
 - Si el código y Figma no coinciden, pregunta antes de cambiar nada.
 - Para crear un componente nuevo en Figma (component set + ficha "Documentation <Nombre>"), usa la skill `/figma-component`.
+- Para crear, cambiar o auditar un componente en código (React + Storybook), usa la skill `/figma-to-code`. Antes de escribir el componente, su patrón de la [ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/) se consulta en la web y su contrato de accesibilidad (`<Nombre>.a11y.ts`: teclado, roles, estados y WCAG) se aprueba. Sin contrato aprobado no se escribe el componente, y `npm run a11y:check` tiene que pasar.
 
 ### Cómo se traducen los nombres de Figma
 

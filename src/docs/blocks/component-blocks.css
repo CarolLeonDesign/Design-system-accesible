@@ -68,3 +68,41 @@
 .ds-doc__qa-list { display: grid; gap: var(--spacing-12); margin: 0; }
 .ds-doc__qa-list dt { font-weight: var(--font-weight-bold); }
 .ds-doc__qa-list dd { margin: var(--spacing-2) 0 0 var(--spacing-24); }
+
+/* ---------- Accesibilidad (contrato APG) ---------- */
+.ds-doc__apg {
+  display: grid;
+  gap: var(--spacing-4);
+  margin-block-end: var(--spacing-24);
+  padding: var(--spacing-16) var(--spacing-20);
+  border: var(--border-width-thin) solid var(--status-info-border);
+  border-inline-start-width: var(--border-width-thick);
+  border-radius: var(--border-radius-lg);
+  background: var(--status-info-bg);
+  color: var(--status-info-text);
+}
+.ds-doc__apg p { margin: 0; }
+.ds-doc__apg a { color: inherit; }
+.ds-doc__apg-title {
+  font-size: var(--text-m-bold-fontsize);
+  line-height: var(--text-m-bold-lineheight);
+  font-weight: var(--text-m-bold-fontweight);
+}
+.ds-doc__keys { white-space: nowrap; }
+.ds-doc__kbd {
+  display: inline-block;
+  min-width: var(--spacing-24);
+  padding: 0 var(--spacing-4);
+  border: var(--border-width-thin) solid var(--borders-and-dividers-strong);
+  border-block-end-width: var(--border-width-medium);
+  border-radius: var(--border-radius-sm);
+  background: var(--surface-default);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--text-s-bold-fontsize);
+  line-height: var(--text-s-bold-lineheight);
+  font-weight: var(--text-s-bold-fontweight);
+  text-align: center;
+}
+.ds-doc__code--inline { display: inline-block; margin: 0 var(--spacing-4) var(--spacing-4) 0; }
+.ds-doc__a11y-list { display: grid; gap: var(--spacing-4); margin: 0 0 var(--spacing-16); padding-inline-start: var(--spacing-24); }

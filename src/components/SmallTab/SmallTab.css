@@ -44,9 +44,12 @@
 .small-tab__item:focus-visible { outline: none; }
 .small-tab__item:focus-visible .small-tab__pill { box-shadow: var(--focus-style); }
 
-.small-tab__panel { padding-block-start: var(--spacing-16); }
+.small-tab__panel { padding-block-start: var(--spacing-16); border-radius: var(--border-radius-xs); }
+/* El panel recibe el foco con Tab (APG Tabs): mismo «Focus style» que el resto del sistema */
+.small-tab__panel:focus-visible { outline: none; box-shadow: var(--focus-style); }
 
 @media (forced-colors: active) {
   .small-tab__item--selected .small-tab__pill { outline: var(--border-width-medium) solid Highlight; }
   .small-tab__item:focus-visible .small-tab__pill { outline: var(--border-width-medium) solid CanvasText; outline-offset: var(--spacing-2); }
+  .small-tab__panel:focus-visible { outline: var(--border-width-medium) solid CanvasText; }
 }

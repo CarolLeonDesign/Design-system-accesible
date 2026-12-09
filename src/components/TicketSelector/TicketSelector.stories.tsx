@@ -78,3 +78,60 @@ export const Grupo = meta.story({
     await expect(canvas.getByRole('button', { name: /^Patio de butacas/ })).toHaveAttribute('aria-pressed', 'false');
   },
 });
+
+/**
+ * Teclado (ver TicketSelector.a11y.ts): cada zona es una parada de Tab, también la agotada;
+ * Enter o Espacio seleccionan, salvo en la zona agotada. Las flechas no recorren la lista.
+ */
+export const Teclado = meta.story({
+  render: () => <ZoneList />,
+  parameters: { keepFocus: true },
+  play: async ({ canvas, userEvent, step }) => {
+    const patio = () => canvas.getByRole('button', { name: /^Patio de butacas/ });
+    const entresuelo = () => canvas.getByRole('button', { name: /^Entresuelo/ });
+    const palco = () => canvas.getByRole('button', { name: /^Palco Entresuelo/ });
+
+    await step('Tab: la primera zona recibe el foco', async () => {
+      await userEvent.tab();
+      await expect(patio()).toHaveFocus();
+    });
+
+    await step('Tab: pasa a la siguiente zona', async () => {
+      await userEvent.tab();
+      await expect(entresuelo()).toHaveFocus();
+    });
+
+    await step('↓ y ↑: no mueven el foco', async () => {
+      await userEvent.keyboard('{ArrowDown}');
+      await userEvent.keyboard('{ArrowUp}');
+      await expect(entresuelo()).toHaveFocus();
+    });
+
+    await step('Enter: selecciona la zona y deselecciona la anterior', async () => {
+      await userEvent.keyboard('{Enter}');
+      await expect(entresuelo()).toHaveAttribute('aria-pressed', 'true');
+      await expect(patio()).toHaveAttribute('aria-pressed', 'false');
+    });
+
+    await step('Tab: la zona agotada también recibe el foco', async () => {
+      await userEvent.tab();
+      await expect(palco()).toHaveFocus();
+      await expect(palco()).toHaveAttribute('aria-disabled', 'true');
+    });
+
+    await step('Espacio en la zona agotada: no la selecciona', async () => {
+      await userEvent.keyboard(' ');
+      await expect(palco()).toHaveAttribute('aria-pressed', 'false');
+      await expect(entresuelo()).toHaveAttribute('aria-pressed', 'true');
+    });
+
+    await step('Mayús + Tab y Espacio: selecciona otra zona', async () => {
+      await userEvent.tab({ shift: true });
+      await userEvent.tab({ shift: true });
+      await expect(patio()).toHaveFocus();
+      await userEvent.keyboard(' ');
+      await expect(patio()).toHaveAttribute('aria-pressed', 'true');
+      await expect(entresuelo()).toHaveAttribute('aria-pressed', 'false');
+    });
+  },
+});

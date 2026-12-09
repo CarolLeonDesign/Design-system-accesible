@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "tokens": "node scripts/build-tokens.mjs"
+    "tokens": "node scripts/build-tokens.mjs",
+    "a11y:check": "node scripts/check-a11y-contracts.mjs"
   },
   "dependencies": {
     "@fontsource/roboto": "^5.3.1",

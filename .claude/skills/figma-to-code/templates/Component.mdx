@@ -1,0 +1,57 @@
+{/* Plantilla: src/components/<Nombre>/<Nombre>.mdx. Ver references/docs-page.md. */}
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './<Nombre>.stories';
+import contract from './<Nombre>.a11y';
+import { <Nombre> } from './<Nombre>';
+import { TokenTable, DocTable, Anatomy, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
+
+<Meta of={Stories} />
+
+# <Nombre>
+
+El componente **<Nombre>** … (descripción de la ficha de Figma).
+
+En el proceso de compra se usa en … para … .
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## Anatomía
+
+<Anatomy parts={['Contenedor', '…']}>
+  <<Nombre>>Seleccionar butacas</<Nombre>>
+</Anatomy>
+
+## Variantes y estados
+
+### <Valor>
+
+**Uso:** …
+
+<Canvas of={Stories.Default} />
+
+## Espaciado y dimensiones
+
+<DocTable caption="Medidas de <Nombre>" columns={['Elemento', 'Valor', 'Token']} rows={[['Padding', '8px 16px', <code>--spacing-8 · --spacing-16</code>]]} />
+
+## Tokens y propiedades
+
+<TokenTable caption="Tokens por estado" columns={['Estado', 'Background', 'Border', 'Texto / Icono']} rows={[['Default', 'Surface/Default', 'Borders and dividers/Default', 'Text/Primary']]} />
+
+## Guías de accesibilidad
+
+<A11yContractDoc contract={contract} />
+
+<Canvas of={Stories.Teclado} />
+
+## Do's y Don'ts
+
+<DosAndDonts
+  intro={{ do: 'Guía de recomendaciones para el uso del componente <Nombre>:', dont: 'Evita estos errores comunes cuando usas el componente <Nombre>:' }}
+  dos={[{ text: <><strong>…:</strong> …</> }]}
+  donts={[{ text: <><strong>…:</strong> …</> }]}
+/>
+
+## 📋 Criterios de aceptación (QA)
+
+<Acceptance groups={[{ title: 'Teclado', items: [['…', '…']] }, { title: 'Lectores de pantalla', items: contract.manualChecks.map((c, i) => [`Comprobación ${i + 1}`, c]) }]} />

@@ -3,8 +3,9 @@
  * Las celdas de token leen src/tokens/tokens.ts: muestra, nombre de Figma, variable CSS y valor.
  * Solo se estilan con tokens (ver component-blocks.css).
  */
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { tokens, effectStyles } from '../../tokens/tokens';
+import { keyLabel, type A11yContract } from '../../a11y/contract';
 import './blocks.css';
 import './component-blocks.css';
 
@@ -207,5 +208,164 @@ export function Acceptance({ groups }: { groups: { title: string; items: [string
         </section>
       ))}
     </Root>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Accesibilidad: se pinta desde el contrato <Nombre>.a11y.ts (ver src/a11y/contract.ts)
+
+function Keys({ keys }: { keys: string[] }) {
+  return (
+    <span className="ds-doc__keys">
+      {keys.map((k, i) => (
+        <span key={k}>
+          {i > 0 && <span className="ds-doc__muted"> o </span>}
+          <kbd className="ds-doc__kbd">{keyLabel(k)}</kbd>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Sello del patrón APG: enlace, fecha de consulta y elemento nativo. */
+export function ApgPattern({ contract }: { contract: A11yContract }) {
+  const { apg } = contract;
+  const noPattern = apg.pattern === null ? apg : null;
+  return (
+    <Root>
+      <aside className="ds-doc__apg" aria-label="Patrón de la ARIA APG">
+        {apg.pattern !== null ? (
+          <p className="ds-doc__apg-title">
+            Patrón APG: <a href={apg.url}>{apg.pattern}</a>
+          </p>
+        ) : (
+          <p className="ds-doc__apg-title">Sin patrón APG</p>
+        )}
+        {noPattern && <p>{noPattern.reason}</p>}
+        {noPattern?.related && noPattern.related.length > 0 && (
+          <p>
+            Piezas interactivas:{' '}
+            {noPattern.related.map((r, i) => (
+              <span key={r.url}>
+                {i > 0 && ' · '}
+                <a href={r.url}>{r.pattern}</a>
+              </span>
+            ))}
+          </p>
+        )}
+        {apg.pattern !== null && apg.examples && apg.examples.length > 0 && (
+          <p>
+            Ejemplos consultados:{' '}
+            {apg.examples.map((u, i) => (
+              <span key={u}>
+                {i > 0 && ' · '}
+                <a href={u}>{u.split('/examples/')[1]?.replace(/\/$/, '') ?? u}</a>
+              </span>
+            ))}
+          </p>
+        )}
+        <p><strong>HTML nativo:</strong> {contract.nativeElement}</p>
+        <p className="ds-doc__muted">Consultado el {apg.consultedOn} en la ARIA Authoring Practices Guide del W3C.</p>
+      </aside>
+    </Root>
+  );
+}
+
+/** Tabla de teclado del contrato. */
+export function KeyboardTable({ contract }: { contract: A11yContract }) {
+  if (contract.keyboard.length === 0) {
+    return (
+      <Root>
+        <p>No es interactivo: no recibe el foco ni responde al teclado.</p>
+      </Root>
+    );
+  }
+  return (
+    <DocTable
+      caption={`Teclado de ${contract.component}`}
+      columns={['Tecla', 'Acción', 'APG', 'Probado en']}
+      rows={contract.keyboard.map((k) => [
+        <Keys key="keys" keys={k.keys} />,
+        k.action,
+        k.optional ? 'Opcional' : 'Obligatoria',
+        <code key="story" className="ds-doc__code">{k.story}</code>,
+      ])}
+    />
+  );
+}
+
+/** Roles, estados y propiedades ARIA por parte de la anatomía. */
+export function AriaTable({ contract }: { contract: A11yContract }) {
+  return (
+    <>
+      <DocTable
+        caption="Roles y propiedades por parte"
+        columns={['Parte', 'Elemento', 'Rol', 'Atributos']}
+        rows={contract.roles.map((r) => [
+          r.part,
+          <code key="element" className="ds-doc__code">{`<${r.element}>`}</code>,
+          r.role ? (
+            <code key="role" className="ds-doc__code">{r.role}</code>
+          ) : (
+            <span key="role" className="ds-doc__muted">
+              {r.attrs?.some((a) => a.startsWith('aria-hidden')) ? 'Oculto' : 'Nativo'}
+            </span>
+          ),
+          <Fragment key="attrs">
+            {(r.attrs ?? []).map((a) => (
+              <code key={a} className="ds-doc__code ds-doc__code--inline">{a}</code>
+            ))}
+            {r.notes && <span className="ds-doc__muted"> {r.notes}</span>}
+          </Fragment>,
+        ])}
+      />
+      {contract.states.length > 0 && (
+        <DocTable
+          caption="Estados"
+          columns={['Atributo', 'Regla']}
+          rows={contract.states.map((s) => [<code key="attr" className="ds-doc__code">{s.attr}</code>, s.rule])}
+        />
+      )}
+    </>
+  );
+}
+
+/** Criterios WCAG 2.2 que cumple el componente. */
+export function WcagList({ contract }: { contract: A11yContract }) {
+  return (
+    <DocTable
+      caption="Criterios WCAG 2.2"
+      columns={['Criterio', 'Nivel', 'Cómo se cumple']}
+      rows={contract.wcag.map((c) => [`${c.id} ${c.name}`, c.level, c.how])}
+    />
+  );
+}
+
+/** Apartado de accesibilidad completo desde el contrato. */
+export function A11yContractDoc({ contract }: { contract: A11yContract }) {
+  return (
+    <>
+      <ApgPattern contract={contract} />
+      <KeyboardTable contract={contract} />
+      <AriaTable contract={contract} />
+      {contract.focus.length > 0 && (
+        <Root>
+          <h3 className="ds-doc__qa-title">Gestión del foco</h3>
+          <ul className="ds-doc__a11y-list">
+            {contract.focus.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+        </Root>
+      )}
+      <WcagList contract={contract} />
+      {contract.deviations.length > 0 && (
+        <DocTable
+          caption="Desviaciones aprobadas"
+          columns={['La APG o Figma dice', 'El componente hace', 'Motivo', 'Aprobado']}
+          rows={contract.deviations.map((d) => [d.apg, d.decision, d.reason, `${d.approvedBy} · ${d.date}`])}
+        />
+      )}
+    </>
   );
 }

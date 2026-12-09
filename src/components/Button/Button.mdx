@@ -1,7 +1,8 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as ButtonStories from './Button.stories';
+import contract from './Button.a11y';
 import { Button } from './Button';
-import { TokenTable, DocTable, Example, Anatomy, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+import { TokenTable, DocTable, Example, Anatomy, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
 import { A11yNote } from '../../docs/blocks/blocks';
 
 <Meta of={ButtonStories} />
@@ -171,6 +172,12 @@ El estado no es una propiedad en código: lo da el navegador con `:hover`, `:foc
 En **Focused**, «Focus style» es el efecto de foco general: ver [Fundamentos / Foco](?path=/docs/fundamentos-foco--docs).
 
 ## Guías de accesibilidad
+
+<A11yContractDoc contract={contract} />
+
+<Canvas of={ButtonStories.Teclado} />
+
+### Uso
 
 - **Semántica HTML:** utilizar siempre la etiqueta nativa `<button>` para acciones en la misma pantalla y `<a>` (con aspecto de botón) únicamente cuando navegue a una URL distinta o a un enlace externo.
 - **Nombre accesible:** se respetará siempre el texto que lleve el botón y, si no lleva (botón solo icono), se le dará mediante `aria-label`.
