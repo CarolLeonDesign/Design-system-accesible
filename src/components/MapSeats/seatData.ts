@@ -2,7 +2,7 @@
  * Posición de las butacas de «MapSeats» en Figma (esquina superior izquierda de cada butaca de 24px,
  * en el sistema de coordenadas de cada zona). Son datos del plano, no medidas de diseño.
  * Figma no numera filas ni asientos: la numeración se calcula aquí (fila 1 = la más cercana al escenario
- * y asientos de izquierda a derecha).
+ * y asientos desde el centro hacia los laterales: los impares a la derecha y los pares a la izquierda).
  */
 
 export type Rate = 'A' | 'B' | 'C' | 'D';
@@ -31,17 +31,20 @@ export interface ZoneLayout {
   stage: { x: number; y: number; width: number; height: number };
   /** Flecha decorativa hacia el escenario (Icon / GoDown, 40px). */
   arrow?: { x: number; y: number };
+  /** Coordenada x del centro del plano: a su derecha los asientos son impares y a su izquierda, pares. */
+  centre: number;
 }
 
 export const PRICES: Record<Rate, number> = { A: 15, B: 18, C: 26, D: 28 };
 
 export const ZONES: Record<MapZone, ZoneLayout> = {
-  '1': { name: 'Patio de butacas', width: 736, height: 452, stage: { x: 0, y: 400, width: 736, height: 52 } },
-  '2': { name: 'Palco Entresuelo', width: 307, height: 284, stage: { x: 48, y: 232, width: 259, height: 52 } },
+  '1': { name: 'Patio de butacas', width: 736, height: 452, centre: 368, stage: { x: 0, y: 400, width: 736, height: 52 } },
+  '2': { name: 'Palco Entresuelo', width: 307, height: 284, centre: 24, stage: { x: 48, y: 232, width: 259, height: 52 } },
   '3': {
     name: 'Entresuelo',
     width: 736,
     height: 336,
+    centre: 368,
     stage: { x: 72, y: 284, width: 592, height: 52 },
     arrow: { x: 348, y: 188 },
   },
@@ -145,10 +148,17 @@ const RAW: Record<MapZone, RawSeat[]> = { '1': zone1, '2': zone2, '3': zone3 };
 export function getSeats(zone: MapZone, state: MapState): Seat[] {
   const raw = RAW[zone];
   const occupancy = various[zone];
-  // Numeración: de izquierda a derecha dentro de cada fila
+  // Numeración desde el centro hacia los laterales: impares a la derecha (1, 3, 5…) y pares a la izquierda (2, 4, 6…)
+  const centre = ZONES[zone].centre;
+  const numbers = new Map<RawSeat, number>();
   const byRow = new Map<number, RawSeat[]>();
   raw.forEach((s) => byRow.set(s.row, [...(byRow.get(s.row) ?? []), s]));
-  byRow.forEach((seats) => seats.sort((a, b) => a.x - b.x));
+  byRow.forEach((seats) => {
+    const side = (right: boolean) =>
+      seats.filter((s) => s.x + 12 > centre === right).sort((a, b) => (right ? a.x - b.x : b.x - a.x));
+    side(true).forEach((s, i) => numbers.set(s, 2 * i + 1));
+    side(false).forEach((s, i) => numbers.set(s, 2 * i + 2));
+  });
 
   return raw.map((s) => {
     const k = key(s.x, s.y);
@@ -158,7 +168,7 @@ export function getSeats(zone: MapZone, state: MapState): Seat[] {
       if (occupancy.selected.includes(k)) status = 'selected';
       else if (occupancy.unavailable.includes(k)) status = 'unavailable';
     }
-    const number = byRow.get(s.row)!.indexOf(s) + 1;
+    const number = numbers.get(s)!;
     return {
       id: `${s.row}-${number}`,
       x: s.x,

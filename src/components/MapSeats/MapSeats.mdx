@@ -56,7 +56,7 @@ El componente se organiza en dos niveles: el átomo Seat (cada butaca) y el orga
 - **Various:** estado mixto real con localidades disponibles, seleccionadas y ocupadas simultáneamente.
 
 <A11yNote title="State es ocupación, no interacción">
-  En Figma la propiedad `State` de MapSeats describe la ocupación de la zona, no un estado de interacción. Por eso sí es una prop (`state="Default" | "SoldOut" | "Various"`): son los datos de partida del plano. Figma no numera filas ni asientos; en código la fila 1 es la más cercana al escenario y los asientos se numeran de izquierda a derecha.
+  En Figma la propiedad `State` de MapSeats describe la ocupación de la zona, no un estado de interacción. Por eso sí es una prop (`state="Default" | "SoldOut" | "Various"`): son los datos de partida del plano. Figma no numera filas ni asientos; en código la fila 1 es la más cercana al escenario y los asientos se numeran desde el centro hacia los laterales: los impares a la derecha y los pares a la izquierda.
 </A11yNote>
 
 <Canvas of={MapSeatsStories.Zona1Agotada} />
