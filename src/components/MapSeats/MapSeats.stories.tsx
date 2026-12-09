@@ -39,6 +39,37 @@ export const Zona3 = meta.story({ name: 'Zone 3 · Default', args: { zone: '3', 
 export const Zona3Varias = meta.story({ name: 'Zone 3 · Various', args: { zone: '3', state: 'Various' } });
 export const Zona3Agotada = meta.story({ name: 'Zone 3 · SoldOut', args: { zone: '3', state: 'SoldOut' } });
 
+/**
+ * Teclado en Zone 3: el plano son 2 filas. La fila 1 es la curva (C baja visibilidad, C, D y C) y la fila 2,
+ * las 6 butacas C de arriba. Izquierda y derecha recorren la fila; arriba y abajo cambian de fila.
+ */
+export const Zona3Teclado = meta.story({
+  name: 'Zone 3 · Teclado',
+  parameters: { keepFocus: true },
+  args: { zone: '3', state: 'Default' },
+  play: async ({ canvas, userEvent }) => {
+    const seat = (name: RegExp) => canvas.getByRole('button', { name });
+    await userEvent.tab();
+    // Entra por la primera butaca de la fila 1: C de baja visibilidad
+    await expect(seat(/Fila 3, Asiento 1, Tarifa C, Baja visibilidad/)).toHaveFocus();
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+    await expect(seat(/Fila 3, Asiento 3, Tarifa C, 26/)).toHaveFocus();
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}');
+    // Tras las C de la izquierda siguen las D
+    await expect(seat(/Fila 1, Asiento 1, Tarifa D/)).toHaveFocus();
+    await userEvent.keyboard('{ArrowUp}');
+    await expect(seat(/Fila 2, Asiento 1, Tarifa C/)).toHaveFocus();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(seat(/Fila 2, Asiento 2, Tarifa C/)).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(seat(/Fila 1, Asiento 3, Tarifa D/)).toHaveFocus();
+    await userEvent.keyboard('{End}');
+    await expect(seat(/Fila 4, Asiento 3, Tarifa C/)).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(seat(/Fila 4, Asiento 3, Tarifa C/)).toHaveFocus();
+  },
+});
+
 /** Teclado: una sola parada de Tab, flechas para moverse y Espacio para seleccionar; se anuncia el total. */
 export const Teclado = meta.story({
   parameters: { keepFocus: true },
