@@ -8,6 +8,7 @@ Archivo de Figma: [Proyecto - Curso weAAAre · Foundations & Components](https:/
 - Usamos siempre los mismos nombres que en Figma, tanto en los tokens como en los componentes y en sus propiedades.
 - Solo se usan tokens: nada de valores en crudo ni medidas escritas a mano.
 - Si el código y Figma no coinciden, pregunta antes de cambiar nada.
+- Para crear un componente nuevo en Figma (component set + ficha "Documentation <Nombre>"), usa la skill `/figma-component`.
 
 ### Cómo se traducen los nombres de Figma
 
