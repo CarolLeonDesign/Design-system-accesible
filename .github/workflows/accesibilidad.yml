@@ -1,5 +1,5 @@
 # Comprobaciones de cada pull request: nada llega a main sin su contrato APG,
-# sin pasar el lint y el build, o con historias que fallan (play + axe).
+# sin pasar el lint (con la regla de tokens) y el build, o con historias que fallan (play + axe).
 name: Accesibilidad y calidad
 
 on:
@@ -32,7 +32,7 @@ jobs:
       - name: Contratos de accesibilidad (APG)
         run: npm run a11y:check
 
-      - name: Lint
+      - name: Lint (incluye la regla de tokens)
         run: npm run lint
 
       - name: Build

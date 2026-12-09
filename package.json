@@ -6,12 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint",
+    "lint": "oxlint && npm run lint:tokens",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "tokens": "node scripts/build-tokens.mjs",
     "a11y:check": "node scripts/check-a11y-contracts.mjs",
+    "lint:tokens": "node scripts/check-tokens.mjs",
     "prepare": "simple-git-hooks"
   },
   "dependencies": {
@@ -38,6 +39,8 @@
     "simple-git-hooks": "2.14.0",
     "storybook": "^11.0.3",
     "storybook-addon-pseudo-states": "^11.0.3",
+    "stylelint": "17.16.0",
+    "stylelint-declaration-strict-value": "1.13.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "latest"
@@ -46,6 +49,7 @@
     "pre-commit": "npx lint-staged && npm run a11y:check"
   },
   "lint-staged": {
-    "*.{js,mjs,ts,tsx}": "oxlint"
+    "*.{js,mjs,ts,tsx}": "oxlint",
+    "{src,.storybook}/**/*.{css,ts,tsx,js,jsx,mjs,mdx}": "node scripts/check-tokens.mjs"
   }
 }
