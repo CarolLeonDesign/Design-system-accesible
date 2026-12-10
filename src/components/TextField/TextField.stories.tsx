@@ -30,7 +30,6 @@ export const Focus = meta.story({ parameters: { pseudo: { focusVisible: true } }
 
 /** Teclado: Tab lleva el foco al campo y se ve el doble anillo. */
 export const Teclado = meta.story({
-  parameters: { keepFocus: true },
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab();
     await expect(canvas.getByRole('textbox', { name: 'Código' })).toHaveFocus();

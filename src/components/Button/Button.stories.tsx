@@ -155,7 +155,6 @@ export const DisableOnDark = meta.story({
  * y tanto Enter como Espacio lo activan.
  */
 export const Teclado = meta.story({
-  parameters: { keepFocus: true },
   play: async ({ canvas, userEvent, args, step }) => {
     const button = canvas.getByRole('button', { name: 'Seleccionar butacas' });
 

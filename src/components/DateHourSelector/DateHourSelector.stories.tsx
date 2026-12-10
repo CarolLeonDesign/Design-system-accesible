@@ -118,7 +118,6 @@ export const Teclado = meta.story({
       <button type="button">Continuar</button>
     </>
   ),
-  parameters: { keepFocus: true },
   play: async ({ canvas, userEvent, step }) => {
     const card = (name: RegExp) => canvas.getByRole('button', { name });
 

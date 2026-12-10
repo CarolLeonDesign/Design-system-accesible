@@ -85,7 +85,6 @@ export const Grupo = meta.story({
  */
 export const Teclado = meta.story({
   render: () => <ZoneList />,
-  parameters: { keepFocus: true },
   play: async ({ canvas, userEvent, step }) => {
     const patio = () => canvas.getByRole('button', { name: /^Patio de butacas/ });
     const entresuelo = () => canvas.getByRole('button', { name: /^Entresuelo/ });

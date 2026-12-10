@@ -14,10 +14,10 @@ export default definePreview({
   /**
    * Los `play` hacen clic o pulsan teclas, y el foco se quedaba en el componente: la historia
    * y la página Docs se abrían con el anillo de foco visible. Al terminar, se quita el foco
-   * de esta historia, salvo en las que muestran el foco a propósito (`parameters.keepFocus`).
+   * de la historia: todas se quedan en su estado por defecto. El estado Focus se muestra solo
+   * en las historias Focus, forzado con `parameters.pseudo.focusVisible`.
    */
-  afterEach: ({ canvasElement, parameters }) => {
-    if (parameters.keepFocus) return;
+  afterEach: ({ canvasElement }) => {
     const active = canvasElement.ownerDocument.activeElement;
     if (active instanceof HTMLElement || active instanceof SVGElement) {
       if (canvasElement.contains(active)) active.blur();

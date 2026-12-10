@@ -45,7 +45,6 @@ export const Zona3Agotada = meta.story({ name: 'Zone 3 · SoldOut', args: { zone
  */
 export const Zona3Teclado = meta.story({
   name: 'Zone 3 · Teclado',
-  parameters: { keepFocus: true },
   args: { zone: '3', state: 'Default' },
   play: async ({ canvas, userEvent }) => {
     const seat = (name: RegExp) => canvas.getByRole('button', { name });
@@ -72,7 +71,6 @@ export const Zona3Teclado = meta.story({
 
 /** Teclado: una sola parada de Tab, flechas para moverse y Espacio para seleccionar; se anuncia el total. */
 export const Teclado = meta.story({
-  parameters: { keepFocus: true },
   args: { zone: '2', state: 'Default' },
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.tab();
@@ -142,7 +140,7 @@ function ZoneFlow({ soldOut = [] as ZoneId[] }) {
 
 export const FlujoConZonas = meta.story({
   name: 'Flujo con MapZones',
-  parameters: { keepFocus: true, layout: 'padded' },
+  parameters: { layout: 'padded' },
   render: () => <ZoneFlow soldOut={['2']} />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Patio de butacas' }));

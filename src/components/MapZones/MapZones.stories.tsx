@@ -24,7 +24,6 @@ export const Focus = meta.story({ parameters: { pseudo: { focusVisible: ['.map-z
 
 /** Teclado: se recorre Entresuelo → Patio → Palco y Enter elige la zona. */
 export const Teclado = meta.story({
-  parameters: { keepFocus: true },
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.tab();
     await expect(canvas.getByRole('button', { name: 'Entresuelo' })).toHaveFocus();
