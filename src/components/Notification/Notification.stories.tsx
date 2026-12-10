@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import preview from '../../../.storybook/preview';
+import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { Notification } from './Notification';
 import { Button } from '../Button/Button';
@@ -100,11 +101,11 @@ function DismissDemo() {
 export const GestionDelFoco = meta.story({
   name: 'Gestión del foco al cerrar',
   render: () => <DismissDemo />,
-  play: async ({ canvas, userEvent }) => {
+  play: soloEnTests(async ({ canvas, userEvent }) => {
     await userEvent.tab();
     await expect(canvas.getByRole('button', { name: 'Cerrar aviso de butacas no contiguas' })).toHaveFocus();
     await userEvent.keyboard('{Enter}');
     await expect(canvas.queryByRole('status')).not.toBeInTheDocument();
     await expect(canvas.getByRole('button', { name: 'Continuar' })).toHaveFocus();
-  },
+  }),
 });

@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import preview from '../../../.storybook/preview';
+import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { Ticket, type TicketProps } from './Ticket';
 import { formatPrice } from '../../utils/format';
@@ -95,9 +96,9 @@ function TicketList() {
 export const ListaInteractiva = meta.story({
   name: 'Lista interactiva',
   render: () => <TicketList />,
-  play: async ({ canvas, userEvent }) => {
+  play: soloEnTests(async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Eliminar entrada: Patio de butacas, fila 10, asiento 21' }));
     await expect(canvas.getByRole('status')).toHaveTextContent('Entrada eliminada. Total: 28,00');
     await expect(canvas.getAllByRole('listitem')).toHaveLength(1);
-  },
+  }),
 });

@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { MapZones } from './MapZones';
 
@@ -24,13 +25,13 @@ export const Focus = meta.story({ parameters: { pseudo: { focusVisible: ['.map-z
 
 /** Teclado: se recorre Entresuelo → Patio → Palco y Enter elige la zona. */
 export const Teclado = meta.story({
-  play: async ({ canvas, userEvent, args }) => {
+  play: soloEnTests(async ({ canvas, userEvent, args }) => {
     await userEvent.tab();
     await expect(canvas.getByRole('button', { name: 'Entresuelo' })).toHaveFocus();
     await userEvent.tab();
     await userEvent.keyboard('{Enter}');
     await expect(args.onSelect).toHaveBeenCalledWith('1');
-  },
+  }),
 });
 
 /** Zona agotada (Disable): Surface/Disabled, `aria-disabled` y «butacas agotadas» en el nombre. */

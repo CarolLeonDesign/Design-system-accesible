@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { SmallTab } from './SmallTab';
 import '../TicketSelector/TicketSelector.stories.css';
@@ -39,7 +40,7 @@ export const Focus = meta.story({
  * Tab llega solo a la pestaña activa; las flechas, Inicio y Fin cambian de pestaña y de panel.
  */
 export const Teclado = meta.story({
-  play: async ({ canvas, userEvent, args, step }) => {
+  play: soloEnTests(async ({ canvas, userEvent, args, step }) => {
     const precios = () => canvas.getByRole('tab', { name: 'Precios' });
     const entradas = () => canvas.getByRole('tab', { name: 'Tus entradas (2)' });
 
@@ -94,5 +95,5 @@ export const Teclado = meta.story({
       await userEvent.tab();
       await expect(canvas.getByRole('tabpanel', { name: 'Tus entradas (2)' })).toHaveFocus();
     });
-  },
+  }),
 });

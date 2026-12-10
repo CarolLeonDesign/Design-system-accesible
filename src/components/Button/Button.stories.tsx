@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { Button } from './Button';
 import { iconNames } from '../Icon/icons';
@@ -155,7 +156,7 @@ export const DisableOnDark = meta.story({
  * y tanto Enter como Espacio lo activan.
  */
 export const Teclado = meta.story({
-  play: async ({ canvas, userEvent, args, step }) => {
+  play: soloEnTests(async ({ canvas, userEvent, args, step }) => {
     const button = canvas.getByRole('button', { name: 'Seleccionar butacas' });
 
     await step('Tab: el botón recibe el foco', async () => {
@@ -176,7 +177,7 @@ export const Teclado = meta.story({
     await step('Tras activarlo, el foco se queda en el botón', async () => {
       await expect(button).toHaveFocus();
     });
-  },
+  }),
 });
 
 /**
