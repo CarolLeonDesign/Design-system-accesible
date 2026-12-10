@@ -2,12 +2,22 @@ import { definePreview } from '@storybook/react-vite'
 import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
 import addonPseudoStates from 'storybook-addon-pseudo-states';
+import { addons } from 'storybook/preview-api';
+import { STORY_CHANGED, UPDATE_GLOBALS } from 'storybook/internal/core-events';
 import '@fontsource/roboto/400.css';
 import '@fontsource/roboto/700.css';
 import '@fontsource/roboto/800.css';
 import '@fontsource/roboto/700-italic.css';
 import '../src/tokens/tokens.css';
 import '../src/styles/utilities.css';
+
+/**
+ * storybook-addon-pseudo-states copia `parameters.pseudo` de la historia a los globals, y ahí se
+ * queda: tras abrir una historia Focus, todas las demás (y las páginas Docs) salían con el foco
+ * forzado. Al cambiar de historia se devuelven a su valor inicial.
+ */
+const channel = addons.getChannel();
+channel.on(STORY_CHANGED, () => channel.emit(UPDATE_GLOBALS, { globals: { pseudo: false } }));
 
 export default definePreview({
   addons: [addonA11y(), addonDocs(), addonPseudoStates()],
