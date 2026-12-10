@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useRef, useState, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { Icon, type IconName } from '../Icon/Icon';
 import './SmallTab.css';
 
@@ -26,11 +26,15 @@ export interface SmallTabProps {
 
 /**
  * Pestañas compactas para alternar entre dos vistas del mismo panel sin cambiar de página.
- * Patrón de pestañas de ARIA: Tab entra en la pestaña activa y las flechas, Inicio y Fin cambian de pestaña.
+ * Patrón de pestañas de ARIA con activación manual: Tab entra en la pestaña activa, las flechas,
+ * Inicio y Fin mueven el foco entre pestañas, y Enter o Espacio activan la pestaña enfocada.
  */
 export function SmallTab({ items, defaultSelected = 0, selected, onChange, className, ...rest }: SmallTabProps) {
   const [internal, setInternal] = useState(defaultSelected);
   const current = selected ?? internal;
+  // Pestaña con el foco mientras este está dentro de la lista; al salir, Tab vuelve a entrar por la activa.
+  const [focused, setFocused] = useState<number | null>(null);
+  const tabbable = focused ?? current;
   const baseId = useId();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -40,19 +44,24 @@ export function SmallTab({ items, defaultSelected = 0, selected, onChange, class
     tabs.current[index]?.focus();
   };
 
+  // Enter y Espacio no se gestionan aquí: en un <button> ya disparan onClick.
   const onKeyDown = (e: KeyboardEvent) => {
     const last = items.length - 1;
-    const next = { ArrowRight: current === last ? 0 : current + 1, ArrowLeft: current === 0 ? last : current - 1, Home: 0, End: last }[
+    const next = { ArrowRight: tabbable === last ? 0 : tabbable + 1, ArrowLeft: tabbable === 0 ? last : tabbable - 1, Home: 0, End: last }[
       e.key
     ];
     if (next === undefined) return;
     e.preventDefault();
-    select(next);
+    tabs.current[next]?.focus();
+  };
+
+  const onBlur = (e: FocusEvent) => {
+    if (!e.currentTarget.contains(e.relatedTarget)) setFocused(null);
   };
 
   return (
     <div className={['small-tab', className].filter(Boolean).join(' ')}>
-      <div role="tablist" aria-label={rest['aria-label']} className="small-tab__list" onKeyDown={onKeyDown}>
+      <div role="tablist" aria-label={rest['aria-label']} className="small-tab__list" onKeyDown={onKeyDown} onBlur={onBlur}>
         {items.map((item, i) => {
           const isSelected = i === current;
           return (
@@ -64,9 +73,10 @@ export function SmallTab({ items, defaultSelected = 0, selected, onChange, class
               id={`${baseId}-tab-${i}`}
               aria-selected={isSelected}
               aria-controls={`${baseId}-panel-${i}`}
-              tabIndex={isSelected ? 0 : -1}
+              tabIndex={i === tabbable ? 0 : -1}
               className={['small-tab__item', isSelected && 'small-tab__item--selected'].filter(Boolean).join(' ')}
               onClick={() => select(i)}
+              onFocus={() => setFocused(i)}
             >
               <span className="small-tab__pill">
                 <Icon name={item.icon} size="16px" />
