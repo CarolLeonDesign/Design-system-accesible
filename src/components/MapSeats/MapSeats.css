@@ -49,6 +49,7 @@
   fill: var(--surface-default);
   stroke: var(--borders-and-dividers-accent);
   stroke-width: var(--border-width-medium);
+  stroke-dasharray: var(--spacing-8);
 }
 .map-seats__stage-text {
   fill: var(--text-primary);
