@@ -36,8 +36,8 @@ export const Focus = meta.story({
 });
 
 /**
- * Teclado del patrón Tabs de la APG (ver SmallTab.a11y.ts): un paso por cada tecla del contrato.
- * Tab llega solo a la pestaña activa; las flechas, Inicio y Fin cambian de pestaña y de panel.
+ * Teclado del patrón Tabs de la APG con activación manual (ver SmallTab.a11y.ts): un paso por cada tecla del contrato.
+ * Tab llega solo a la pestaña activa; las flechas, Inicio y Fin mueven el foco, y Enter o Espacio activan.
  */
 export const Teclado = meta.story({
   play: soloEnTests(async ({ canvas, userEvent, args, step }) => {
@@ -51,49 +51,66 @@ export const Teclado = meta.story({
       await expect(entradas()).toHaveAttribute('tabindex', '-1');
     });
 
-    await step('→: siguiente pestaña y la activa', async () => {
+    await step('→: mueve el foco sin cambiar de panel', async () => {
       await userEvent.keyboard('{ArrowRight}');
       await expect(entradas()).toHaveFocus();
-      await expect(entradas()).toHaveAttribute('aria-selected', 'true');
-      await expect(precios()).toHaveAttribute('aria-selected', 'false');
-      await expect(canvas.getByRole('tabpanel', { name: 'Tus entradas (2)' })).toBeVisible();
-      await expect(args.onChange).toHaveBeenCalledWith(1);
+      await expect(precios()).toHaveAttribute('aria-selected', 'true');
+      await expect(canvas.getByRole('tabpanel', { name: 'Precios' })).toBeVisible();
+      await expect(args.onChange).not.toHaveBeenCalled();
     });
 
     await step('→ desde la última: vuelve a la primera', async () => {
       await userEvent.keyboard('{ArrowRight}');
       await expect(precios()).toHaveFocus();
-      await expect(precios()).toHaveAttribute('aria-selected', 'true');
     });
 
     await step('← desde la primera: va a la última', async () => {
       await userEvent.keyboard('{ArrowLeft}');
       await expect(entradas()).toHaveFocus();
-      await expect(entradas()).toHaveAttribute('aria-selected', 'true');
     });
 
-    await step('↑ y ↓: no cambian de pestaña', async () => {
+    await step('↑ y ↓: no mueven el foco', async () => {
       await userEvent.keyboard('{ArrowDown}');
       await userEvent.keyboard('{ArrowUp}');
       await expect(entradas()).toHaveFocus();
-      await expect(entradas()).toHaveAttribute('aria-selected', 'true');
     });
 
-    await step('Inicio: primera pestaña', async () => {
+    await step('Tab y Mayús + Tab: al volver, entra por la pestaña activa', async () => {
+      await userEvent.tab();
+      await expect(canvas.getByRole('tabpanel', { name: 'Precios' })).toHaveFocus();
+      await userEvent.tab({ shift: true });
+      await expect(precios()).toHaveFocus();
+    });
+
+    await step('Enter: activa la pestaña enfocada', async () => {
+      await userEvent.keyboard('{ArrowRight}{Enter}');
+      await expect(entradas()).toHaveAttribute('aria-selected', 'true');
+      await expect(precios()).toHaveAttribute('aria-selected', 'false');
+      await expect(canvas.getByRole('tabpanel', { name: 'Tus entradas (2)' })).toBeVisible();
+      await expect(args.onChange).toHaveBeenLastCalledWith(1);
+    });
+
+    await step('Inicio: foco en la primera pestaña', async () => {
       await userEvent.keyboard('{Home}');
       await expect(precios()).toHaveFocus();
-      await expect(precios()).toHaveAttribute('aria-selected', 'true');
+      await expect(entradas()).toHaveAttribute('aria-selected', 'true');
     });
 
-    await step('Fin: última pestaña', async () => {
+    await step('Espacio: activa la pestaña enfocada', async () => {
+      await userEvent.keyboard(' ');
+      await expect(precios()).toHaveAttribute('aria-selected', 'true');
+      await expect(args.onChange).toHaveBeenLastCalledWith(0);
+    });
+
+    await step('Fin: foco en la última pestaña', async () => {
       await userEvent.keyboard('{End}');
       await expect(entradas()).toHaveFocus();
-      await expect(entradas()).toHaveAttribute('aria-selected', 'true');
+      await expect(precios()).toHaveAttribute('aria-selected', 'true');
     });
 
     await step('Tab desde la pestaña: pasa al panel', async () => {
       await userEvent.tab();
-      await expect(canvas.getByRole('tabpanel', { name: 'Tus entradas (2)' })).toHaveFocus();
+      await expect(canvas.getByRole('tabpanel', { name: 'Precios' })).toHaveFocus();
     });
   }),
 });
