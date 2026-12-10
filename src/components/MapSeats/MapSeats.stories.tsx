@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { useEffect, useRef, useState } from 'react';
 import { MapSeats } from './MapSeats';
@@ -45,9 +46,8 @@ export const Zona3Agotada = meta.story({ name: 'Zone 3 · SoldOut', args: { zone
  */
 export const Zona3Teclado = meta.story({
   name: 'Zone 3 · Teclado',
-  parameters: { keepFocus: true },
   args: { zone: '3', state: 'Default' },
-  play: async ({ canvas, userEvent }) => {
+  play: soloEnTests(async ({ canvas, userEvent }) => {
     const seat = (name: RegExp) => canvas.getByRole('button', { name });
     await userEvent.tab();
     // Entra por la primera butaca de la fila 1: C de baja visibilidad
@@ -67,14 +67,13 @@ export const Zona3Teclado = meta.story({
     await expect(seat(/Fila 1, Asiento 21, Tarifa C/)).toHaveFocus();
     await userEvent.keyboard('{ArrowDown}');
     await expect(seat(/Fila 1, Asiento 21, Tarifa C/)).toHaveFocus();
-  },
+  }),
 });
 
 /** Teclado: una sola parada de Tab, flechas para moverse y Espacio para seleccionar; se anuncia el total. */
 export const Teclado = meta.story({
-  parameters: { keepFocus: true },
   args: { zone: '2', state: 'Default' },
-  play: async ({ canvas, userEvent, args }) => {
+  play: soloEnTests(async ({ canvas, userEvent, args }) => {
     await userEvent.tab();
     const first = canvas.getByRole('button', { name: 'Palco Entresuelo, Fila 2, Asiento 12, Tarifa A, 15 euros' });
     await expect(first).toHaveFocus();
@@ -87,7 +86,7 @@ export const Teclado = meta.story({
     await expect(args.onSelectionChange).toHaveBeenCalledTimes(1);
     await userEvent.keyboard('{ArrowDown}');
     await expect(canvas.getByRole('button', { name: /Fila 1, Asiento 9/ })).toHaveFocus();
-  },
+  }),
 });
 
 /** Butaca no disponible: recibe el foco, se anuncia «no disponible» y no se puede seleccionar. */
@@ -142,9 +141,9 @@ function ZoneFlow({ soldOut = [] as ZoneId[] }) {
 
 export const FlujoConZonas = meta.story({
   name: 'Flujo con MapZones',
-  parameters: { keepFocus: true, layout: 'padded' },
+  parameters: { layout: 'padded' },
   render: () => <ZoneFlow soldOut={['2']} />,
-  play: async ({ canvas, userEvent }) => {
+  play: soloEnTests(async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Patio de butacas' }));
     await expect(canvas.getByRole('heading', { name: 'Patio de butacas' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Volver a zonas' })).toHaveFocus();
@@ -152,7 +151,7 @@ export const FlujoConZonas = meta.story({
     await expect(canvas.getByRole('button', { name: /^Patio de butacas, Fila 14, Asiento 26,/ })).toHaveFocus();
     await userEvent.click(canvas.getByRole('button', { name: 'Volver a zonas' }));
     await expect(canvas.getByRole('button', { name: 'Patio de butacas' })).toHaveFocus();
-  },
+  }),
 });
 
 /** Acceso directo a una zona agotada: Notification informativa encima del plano y «Volver a zonas». */

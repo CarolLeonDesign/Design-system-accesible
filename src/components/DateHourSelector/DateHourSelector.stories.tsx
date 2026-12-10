@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import preview from '../../../.storybook/preview';
+import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { DateHourSelector } from './DateHourSelector';
 import { AvailabilityLegend } from '../Availability/Availability';
@@ -118,8 +119,7 @@ export const Teclado = meta.story({
       <button type="button">Continuar</button>
     </>
   ),
-  parameters: { keepFocus: true },
-  play: async ({ canvas, userEvent, step }) => {
+  play: soloEnTests(async ({ canvas, userEvent, step }) => {
     const card = (name: RegExp) => canvas.getByRole('button', { name });
 
     await step('Tab: entra en la tarjeta seleccionada', async () => {
@@ -184,5 +184,5 @@ export const Teclado = meta.story({
       await userEvent.tab({ shift: true });
       await expect(card(/viernes 30/)).toHaveFocus();
     });
-  },
+  }),
 });

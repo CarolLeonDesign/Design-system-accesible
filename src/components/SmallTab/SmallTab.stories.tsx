@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { SmallTab } from './SmallTab';
 import '../TicketSelector/TicketSelector.stories.css';
@@ -30,15 +31,16 @@ export const PrimeraActiva = meta.story({
 export const SegundaActiva = meta.story({ name: 'Segunda pestaña activa', args: { defaultSelected: 1 } });
 
 /** Focus: doble anillo en la pestaña. */
-export const Focus = meta.story({ parameters: { pseudo: { focusVisible: true } } });
+export const Focus = meta.story({
+  parameters: { pseudo: { focusVisible: ['.small-tab__item[aria-selected="true"]'] } },
+});
 
 /**
  * Teclado del patrón Tabs de la APG (ver SmallTab.a11y.ts): un paso por cada tecla del contrato.
  * Tab llega solo a la pestaña activa; las flechas, Inicio y Fin cambian de pestaña y de panel.
  */
 export const Teclado = meta.story({
-  parameters: { keepFocus: true },
-  play: async ({ canvas, userEvent, args, step }) => {
+  play: soloEnTests(async ({ canvas, userEvent, args, step }) => {
     const precios = () => canvas.getByRole('tab', { name: 'Precios' });
     const entradas = () => canvas.getByRole('tab', { name: 'Tus entradas (2)' });
 
@@ -93,5 +95,5 @@ export const Teclado = meta.story({
       await userEvent.tab();
       await expect(canvas.getByRole('tabpanel', { name: 'Tus entradas (2)' })).toHaveFocus();
     });
-  },
+  }),
 });

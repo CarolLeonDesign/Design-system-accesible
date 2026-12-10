@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import preview from '../../../.storybook/preview';
+import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { TicketSelector } from './TicketSelector';
 import './TicketSelector.stories.css';
@@ -85,8 +86,7 @@ export const Grupo = meta.story({
  */
 export const Teclado = meta.story({
   render: () => <ZoneList />,
-  parameters: { keepFocus: true },
-  play: async ({ canvas, userEvent, step }) => {
+  play: soloEnTests(async ({ canvas, userEvent, step }) => {
     const patio = () => canvas.getByRole('button', { name: /^Patio de butacas/ });
     const entresuelo = () => canvas.getByRole('button', { name: /^Entresuelo/ });
     const palco = () => canvas.getByRole('button', { name: /^Palco Entresuelo/ });
@@ -133,5 +133,5 @@ export const Teclado = meta.story({
       await expect(patio()).toHaveAttribute('aria-pressed', 'true');
       await expect(entresuelo()).toHaveAttribute('aria-pressed', 'false');
     });
-  },
+  }),
 });

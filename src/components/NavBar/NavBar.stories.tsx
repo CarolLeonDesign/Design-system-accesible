@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { NavBar } from './NavBar';
 
@@ -31,10 +32,9 @@ export const ConEntradas = meta.story({
 
 /** Orden de tabulación: Saltar al contenido → Menú → logo → Tarjeta regalo → Ayuda → Carrito. */
 export const OrdenDeFoco = meta.story({
-  parameters: { keepFocus: true },
   name: 'Orden de foco',
   args: { withTickets: 'Yes', ticketCount: 1 },
-  play: async ({ canvas, userEvent }) => {
+  play: soloEnTests(async ({ canvas, userEvent }) => {
     const order = [
       canvas.getByRole('link', { name: 'Saltar al contenido principal' }),
       canvas.getByRole('button', { name: 'Abrir menú' }),
@@ -47,7 +47,7 @@ export const OrdenDeFoco = meta.story({
       await userEvent.tab();
       await expect(el).toHaveFocus();
     }
-  },
+  }),
 });
 
 /** Hover de los botones Ghost · On dark. */
