@@ -19,8 +19,11 @@ export const Default = meta.story({
 /** Hover: Interaction / Hover. */
 export const Hover = meta.story({ parameters: { pseudo: { hover: ['.map-zones__zone:first-of-type'] } } });
 
-/** Focus: anillo de 4px por fuera y 2px blanco. Con teclado se recorre Entresuelo → Patio → Palco. */
-export const Focus = meta.story({
+/** Focus: anillo de 4px por fuera y 2px blanco, forzado con `:focus-visible` en la primera zona. */
+export const Focus = meta.story({ parameters: { pseudo: { focusVisible: ['.map-zones__zone:first-of-type'] } } });
+
+/** Teclado: se recorre Entresuelo → Patio → Palco y Enter elige la zona. */
+export const Teclado = meta.story({
   parameters: { keepFocus: true },
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.tab();

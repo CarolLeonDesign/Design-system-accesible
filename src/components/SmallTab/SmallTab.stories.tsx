@@ -30,7 +30,9 @@ export const PrimeraActiva = meta.story({
 export const SegundaActiva = meta.story({ name: 'Segunda pestaña activa', args: { defaultSelected: 1 } });
 
 /** Focus: doble anillo en la pestaña. */
-export const Focus = meta.story({ parameters: { pseudo: { focusVisible: true } } });
+export const Focus = meta.story({
+  parameters: { pseudo: { focusVisible: ['.small-tab__item[aria-selected="true"]'] } },
+});
 
 /**
  * Teclado del patrón Tabs de la APG (ver SmallTab.a11y.ts): un paso por cada tecla del contrato.

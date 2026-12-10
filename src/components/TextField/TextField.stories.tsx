@@ -25,8 +25,11 @@ export const Default = meta.story({
 /** Talla S (40px): formularios compactos o paneles laterales. */
 export const TallaS = meta.story({ name: 'Talla S', args: { size: 'S' } });
 
-/** Focus: doble anillo. Se ve al llegar con Tab. */
-export const Focus = meta.story({
+/** Focus: doble anillo, forzado con `:focus-visible`. */
+export const Focus = meta.story({ parameters: { pseudo: { focusVisible: true } } });
+
+/** Teclado: Tab lleva el foco al campo y se ve el doble anillo. */
+export const Teclado = meta.story({
   parameters: { keepFocus: true },
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab();

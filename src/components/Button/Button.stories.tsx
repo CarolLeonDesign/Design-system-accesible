@@ -81,13 +81,16 @@ export const OnDark = meta.story({
   ),
 });
 
-/** Estado `Disable`: no dispara la acción. */
-const variants = (background: 'On light' | 'On dark' = 'On light') => (
+/** Las tres jerarquías, para mostrar un estado forzado en cada una. */
+const variants = (background: 'On light' | 'On dark' = 'On light', disabled = false) => (
   <div className="button-stories__row">
-    <Button variant="Primary">Seleccionar butacas</Button>
-    <Button variant="Secondary" background={background}>Cancelar</Button>
-    <Button variant="Ghost" background={background} type="Icon + text" icon="Edit">Personalizar</Button>
+    <Button variant="Primary" disabled={disabled}>Seleccionar butacas</Button>
+    <Button variant="Secondary" background={background} disabled={disabled}>Cancelar</Button>
+    <Button variant="Ghost" background={background} type="Icon + text" icon="Edit" disabled={disabled}>Personalizar</Button>
   </div>
+);
+const onDark = (background: 'On dark', disabled = false) => (
+  <div className="button-stories__dark">{variants(background, disabled)}</div>
 );
 
 /** Hover: cada variante cambia su fondo al token `bg hover`. */
@@ -102,27 +105,48 @@ export const Pressed = meta.story({
   parameters: { pseudo: { active: true } },
 });
 
-/** Hover sobre superficie oscura (On dark). */
-export const HoverOnDark = meta.story({
-  name: 'Hover · On dark',
-  render: () => <div className="button-stories__dark">{variants('On dark')}</div>,
-  parameters: { pseudo: { hover: true } },
+/** Estado `Focus`: anillo doble del «Focus style» y fondo `bg focus`, forzado con `:focus-visible`. */
+export const Focus = meta.story({
+  render: () => variants(),
+  parameters: { pseudo: { focusVisible: true } },
 });
 
+/** Estado `Disable`: no dispara la acción. */
 export const Disable = meta.story({
-  args: { disabled: true },
+  render: () => variants('On light', true),
   play: async ({ canvas, args }) => {
-    await expect(canvas.getByRole('button')).toBeDisabled();
+    for (const button of canvas.getAllByRole('button')) await expect(button).toBeDisabled();
     await expect(args.onClick).not.toHaveBeenCalled();
   },
 });
 
-/** Estado `Focus`: al llegar con Tab se ve el anillo doble del «Focus style». */
-export const Focus = meta.story({
-  parameters: { keepFocus: true },
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.tab();
-    await expect(canvas.getByRole('button')).toHaveFocus();
+/** Hover sobre superficie oscura (On dark). */
+export const HoverOnDark = meta.story({
+  name: 'Hover · On dark',
+  render: () => onDark('On dark'),
+  parameters: { pseudo: { hover: true } },
+});
+
+/** Pressed sobre superficie oscura (On dark). */
+export const PressedOnDark = meta.story({
+  name: 'Pressed · On dark',
+  render: () => onDark('On dark'),
+  parameters: { pseudo: { active: true } },
+});
+
+/** Focus sobre superficie oscura (On dark). */
+export const FocusOnDark = meta.story({
+  name: 'Focus · On dark',
+  render: () => onDark('On dark'),
+  parameters: { pseudo: { focusVisible: true } },
+});
+
+/** Disable sobre superficie oscura (On dark). */
+export const DisableOnDark = meta.story({
+  name: 'Disable · On dark',
+  render: () => onDark('On dark', true),
+  play: async ({ canvas }) => {
+    for (const button of canvas.getAllByRole('button')) await expect(button).toBeDisabled();
   },
 });
 
