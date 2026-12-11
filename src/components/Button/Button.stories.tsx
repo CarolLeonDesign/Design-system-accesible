@@ -194,9 +194,9 @@ export const Grupo = meta.story({
           aria-label={`Acciones del formulario, talla ${size}`}
           className={`button-stories__group button-stories__group--${size.toLowerCase()}`}
         >
-          <Button {...args} size={size} variant="Primary">Aceptar</Button>
-          <Button {...args} size={size} variant="Secondary">Cancelar</Button>
-          <Button {...args} size={size} variant="Ghost">Personalizar</Button>
+          <Button {...args} size={size} variant="Primary">Primario</Button>
+          <Button {...args} size={size} variant="Secondary">Secundario</Button>
+          <Button {...args} size={size} variant="Ghost">Ghost</Button>
         </div>
       ))}
     </div>

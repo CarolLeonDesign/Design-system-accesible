@@ -23,9 +23,9 @@ export const SinEntradas = meta.story({
 /** `With ticket(s)=Yes`: el contador _Number se dice dentro del nombre del carrito. */
 export const ConEntradas = meta.story({
   name: 'Con entradas',
-  args: { withTickets: 'Yes', ticketCount: 2 },
+  args: { withTickets: 'Yes', ticketCount: 1 },
   play: async ({ canvas, userEvent, args }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Carrito, 2 entradas' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Carrito, 1 entrada' }));
     await expect(args.onCart).toHaveBeenCalledTimes(1);
   },
 });
@@ -51,4 +51,4 @@ export const OrdenDeFoco = meta.story({
 });
 
 /** Hover de los botones Ghost · On dark. */
-export const Hover = meta.story({ args: { withTickets: 'Yes', ticketCount: 2 }, parameters: { pseudo: { hover: ['.button'] } } });
+export const Hover = meta.story({ args: { withTickets: 'Yes', ticketCount: 1 }, parameters: { pseudo: { hover: ['.button'] } } });

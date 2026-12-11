@@ -17,9 +17,15 @@ const meta = preview.meta({
   },
 });
 
+const sinEntradas = [
+  { label: 'Precios', icon: 'List' as const, content: 'Tarifa A 15 € · Tarifa B 18 € · Tarifa C 26 € · Tarifa D 28 €' },
+  { label: 'Tus entradas (0)', icon: 'Ticket' as const, content: 'Todavía no has seleccionado entradas.' },
+];
+
 /** Primera pestaña activa: «Precios», la vista por defecto. */
 export const PrimeraActiva = meta.story({
   name: 'Primera pestaña activa',
+  args: { items: sinEntradas },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('tablist', { name: 'Información de la compra' })).toBeVisible();
     await expect(canvas.getByRole('tab', { name: 'Precios' })).toHaveAttribute('aria-selected', 'true');
@@ -32,6 +38,7 @@ export const SegundaActiva = meta.story({ name: 'Segunda pestaña activa', args:
 
 /** Focus: doble anillo en la pestaña. */
 export const Focus = meta.story({
+  args: { items: sinEntradas },
   parameters: { pseudo: { focusVisible: ['.small-tab__item[aria-selected="true"]'] } },
 });
 

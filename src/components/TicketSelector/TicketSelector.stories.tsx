@@ -24,7 +24,7 @@ export const SinSeleccionar = meta.story({
 
 /** Seleccionada: borde Accent de 2px (cambia color y grosor). */
 export const Seleccionada = meta.story({
-  args: { selected: 'Yes' },
+  args: { zone: 'Palco Entresuelo', minPrice: 15, maxPrice: 26, available: 12, selected: 'Yes' },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button')).toHaveAttribute('aria-pressed', 'true');
   },
@@ -41,7 +41,7 @@ export const Focus = meta.story({ args: { selected: 'Yes' }, parameters: { pseud
 
 /** Zona agotada (Disable): texto «Entradas agotadas» y `aria-disabled`; no se puede seleccionar. */
 export const Agotada = meta.story({
-  args: { zone: 'Palco Entresuelo', minPrice: 15, maxPrice: 15, available: 0, soldOut: true },
+  args: { zone: 'Palco Entresuelo', minPrice: 15, maxPrice: 26, available: 0, soldOut: true },
   play: async ({ canvas, userEvent, args }) => {
     const card = canvas.getByRole('button', { name: /Palco Entresuelo/ });
     await expect(card).toHaveAttribute('aria-disabled', 'true');
@@ -53,7 +53,7 @@ export const Agotada = meta.story({
 
 const zones = [
   { zone: 'Patio de butacas', minPrice: 18, maxPrice: 28, available: 24 },
-  { zone: 'Entresuelo', minPrice: 26, maxPrice: 28, available: 12 },
+  { zone: 'Entresuelo', minPrice: 26, maxPrice: 28, available: 31 },
   { zone: 'Palco Entresuelo', minPrice: 15, maxPrice: 26, available: 0 },
 ];
 

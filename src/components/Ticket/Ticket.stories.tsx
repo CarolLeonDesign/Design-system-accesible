@@ -14,7 +14,7 @@ const meta = preview.meta({
       <Ticket {...args} />
     </ul>
   ),
-  args: { zone: 'Patio de butacas', rate: 'A', row: 10, seat: 21, seatType: 'Estándar', price: 15, onDelete: fn() },
+  args: { zone: 'Patio de butacas', rate: 'A', row: 10, seat: 21, seatType: 'Estándar', price: 28, onDelete: fn() },
 });
 
 /** Entrada estándar con tarifa A. */
@@ -32,10 +32,10 @@ export const Estandar = meta.story({
 export const Tarifas = meta.story({
   render: (args) => (
     <ul className="ticket-stories__list" aria-label="Entradas seleccionadas">
-      <Ticket {...args} rate="A" seat={21} price={15} />
+      <Ticket {...args} rate="A" seat={21} price={28} />
       <Ticket {...args} rate="B" seat={22} price={18} />
       <Ticket {...args} rate="C" zone="Entresuelo" row={2} seat={12} price={26} />
-      <Ticket {...args} rate="D" zone="Entresuelo" row={1} seat={12} price={28} />
+      <Ticket {...args} rate="D" zone="Palco Entresuelo" row={2} seat={7} price={15} />
     </ul>
   ),
 });
@@ -43,7 +43,7 @@ export const Tarifas = meta.story({
 /** Butaca de movilidad reducida (PMR): el texto sustituye a «Estándar». */
 export const MovilidadReducida = meta.story({
   name: 'Movilidad reducida',
-  args: { zone: 'Entresuelo', rate: 'D', row: 7, seat: 21, seatType: 'Movilidad reducida', price: 28 },
+  args: { seatType: 'Movilidad reducida' },
 });
 
 /** Estados del botón eliminar (Button / Ghost · M): hover. */
