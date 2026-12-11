@@ -658,7 +658,7 @@ function OrderPanel({ entries, total, warning, annotated }: { entries: Entry[]; 
 export function ResumenConEntradas() {
   return (
     <Figure label="Panel de resumen con cuatro partes: leyenda del plano, aviso con el contador de tiempo, un Ticket por cada butaca seleccionada (Patio de butacas, fila 10, asientos 1 y 3) y el total con el botón «Continuar con el pago».">
-      <OrderPanel annotated total="56,80 €" entries={[{ row: 10, seat: 1 }, { row: 10, seat: 3 }]} />
+      <OrderPanel annotated total="59,80 €" entries={[{ row: 10, seat: 1 }, { row: 10, seat: 3 }]} />
     </Figure>
   );
 }
@@ -666,7 +666,7 @@ export function ResumenConEntradas() {
 export function ResumenNoContiguas() {
   return (
     <Figure label="Con butacas que no están juntas aparece una Notification de aviso «Butacas no contiguas» encima de los tickets.">
-      <OrderPanel warning total="115,80 €" entries={[{ row: 10, seat: 21, pmr: true }, { row: 10, seat: 1 }, { row: 10, seat: 3 }]} />
+      <OrderPanel warning total="87,80 €" entries={[{ row: 10, seat: 21, pmr: true }, { row: 10, seat: 1 }, { row: 10, seat: 3 }]} />
     </Figure>
   );
 }
