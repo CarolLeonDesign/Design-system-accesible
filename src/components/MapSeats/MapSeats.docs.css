@@ -1,0 +1,206 @@
+/* Visuales de la documentación de MapSeats. Solo tokens. */
+
+/* ---------- Marco ---------- */
+.ms-doc {
+  margin-block: var(--spacing-16) var(--spacing-32);
+  padding: var(--spacing-24);
+  overflow-x: auto;
+  border: var(--border-width-thin) solid var(--borders-and-dividers-default);
+  border-radius: var(--border-radius-lg);
+  background: var(--surface-default);
+  color: var(--text-primary);
+  font-family: var(--font-family-roboto);
+  font-size: var(--text-xs-regular-fontsize);
+  line-height: var(--text-xs-regular-lineheight);
+}
+.ms-doc--plain { background: var(--surface-sunken); }
+.ms-doc--plain .ms-doc__view { background: var(--surface-default); }
+.ms-doc p, .ms-doc ul, .ms-doc__mini p, .ms-doc__legend p, .ms-doc__legend ul { margin: 0; }
+.ms-doc__content { width: max-content; min-width: 100%; }
+.ms-doc__inert { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-24); }
+.ms-doc__center { display: flex; justify-content: center; }
+
+.ms-doc__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--spacing-32); }
+.ms-doc__row--bottom { align-items: flex-end; margin-block-start: var(--spacing-24); }
+.ms-doc__stack { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-12); }
+.ms-doc__stack--start { align-items: flex-start; }
+/* `contain` evita que una ilustración ancha (la NavBar) ensanche la columna del consejo */
+.ms-doc__mini { display: flex; justify-content: center; width: 100%; overflow: hidden; contain: inline-size; }
+.ms-doc__mini > .ms-doc__row { padding: var(--spacing-8); }
+
+/* ---------- Butaca suelta ---------- */
+.ms-doc__seat { flex: none; width: var(--spacing-24); height: var(--spacing-24); overflow: visible; }
+.ms-doc__seat--large { width: calc(var(--spacing-120) + var(--spacing-48)); height: calc(var(--spacing-120) + var(--spacing-48)); }
+.ms-doc__seat--no-letter .map-seats__letter,
+.ms-doc__seat--no-letter .map-seats__check { display: none; }
+
+.ms-doc__target { position: relative; display: inline-flex; }
+.ms-doc__pointer { position: absolute; top: var(--spacing-12); left: var(--spacing-8); width: var(--spacing-32); height: var(--spacing-32); }
+.ms-doc__pointer path { fill: var(--surface-default); stroke: var(--borders-and-dividers-strong); stroke-width: var(--border-width-medium); stroke-linejoin: round; }
+.ms-doc__tip-example { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-12); padding-block-end: var(--spacing-16); }
+
+/* ---------- Estados ---------- */
+.ms-doc__states { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: var(--spacing-24); }
+.ms-doc__group { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--spacing-16); }
+.ms-doc__seats-grid { display: grid; grid-template-columns: repeat(4, var(--spacing-24)); gap: var(--spacing-16); }
+.ms-doc__seats-grid--focus { grid-template-columns: repeat(6, var(--spacing-24)); }
+.ms-doc__seats-line { display: flex; align-items: center; gap: var(--spacing-8); }
+.ms-doc__bracket {
+  display: flex;
+  justify-content: center;
+  align-self: stretch;
+  border-block-start: var(--border-width-thin) dashed var(--borders-and-dividers-strong);
+  padding-block-start: var(--spacing-8);
+}
+.ms-doc__bracket span {
+  padding: var(--spacing-4) var(--spacing-12);
+  border: var(--border-width-thin) solid var(--borders-and-dividers-strong);
+  border-radius: var(--border-radius-full);
+  white-space: nowrap;
+}
+.ms-doc .ms-doc__hint { color: var(--text-secondary); }
+
+/* ---------- Anotaciones ---------- */
+.ms-doc__note {
+  display: inline-block;
+  box-sizing: border-box;
+  padding: var(--spacing-2) var(--spacing-8);
+  border: var(--border-width-thin) solid var(--borders-and-dividers-strong);
+  border-radius: var(--border-radius-sm);
+  background: var(--surface-sunken);
+  color: var(--text-primary);
+  font-size: var(--disclaimer-regular-fontsize);
+  line-height: var(--disclaimer-regular-lineheight);
+  text-align: start;
+}
+.ms-doc__note--floating { position: absolute; z-index: 1; width: max-content; transform: translateX(-50%); }
+.ms-doc__note--above { transform: translate(-50%, -100%); }
+.ms-doc__note--wide,
+.ms-doc__note--narrow { width: calc(var(--spacing-120) + var(--spacing-64)); }
+
+.ms-doc__anatomy { display: grid; gap: var(--spacing-32); }
+.ms-doc__anatomy-row { display: flex; align-items: center; }
+.ms-doc__anatomy-notes { display: grid; gap: var(--spacing-32); margin-inline-start: calc(-1 * var(--spacing-40)); }
+.ms-doc__lead { display: flex; align-items: center; }
+.ms-doc__lead::before {
+  content: '';
+  width: var(--spacing-64);
+  border-block-start: var(--border-width-thin) dashed var(--borders-and-dividers-strong);
+}
+
+/* ---------- Plano anotado ---------- */
+.ms-doc__map { position: relative; flex: none; }
+.ms-doc__map-origin { position: absolute; }
+.ms-doc__overlay { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.ms-doc__leader { stroke: var(--borders-and-dividers-strong); stroke-width: var(--border-width-thin); stroke-dasharray: var(--spacing-4); }
+.ms-doc__marker { fill: none; stroke: var(--borders-and-dividers-strong); stroke-width: var(--border-width-medium); stroke-dasharray: var(--spacing-4); }
+.ms-doc__floating-tooltip { position: absolute; z-index: 1; width: max-content; transform: translate(-50%, -100%); }
+
+/* ---------- Teclas ---------- */
+.ms-doc__keys { display: inline-flex; gap: var(--spacing-4); }
+.ms-doc__keys--floating { position: absolute; z-index: 1; width: max-content; transform: translateX(-50%); }
+.ms-doc__key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--spacing-32);
+  height: var(--spacing-40);
+  padding-inline: var(--spacing-8);
+  box-sizing: border-box;
+  border-radius: var(--border-radius-md);
+  background: var(--surface-dark);
+  color: var(--text-inverse);
+  box-shadow: var(--elevation-m);
+  font-family: var(--font-family-roboto);
+  font-size: var(--text-xs-bold-fontsize);
+  font-weight: var(--text-xs-bold-fontweight);
+  white-space: nowrap;
+}
+
+/* Foco entre la butaca de salida y la de llegada en el ejemplo de saltos */
+.ms-doc__skip-from {
+  display: inline-flex;
+  border: var(--border-width-medium) dashed var(--borders-and-dividers-strong);
+  border-radius: var(--border-radius-lg);
+}
+.ms-doc__navbar { width: calc(var(--spacing-120) * 6); flex: none; }
+/* El foco ilustrado está en el carrito, así que la barra se alinea por su extremo derecho */
+.ms-doc__mini:has(.ms-doc__navbar) { justify-content: flex-end; }
+.ms-doc__mini .ms-doc__row:has(.ms-doc__navbar) { flex-wrap: nowrap; justify-content: flex-end; }
+.ms-doc__navbar .nav-bar__cart .button { box-shadow: var(--focus-style); }
+
+/* ---------- Controles y vistas de zona ---------- */
+.ms-doc__controls { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-8); }
+.ms-doc__controls-reset { margin-block-start: var(--spacing-8); }
+.ms-doc__view { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-16); padding: var(--spacing-24); align-self: stretch; }
+.ms-doc__view > .notification { align-self: stretch; }
+.ms-doc .ms-doc__view-title {
+  font-size: var(--heading-m-fontsize);
+  line-height: var(--heading-m-lineheight);
+  font-weight: var(--heading-m-fontweight);
+}
+.ms-doc__view-map { display: flex; align-items: flex-end; justify-content: center; gap: var(--spacing-16); align-self: stretch; }
+.ms-doc__force-focus .button { background: var(--button-secondary-on-light-bg-focus); box-shadow: var(--focus-style); }
+
+.ms-doc__zones { align-self: center; }
+.ms-doc__zones-notes { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-8); margin-block-start: var(--spacing-8); }
+.ms-doc__zones-notes--end { align-items: flex-end; }
+.ms-doc__zones--focus-patio [aria-label='Patio de butacas'] .map-zones__focus { display: inline; }
+.ms-doc__zones--focus-patio [aria-label='Patio de butacas'] .map-zones__shape {
+  fill: var(--interaction-general-interaction-hover);
+  stroke: var(--borders-and-dividers-inverse);
+  stroke-width: calc(var(--border-width-medium) * 2);
+  paint-order: stroke;
+}
+
+/* ---------- Leyenda ---------- */
+.ms-doc__legend {
+  display: grid;
+  gap: var(--spacing-12);
+  color: var(--text-primary);
+  font-family: var(--font-family-roboto);
+  font-size: var(--text-s-bold-fontsize);
+  line-height: var(--text-s-bold-lineheight);
+  font-weight: var(--text-s-bold-fontweight);
+}
+.ms-doc__legend ul { padding: 0; list-style: none; }
+.ms-doc__legend li { display: flex; align-items: center; gap: var(--spacing-12); margin: 0; }
+.ms-doc__legend-prices { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--spacing-16); }
+.ms-doc__legend-types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-12);
+  padding-block-start: var(--spacing-12) !important;
+  border-block-start: var(--border-width-thin) solid var(--borders-and-dividers-default);
+}
+/* Como «_MapPMR» en Figma: el hueco de la butaca con su contorno y el símbolo al lado */
+.ms-doc__pmr { display: inline-flex; flex: none; }
+.ms-doc__pmr > * { box-sizing: border-box; width: var(--spacing-24); height: var(--spacing-24); }
+.ms-doc__pmr > span { border: var(--border-width-medium) solid var(--special-color-movilidad-reducida); }
+
+/* ---------- Panel de resumen ---------- */
+.ms-doc__panel { display: grid; grid-template-columns: calc(var(--spacing-120) * 4) auto; align-self: center; }
+.ms-doc__panel-section { display: contents; }
+.ms-doc__panel-block {
+  grid-column: 1;
+  padding: var(--spacing-16) var(--spacing-24);
+  background: var(--surface-default);
+  border-inline: var(--border-width-thin) solid var(--borders-and-dividers-default);
+  border-block-start: var(--border-width-thin) solid var(--borders-and-dividers-default);
+}
+.ms-doc__panel-block--tight { display: grid; gap: var(--spacing-8); }
+.ms-doc__panel-block--total { display: grid; gap: var(--spacing-12); border-block-end: var(--border-width-thin) solid var(--borders-and-dividers-default); }
+.ms-doc__panel-note { grid-column: 2; display: flex; align-items: center; margin-inline-start: var(--spacing-16); }
+.ms-doc__panel-note::before {
+  content: '';
+  align-self: stretch;
+  margin-block: var(--spacing-8);
+  border-inline-start: var(--border-width-medium) solid var(--borders-and-dividers-strong);
+}
+.ms-doc__panel-note .ms-doc__note { margin-inline-start: var(--spacing-8); max-width: calc(var(--spacing-120) + var(--spacing-40)); }
+.ms-doc__tickets { display: grid; gap: var(--spacing-8); padding: 0; list-style: none; }
+.ms-doc .ms-doc__fees { display: flex; justify-content: space-between; color: var(--text-secondary); }
+.ms-doc__total { display: flex; justify-content: space-between; align-items: center; font-weight: var(--text-s-bold-fontweight); }
+.ms-doc__count { display: inline-flex; align-items: center; gap: var(--spacing-8); }
+.ms-doc__total strong { font-size: var(--heading-m-fontsize); line-height: var(--heading-m-lineheight); font-weight: var(--heading-m-fontweight); }
+.ms-doc__pay { width: 100%; }

@@ -3,6 +3,7 @@ import { icons } from '../Icon/icons';
 import { Tooltip } from '../Tooltip/Tooltip';
 import { getSeats, PRICES, ZONES, type MapState, type MapZone, type Seat } from './seatData';
 import { PMR_PATH } from './MapPMR';
+import { SeatFocusRing, SeatShape, seatClassName } from './SeatShape';
 import './MapSeats.css';
 
 export type { Seat, MapZone, MapState } from './seatData';
@@ -21,9 +22,8 @@ export interface MapSeatsProps {
 }
 
 const priceText = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2 });
-const CHECK = icons.Check[0].d;
 
-function seatLabel(zoneName: string, s: Seat) {
+export function seatLabel(zoneName: string, s: Seat) {
   const place = [zoneName, `Fila ${s.row}`, `Asiento ${s.number}`];
   // Como en Figma: una butaca no disponible solo dice dónde está y que no se puede elegir
   if (s.status === 'unavailable') return [...place, 'No disponible'].join(', ');
@@ -190,8 +190,7 @@ function MapSeatsInner({ zone = '1', state = 'Default', onSelectionChange, class
               aria-pressed={s.status === 'selected'}
               aria-disabled={s.status === 'unavailable' || undefined}
               transform={`translate(${s.x} ${s.y})`}
-              className={['map-seats__seat', `map-seats__seat--${s.status}`, `map-seats__seat--rate-${s.rate.toLowerCase()}`]
-                .join(' ')}
+              className={seatClassName(s)}
               onClick={() => { setActiveId(s.id); toggle(s); }}
               onKeyDown={(e) => onKeyDown(e, s)}
               onFocus={(e) => {
@@ -203,23 +202,7 @@ function MapSeatsInner({ zone = '1', state = 'Default', onSelectionChange, class
               onPointerEnter={() => showTip(s.id)}
               onPointerLeave={hideTip}
             >
-              <rect className="map-seats__hit" width="24" height="24" />
-              {s.pmr && <rect className="map-seats__pmr-outline" x="1" y="1" width="22" height="22" />}
-              {s.status === 'available' && s.lowVision ? (
-                <>
-                  <circle className="map-seats__circle map-seats__circle--low-vision" cx="12" cy="12" r="8" />
-                  <path className="map-seats__circle" d="M12 4 A8 8 0 0 0 12 20 Z" />
-                </>
-              ) : (
-                <circle className="map-seats__circle" cx="12" cy="12" r="8" />
-              )}
-              {s.status === 'available' && (
-                // Centrada por la altura de las mayúsculas de Roboto (0,71 em), no por la caja de la fuente
-                <text className="map-seats__letter" x="12" y="12" dy="0.355em" aria-hidden="true">{s.rate}</text>
-              )}
-              {s.status === 'selected' && (
-                <path className="map-seats__check" d={CHECK} transform="translate(4 4) scale(0.6667)" />
-              )}
+              <SeatShape seat={s} />
             </g>
           ))}
 
@@ -234,8 +217,7 @@ function MapSeatsInner({ zone = '1', state = 'Default', onSelectionChange, class
           {/* Anillo de foco por encima de las butacas vecinas */}
           {active && ringOn && (
             <g className="map-seats__focus-ring" transform={`translate(${active.x} ${active.y})`} aria-hidden="true">
-              <circle className="map-seats__ring-outer" cx="12" cy="12" r="12" />
-              <circle className="map-seats__ring-inner" cx="12" cy="12" r="9" />
+              <SeatFocusRing />
             </g>
           )}
 

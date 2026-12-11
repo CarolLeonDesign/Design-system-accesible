@@ -1,11 +1,13 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as MapSeatsStories from './MapSeats.stories';
-import { SeatsTypes } from '../SeatsTypes/SeatsTypes';
-import { TokenTable, DocTable, Example, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+import {
+  EstadosButaca, IndependenciaColor, Leyenda, SemanticaEntresuelo, SemanticaPMR,
+  TecladoEntrada, TecladoFlechas, TecladoSeleccion, TecladoTooltip, ControlesPlano, doExamples, dontExamples,
+  PasoMapZones, PasoMapSeats, TransicionFoco, ZonaAgotadaEnMapZones, ZonaAgotadaAccesoDirecto, ZonaNoDisponible,
+  ResumenConEntradas, ResumenNoContiguas,
+} from './MapSeats.docs';
+import { TokenTable, DocTable, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
 import { A11yNote } from '../../docs/blocks/blocks';
-import { Seat } from './MapSeats.examples';
-import { Tooltip } from '../Tooltip/Tooltip';
-import { NavBar } from '../NavBar/NavBar';
 
 <Meta of={MapSeatsStories} />
 
@@ -111,6 +113,8 @@ El componente se organiza en dos niveles: el átomo Seat (cada butaca) y el orga
 
 ## Estados interactivos (butacas)
 
+<EstadosButaca />
+
 - **Default:** muestra el color de tarifa y su letra identificativa (A, B, C, D).
 - **Selected:** cambia a fondo oscuro con icono «✓» en blanco, diferenciándose claramente de las tarifas disponibles y de las ocupadas.
 - **Unavailable:** fondo gris medio sin elemento interior para reducir el ruido visual y distinguir al instante las butacas libres de las ocupadas.
@@ -124,15 +128,11 @@ El componente se organiza en dos niveles: el átomo Seat (cada butaca) y el orga
 - **Doble codificación visual:** las categorías de precio nunca dependen exclusivamente del color; cada butaca disponible incorpora la letra de su tarifa (A, B, C, D) en su interior y se acompaña de una leyenda visible del plano.
 - **Contraste no textual:** todos los colores de tarifa (Purple, Green, Blue, Pink), Selected (Grey / 500) y Unavailable mantienen un contraste ≥ 3:1 respecto al fondo del plano (Surface / Default), y las letras interiores en blanco alcanzan ≥ 4,5:1.
 
-<Example caption="Leyenda del plano">
-  <SeatsTypes type="Price A" label="Tarifa A" /> 15 €
-  <SeatsTypes type="Price B" label="Tarifa B" /> 18 €
-  <SeatsTypes type="Price C" label="Tarifa C" /> 26 €
-  <SeatsTypes type="Price D" label="Tarifa D" /> 28 €
-  <SeatsTypes type="Unavailable" /> No disponible
-  <SeatsTypes type="Selected" /> Seleccionada
-  <SeatsTypes type="Low Vision" /> Baja visibilidad
-</Example>
+<IndependenciaColor />
+
+**Leyenda visible del plano:**
+
+<Leyenda />
 
 ### Semántica y lectores de pantalla
 
@@ -143,6 +143,9 @@ El componente se organiza en dos niveles: el átomo Seat (cada butaca) y el orga
   - Butaca no disponible: «Entresuelo, Fila 1, Asiento 5, No disponible» · `aria-disabled="true"`.
 - **Indicador de escenario:** se anuncia como referencia estructural («Ubicación del escenario»); la flecha decorativa lleva `aria-hidden="true"`.
 - **Butaca accesible (movilidad reducida):** el lector anuncia que la butaca es de movilidad reducida junto al resto de información y el icono se oculta: «Patio de butacas, Fila 10, Asiento 22, Tarifa D, Plaza de movilidad reducida, 28 euros».
+
+<SemanticaEntresuelo />
+<SemanticaPMR />
 
 <A11yNote title="Patrón: botones con foco itinerante (pendiente de confirmar)">
   La documentación de Figma menciona a la vez un `<fieldset>` por fila y el patrón `role="grid"`. Son dos patrones distintos y no se pueden combinar. El código usa botones con `aria-pressed` y foco itinerante (una sola parada de Tab, flechas para moverse), que cumple todo el comportamiento de teclado descrito sin los requisitos de un grid.
@@ -156,15 +159,25 @@ El componente se organiza en dos niveles: el átomo Seat (cada butaca) y el orga
 - Al pulsar Tab desde el elemento anterior, el foco entra en la primera butaca del plano (esquina superior izquierda).
 - Al volver a pulsar Tab, el foco abandona el mapa y pasa al siguiente control interactivo de la página (botón «+» para ampliar el plano).
 
+<TecladoEntrada />
+
 **Desplazamiento con flechas (↑ ↓ ← →):**
 
 - **Izquierda / derecha:** mueven el foco asiento a asiento dentro de la misma fila, saltando los pasillos centrales para continuar en el bloque contiguo. Inicio y Fin van al primer y último asiento de la fila.
 - **Arriba / abajo:** cambian de fila manteniendo la posición de columna más cercana, incluso entre bloques separados por pasillos horizontales.
 - **Plano ampliado:** al mover el foco, el plano se desplaza para mantener la butaca enfocada visible (WCAG 2.4.11), sin animación si `prefers-reduced-motion` está activo.
 
+<TecladoFlechas />
+
 **Selección y deselección:** Espacio o Enter alternan la butaca entre disponible y Selected, manteniendo el foco en ella.
 
+<TecladoSeleccion />
+
 **Tooltip:** aparece cada vez que el foco entra en una butaca. Es **descartable** (Esc lo cierra sin mover el ratón), **navegable** (se puede pasar el puntero por encima sin que desaparezca) y **persistente** (se mantiene hasta que se quita el ratón o el foco, o se pulsa Esc).
+
+<TecladoTooltip />
+
+Pruébalo con el teclado:
 
 <Canvas of={MapSeatsStories.Teclado} />
 <Canvas of={MapSeatsStories.NoDisponible} />
@@ -174,23 +187,25 @@ El componente se organiza en dos niveles: el átomo Seat (cada butaca) y el orga
 - **Con puntero (2.5.7):** arrastrar para mover el plano y pellizcar para hacer zoom son atajos opcionales. Los botones Ampliar, Reducir y Restablecer permiten hacer lo mismo con un solo clic, y en la vista restablecida la zona completa es visible y seleccionable.
 - **Reflujo (1.4.10):** el plano es contenido bidimensional y está exento del reflujo a 320px. El resto de la página (resumen, leyenda y botones) sí debe adaptarse.
 
+<ControlesPlano />
+
 ## Do's y Don'ts
 
 <DosAndDonts
   intro={{ do: 'Guía de recomendaciones para el uso del componente MapSeats:', dont: 'Evita estos errores comunes cuando usas el componente MapSeats:' }}
   dos={[
-    { text: 'Incluir siempre la letra de tarifa (A, B, C, D), el icono «✓» o dejarlo vacío para poder diferenciar cada butaca en cuanto a tarifa y estado Seleccionada o No disponible.', example: <><Seat type="Price A" /><Seat type="Price B" /><Seat type="Price C" /><Seat type="Price D" /><Seat type="Selected" /><Seat type="Unavailable" /></> },
-    { text: 'Permitir navegar entre filas y asientos con las flechas del teclado (roving tabindex) y salir del mapa con Tab.', example: <><kbd className="ds-key">Tab ⇥</kbd><kbd className="ds-key">←</kbd><kbd className="ds-key">→</kbd><kbd className="ds-key">↑</kbd><kbd className="ds-key">↓</kbd></> },
-    { text: 'Mostrar un tooltip tanto en :hover como en :focus con fila, número de asiento y precio exacto.', example: <><Tooltip text="Patio de butacas" rowNumber="00" seatNumber="00" price="15,00" rate="A" /><Seat type="Price A" focus /></> },
-    { text: 'Dejar que las butacas ocupadas (Unavailable) sean inspeccionables con foco (aria-disabled="true") para que el usuario sepa qué asiento es y por qué no puede elegirlo.', example: <><p className="ds-announcement">🔉 Entresuelo, Fila 1, Asiento 5, No disponible, botón, atenuado</p><Seat type="Unavailable" /></> },
-    { text: 'Vincular la selección con una región viva (role="status") que anuncie «Asiento 8, Fila 5 añadido. Total: 1 entrada».', example: <><p className="ds-announcement">🔉 Asiento 8, Fila 5 añadido. Total: 1 entrada</p><Seat type="Selected" /></> },
+    { text: 'Incluir siempre la letra de tarifa (A, B, C, D), el icono «✓» o dejarlo vacío para poder diferenciar cada butaca en cuanto a tarifa y estado Seleccionada o No disponible.', example: doExamples.forma },
+    { text: 'Permitir navegar entre filas y asientos con las flechas del teclado (roving tabindex) y salir del mapa con Tab.', example: doExamples.teclado },
+    { text: 'Mostrar un tooltip tanto en :hover como en :focus con fila, número de asiento y precio exacto.', example: doExamples.tooltip },
+    { text: 'Dejar que las butacas ocupadas (Unavailable) sean inspeccionables con foco (aria-disabled="true") para que el usuario sepa qué asiento es y por qué no puede elegirlo.', example: doExamples.noDisponible },
+    { text: 'Vincular la selección con una región viva (role="status") que anuncie «Asiento 8, Fila 5 añadido. Total: 1 entrada».', example: doExamples.anuncio },
   ]}
   donts={[
-    { text: 'Diferenciar las tarifas o el estado Seleccionada únicamente mediante cambios de tono de color.', example: <div className="ds-bad--solo-color"><Seat type="Price A" /><Seat type="Price B" /><Seat type="Price C" /><Seat type="Price D" /></div> },
-    { text: 'Obligar a tabular butaca por butaca de forma secuencial en salas con cientos de localidades.', example: <><kbd className="ds-key">Tab ⇥</kbd><kbd className="ds-key">Tab ⇥</kbd><kbd className="ds-key">Tab ⇥</kbd><kbd className="ds-key">Tab ⇥</kbd><span>…</span></> },
-    { text: 'Mostrar la información del asiento únicamente al pasar el ratón (hover), ocultándola a usuarios de teclado.', example: <><Tooltip text="Patio de butacas" rowNumber="00" seatNumber="00" price="15,00" rate="A" /><Seat type="Price A" /><span>Solo con :hover</span></> },
-    { text: 'Eliminar del árbol de accesibilidad las butacas ocupadas provocando saltos confusos en la numeración de la fila (ej. saltar del asiento 4 al 7 sin explicar qué hay en medio).', example: <><span>Asiento 4</span><Seat type="Price A" /><Seat type="Price A" /><span>Asiento 7</span></> },
-    { text: 'Mover el foco automáticamente al carrito cada vez que el usuario selecciona una butaca en el mapa.', example: <div className="ds-navfragment ds-navfragment--cart-focus"><NavBar homeHref="#" withTickets="Yes" ticketCount={1} /></div> },
+    { text: 'Diferenciar las tarifas o el estado Seleccionada únicamente mediante cambios de tono de color.', example: dontExamples.soloColor },
+    { text: 'Obligar a tabular butaca por butaca de forma secuencial en salas con cientos de localidades.', example: dontExamples.tabular },
+    { text: 'Mostrar la información del asiento únicamente al pasar el ratón (hover), ocultándola a usuarios de teclado.', example: dontExamples.soloHover },
+    { text: 'Eliminar del árbol de accesibilidad las butacas ocupadas provocando saltos confusos en la numeración de la fila (ej. saltar del asiento 4 al 7 sin explicar qué hay en medio).', example: dontExamples.saltos },
+    { text: 'Mover el foco automáticamente al carrito cada vez que el usuario selecciona una butaca en el mapa.', example: dontExamples.focoCarrito },
   ]}
 />
 
@@ -198,8 +213,15 @@ El componente se organiza en dos niveles: el átomo Seat (cada butaca) y el orga
 
 El flujo de selección de localidades se estructura en dos niveles progresivos para evitar sobrecargar al usuario con cientos de butacas a la vez:
 
+### Pasos
+
 1. **Selector macro de zona ([MapZones](?path=/docs/componentes-mapzones--docs)):** el usuario visualiza el plano general esquemático del teatro con el Escenario y las tres áreas principales (Patio de butacas, Palco Entresuelo y Entresuelo, además de zonas no disponibles con trama rayada).
+
+<PasoMapZones />
+
 2. **Plano detallado de localidades (MapSeats):** al activar una de las zonas disponibles en MapZones, carga el mapa de butacas de esa zona junto con una acción para volver a la vista general de zonas. Todo pasa en la misma URL; solo cambia la información del mapa y del listado.
+
+<PasoMapSeats />
 
 ### Reglas de integración y accesibilidad entre ambos componentes
 
@@ -208,20 +230,35 @@ El flujo de selección de localidades se estructura en dos niveles progresivos p
 - Al seleccionar una zona en MapZones (ej. «Patio de butacas»), la vista de MapSeats se encabeza con un título semántico (`<h2>`, ej. «Patio de butacas») y el foco va al botón «Volver a zonas» (es un botón porque no cambia la URL), de modo que el siguiente Tab entra directamente en la primera butaca del plano.
 - Al pulsar «Volver a zonas», el foco regresa a la zona que el usuario había seleccionado en MapZones.
 
+<TransicionFoco />
+
+Pruébalo:
+
 <Canvas of={MapSeatsStories.FlujoConZonas} />
 
 **Gestión de zonas agotadas y zona no disponible permanente:**
 
 - **Zona agotada (SoldOut):** en MapZones su botón lleva `aria-disabled="true"` y un nombre explícito («Palco Entresuelo, butacas agotadas»). Recibe el foco para explicar por qué está desactivada, y la interacción se bloquea por JavaScript (clic, Enter y Espacio no hacen nada).
+
+<ZonaAgotadaEnMapZones />
+
 - Si el usuario accede a un plano en estado SoldOut (por ejemplo, mediante enlace directo), se muestra una Notification informativa encima del mapa indicando que la zona está completa, manteniendo el botón «Volver a zonas».
+
+<ZonaAgotadaAccesoDirecto />
+
 - **Zona no disponible permanente:** el Palco Entresuelo Impares está siempre no disponible, así que no aparece en el orden de foco ni tiene interacción.
 
-<Canvas of={MapSeatsStories.ZonaAgotadaConAviso} />
+<ZonaNoDisponible />
 
 ### Sincronización con Ticket y Notification
 
 - Cada butaca seleccionada en MapSeats genera una tarjeta [Ticket](?path=/docs/componentes-ticket--docs) en el resumen indicando zona, fila, asiento, tarifa y precio (`onSelectionChange` devuelve las butacas seleccionadas).
+
+<ResumenConEntradas />
+
 - Si el usuario selecciona más de una butaca y no están una al lado de la otra, se muestra una [Notification](?path=/docs/componentes-notification--docs) de tipo Warning («Butacas no contiguas») justo encima del bloque de resumen.
+
+<ResumenNoContiguas />
 
 ## 📋 Criterios de aceptación (QA)
 

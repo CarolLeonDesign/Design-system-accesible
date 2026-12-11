@@ -135,7 +135,6 @@
 .ds-bad--solo-iconos .small-tab__pill > span,
 .ds-bad--solo-iconos-nav .nav-bar__end .button__label { display: none; }
 .ds-bad--sin-numero .nav-bar__number { font-size: 0; }
-.ds-bad--solo-color .map-seats-demo .seats-types > * { visibility: hidden; }
 
 /* NavBar recortada: solo los accesos y el carrito, como en las fichas de Figma */
 .ds-navfragment { width: 100%; overflow-x: auto; }
@@ -145,11 +144,6 @@
 .ds-navfragment .nav-bar { padding-inline: var(--spacing-8); }
 .ds-navfragment .nav-bar__start,
 .ds-navfragment .nav-bar__skip { display: none; }
-.ds-navfragment--cart-focus .nav-bar__cart .button { box-shadow: var(--focus-style); }
-
-/* Butacas sueltas */
-.map-seats-demo { display: inline-flex; border-radius: var(--border-radius-full); }
-.map-seats-demo--focus { box-shadow: var(--focus-style); }
 
 /* En pantallas estrechas la columna no crece con el ejemplo: el ejemplo se ajusta o hace scroll */
 .ds-doc__guide { min-width: 0; }
