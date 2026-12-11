@@ -12,7 +12,9 @@
  *   y se revisan con las mismas reglas de Stylelint. Además, ningún texto entre comillas
  *   puede ser un color (`'#fff'`, `"rgb(…)"`).
  *
- * Quedan fuera los archivos generados (src/tokens/*), que son los únicos con valores en crudo.
+ * Quedan fuera los archivos generados (src/tokens/*), que son los únicos del sistema con valores
+ * en crudo, y el estilo de la propia herramienta Storybook (.storybook/theme.ts y docs.css),
+ * cuyos colores no son del sistema de diseño ni existen en Figma.
  * Los comentarios `stylelint-disable` no sirven: la regla no tiene excepciones.
  */
 import { execFileSync } from 'node:child_process';
@@ -24,7 +26,7 @@ import stylelint from 'stylelint';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CONFIG_FILE = path.join(ROOT, 'stylelint.config.mjs');
 const SCOPE = /^(src|\.storybook)\//;
-const EXCLUDED = /^src\/tokens\//;
+const EXCLUDED = /^(src\/tokens\/|\.storybook\/(theme\.ts|docs\.css)$)/;
 const CSS_EXT = /\.css$/;
 const CODE_EXT = /\.(tsx?|jsx?|mjs|mdx)$/;
 

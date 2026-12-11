@@ -11,6 +11,8 @@ import '@fontsource/roboto/700-italic.css';
 import '../src/tokens/tokens.css';
 import '../src/styles/utilities.css';
 import '../src/docs/blocks/docs-page.css';
+import './docs.css';
+import { docsTheme } from './theme';
 
 /**
  * storybook-addon-pseudo-states copia `parameters.pseudo` de la historia a los globals, y ahí se
@@ -35,6 +37,7 @@ export default definePreview({
     }
   },
   parameters: {
+    docs: { theme: docsTheme },
     controls: {
       matchers: {
        color: /(background|color)$/i,
