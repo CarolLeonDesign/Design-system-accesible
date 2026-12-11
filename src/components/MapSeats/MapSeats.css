@@ -39,7 +39,7 @@
 
 /* Foco: doble anillo de «Focus style» alrededor del círculo, solo con teclado */
 .map-seats__focus-ring { pointer-events: none; }
-.map-seats__ring-outer { fill: none; stroke: var(--interaction-focus-ring-outer); stroke-width: var(--border-width-thick); }
+.map-seats__ring-outer { fill: none; stroke: var(--interaction-focus-ring-outer); stroke-width: var(--border-width-medium); }
 .map-seats__ring-inner { fill: none; stroke: var(--interaction-focus-ring-inner); stroke-width: var(--border-width-medium); }
 
 .map-seats__arrow { fill: var(--icon-default); }

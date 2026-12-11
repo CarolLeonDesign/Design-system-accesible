@@ -38,7 +38,7 @@ export const seatClassName = (seat: Pick<Seat, 'status' | 'rate'>) =>
 export function SeatFocusRing() {
   return (
     <>
-      <circle className="map-seats__ring-outer" cx="12" cy="12" r="12" />
+      <circle className="map-seats__ring-outer" cx="12" cy="12" r="11" />
       <circle className="map-seats__ring-inner" cx="12" cy="12" r="9" />
     </>
   );
