@@ -157,12 +157,20 @@
 .ms-doc__legend {
   display: grid;
   gap: var(--spacing-12);
+  box-sizing: border-box;
+  /* Mismo ancho y margen interior que «Legend» en Figma, centrada en la documentación */
+  width: calc(var(--spacing-120) * 4 + var(--spacing-32));
+  max-width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--spacing-32);
   color: var(--text-primary);
   font-family: var(--font-family-roboto);
   font-size: var(--text-s-bold-fontsize);
   line-height: var(--text-s-bold-lineheight);
   font-weight: var(--text-s-bold-fontweight);
 }
+/* Dentro del resumen, el ancho y el margen los pone el panel */
+.ms-doc__panel-block .ms-doc__legend { width: auto; padding-inline: 0; }
 .ms-doc__legend ul { padding: 0; list-style: none; }
 .ms-doc__legend li { display: flex; align-items: center; gap: var(--spacing-12); margin: 0; }
 .ms-doc__legend-prices { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--spacing-16); }
