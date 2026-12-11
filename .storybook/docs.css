@@ -1,0 +1,113 @@
+/*
+ * Estilo «Grafito» de las páginas Docs. Solo afecta a la herramienta Storybook:
+ * nada de esto entra en las historias ni en los componentes.
+ * `:where()` deja fuera todo lo que esté dentro de una vista previa (.sb-story).
+ */
+.sbdocs-wrapper {
+  --grafito-title: #0f1115;
+  --grafito-text: #3d434f;
+  --grafito-border: #e5e7ec;
+  --grafito-subtle: #f6f7f9;
+  --grafito-accent: #1d4ed8;
+  --grafito-accent-soft: #eef3fe;
+}
+
+.sbdocs.sbdocs-wrapper { padding-block: 56px 96px; }
+
+/* ---------- Títulos ---------- */
+.sbdocs-content h1:not(.sb-story *) {
+  margin-block: 0 16px;
+  font-size: 44px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--grafito-title);
+}
+.sbdocs-content h1:not(.sb-story *)::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-block-start: 16px;
+  border-radius: 4px;
+  background: #2563eb;
+}
+.sbdocs-content h2:not(.sb-story *) {
+  margin-block: 56px 16px;
+  padding: 0;
+  border: 0;
+  font-size: 26px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--grafito-title);
+}
+.sbdocs-content h3:not(.sb-story *) {
+  margin-block: 32px 12px;
+  font-size: 19px;
+  color: var(--grafito-title);
+}
+
+/* ---------- Texto ---------- */
+.sbdocs-content :is(p, li):not(.sb-story *, .ds-doc *) {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--grafito-text);
+}
+.sbdocs-content li:not(.sb-story *, .ds-doc *)::marker { color: #2563eb; }
+.sbdocs-content a:not(.sb-story *) { color: var(--grafito-accent); }
+
+/* ---------- Código en línea ---------- */
+.sbdocs-content :not(pre) > code:not(.sb-story *),
+.sbdocs-content .ds-doc__code:not(.sb-story *) {
+  border: 0;
+  border-radius: 6px;
+  background: var(--grafito-accent-soft);
+  color: var(--grafito-accent);
+}
+.sbdocs-content :not(pre) > code:not(.sb-story *) { padding: 2px 7px; }
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 600px) {
+  .sbdocs.sbdocs-wrapper { padding: 32px 20px 64px; }
+  .sbdocs-content h1:not(.sb-story *) { font-size: 32px; }
+  .sbdocs-content h2:not(.sb-story *) { margin-block-start: 40px; font-size: 22px; }
+  .sbdocs-content :not(pre) > code:not(.sb-story *) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ---------- Tablas ---------- */
+.sbdocs-content table:not(.sb-story *, .docblock-argstable) {
+  width: 100%;
+  border: 1px solid var(--grafito-border);
+  border-radius: 12px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+.sbdocs-content table:not(.sb-story *, .docblock-argstable) tr {
+  border: 0;
+  background: transparent;
+}
+.sbdocs-content table:not(.sb-story *, .docblock-argstable) :is(th, td) {
+  padding: 12px 16px;
+  border: 0;
+  border-block-end: 1px solid var(--grafito-border);
+}
+.sbdocs-content table:not(.sb-story *, .docblock-argstable) thead th {
+  background: var(--grafito-subtle);
+  color: var(--grafito-title);
+}
+.sbdocs-content table:not(.sb-story *, .docblock-argstable) tbody tr:last-child > * {
+  border-block-end: 0;
+}
+.sbdocs-content .ds-doc__table caption { padding-block-end: 4px; }
+
+/* ---------- Marcos de las historias ---------- */
+.sbdocs-content .sbdocs-preview {
+  margin-block: 20px 36px;
+  border: 1px solid var(--grafito-border);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgb(16 18 22 / 4%), 0 8px 24px rgb(16 18 22 / 5%);
+}
