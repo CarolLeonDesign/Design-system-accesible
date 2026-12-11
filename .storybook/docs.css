@@ -8,8 +8,8 @@
   --grafito-text: #3d434f;
   --grafito-border: #e5e7ec;
   --grafito-subtle: #f6f7f9;
-  --grafito-accent: #1d4ed8;
-  --grafito-accent-soft: #eef3fe;
+  --grafito-accent: #465163;
+  --grafito-accent-soft: #eef0f4;
 }
 
 .sbdocs.sbdocs-wrapper { padding-block: 56px 96px; }
@@ -30,7 +30,7 @@
   height: 4px;
   margin-block-start: 16px;
   border-radius: 4px;
-  background: #2563eb;
+  background: var(--grafito-accent);
 }
 .sbdocs-content h2:not(.sb-story *) {
   margin-block: 56px 16px;
@@ -53,8 +53,12 @@
   line-height: 1.7;
   color: var(--grafito-text);
 }
-.sbdocs-content li:not(.sb-story *, .ds-doc *)::marker { color: #2563eb; }
-.sbdocs-content a:not(.sb-story *) { color: var(--grafito-accent); }
+.sbdocs-content li:not(.sb-story *, .ds-doc *)::marker { color: var(--grafito-accent); }
+.sbdocs-content a:not(.sb-story *) {
+  color: var(--grafito-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 
 /* ---------- Código en línea ---------- */
 .sbdocs-content :not(pre) > code:not(.sb-story *),
@@ -129,4 +133,9 @@
   border: 0;
   border-radius: 0;
   box-shadow: none;
+}
+
+/* Casillas y botones de opción de la tabla de controles: sin el azul del navegador */
+.sbdocs-content .docblock-argstable input:is([type='radio'], [type='checkbox']) {
+  accent-color: var(--grafito-accent);
 }

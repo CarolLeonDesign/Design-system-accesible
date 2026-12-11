@@ -22,14 +22,15 @@ const light = {
   muted: '#565C68',
 };
 
-const accent = '#2563EB';
-/** El mismo azul, aclarado para que se lea sobre grafito */
-const accentOnDark = '#7AA2FF';
+/** Acento «Pizarra»: gris frío que no compite con el rojo de los componentes */
+const accent = '#465163';
+/** El mismo gris, aclarado para que se lea sobre grafito */
+const accentOnDark = '#C5CEDB';
 
 const fontBase = "'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif";
 const fontCode = "ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
 
-const logo = `<span class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="8" fill="${accent}"/><rect x="7" y="7" width="6" height="6" rx="2" fill="#fff"/><rect x="15" y="7" width="6" height="6" rx="3" fill="#fff" opacity=".6"/><rect x="7" y="15" width="6" height="6" rx="3" fill="#fff" opacity=".6"/><rect x="15" y="15" width="6" height="6" rx="2" fill="#fff"/></svg>Design system</span>`;
+const logo = `<span class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="8" fill="${accentOnDark}"/><rect x="7" y="7" width="6" height="6" rx="2" fill="${graphite[900]}"/><rect x="15" y="7" width="6" height="6" rx="3" fill="${graphite[900]}" opacity=".6"/><rect x="7" y="15" width="6" height="6" rx="3" fill="${graphite[900]}" opacity=".6"/><rect x="15" y="15" width="6" height="6" rx="2" fill="${graphite[900]}"/></svg>Design system</span>`;
 
 /** Interfaz de Storybook: barra lateral, barra superior y panel de addons */
 export const managerTheme = create({
