@@ -1,8 +1,10 @@
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useState } from 'react';
 import preview from '../../../.storybook/preview';
+import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { DateHourSelector } from './DateHourSelector';
 import { AvailabilityLegend } from '../Availability/Availability';
+import { useRovingFocus } from '../../a11y/useRovingFocus';
 import './DateHourSelector.stories.css';
 
 const meta = preview.meta({
@@ -65,20 +67,13 @@ const functions = [
   { value: '30', label: 'viernes 30 de octubre de 2026' },
 ];
 
-/** Grupo con foco itinerante: Tab entra en la tarjeta seleccionada y las flechas recorren las funciones. */
+/**
+ * Calendario: un grupo con nombre (el mes) que es una sola parada de Tab. Tab entra en la tarjeta
+ * seleccionada, las flechas recorren las funciones (useRovingFocus) y Enter o Espacio seleccionan.
+ */
 function Calendar() {
   const [selected, setSelected] = useState(1);
-  const [focused, setFocused] = useState(1);
-  const refs = useRef<(HTMLButtonElement | null)[]>([]);
-  const move = (e: KeyboardEvent, index: number) => {
-    const last = functions.length - 1;
-    const next = { ArrowRight: index + 1, ArrowDown: index + 1, ArrowLeft: index - 1, ArrowUp: index - 1, Home: 0, End: last }[e.key];
-    if (next === undefined) return;
-    e.preventDefault();
-    const target = Math.min(last, Math.max(0, next));
-    setFocused(target);
-    refs.current[target]?.focus();
-  };
+  const { itemProps } = useRovingFocus(functions.length, selected);
   return (
     <div className="date-hour-selector-stories__calendar">
       <AvailabilityLegend />
@@ -87,16 +82,14 @@ function Calendar() {
         {functions.map((f, i) => (
           <DateHourSelector
             key={f.value}
-            ref={(el) => { refs.current[i] = el; }}
+            {...itemProps(i)}
             dateOrHour={f.value}
             price="15,00"
             availabilityShape={f.availability ? 'Yes' : 'No'}
             availabilityType={f.availability}
             fullDate={f.label}
             selected={selected === i ? 'Yes' : 'No'}
-            tabIndex={focused === i ? 0 : -1}
-            onClick={() => { setSelected(i); setFocused(i); }}
-            onKeyDown={(e) => move(e, i)}
+            onClick={() => setSelected(i)}
           />
         ))}
       </div>
@@ -108,12 +101,88 @@ function Calendar() {
 export const Calendario = meta.story({
   render: () => <Calendar />,
   play: async ({ canvas, userEvent }) => {
-    await userEvent.tab();
-    await expect(canvas.getByRole('button', { name: /sábado 24/ })).toHaveFocus();
-    await userEvent.keyboard('{ArrowRight}');
-    await expect(canvas.getByRole('button', { name: /domingo 25/ })).toHaveFocus();
-    await userEvent.keyboard(' ');
+    await expect(canvas.getByRole('group', { name: 'Octubre 2026' })).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: /domingo 25/ }));
     await expect(canvas.getByRole('button', { name: /domingo 25/ })).toHaveAttribute('aria-pressed', 'true');
     await expect(canvas.getByRole('button', { name: /sábado 24/ })).toHaveAttribute('aria-pressed', 'false');
   },
+});
+
+/**
+ * Teclado (ver DateHourSelector.a11y.ts): Tab entra en la tarjeta seleccionada, las flechas,
+ * Inicio y Fin recorren las funciones sin seleccionar, y Enter o Espacio seleccionan.
+ */
+export const Teclado = meta.story({
+  render: () => (
+    <>
+      <Calendar />
+      <button type="button">Continuar</button>
+    </>
+  ),
+  play: soloEnTests(async ({ canvas, userEvent, step }) => {
+    const card = (name: RegExp) => canvas.getByRole('button', { name });
+
+    await step('Tab: entra en la tarjeta seleccionada', async () => {
+      await userEvent.tab();
+      await expect(card(/sábado 24/)).toHaveFocus();
+      await expect(card(/sábado 24/)).toHaveAttribute('tabindex', '0');
+      await expect(card(/viernes 23/)).toHaveAttribute('tabindex', '-1');
+    });
+
+    await step('→: siguiente función, sin seleccionarla', async () => {
+      await userEvent.keyboard('{ArrowRight}');
+      await expect(card(/domingo 25/)).toHaveFocus();
+      await expect(card(/domingo 25/)).toHaveAttribute('aria-pressed', 'false');
+      await expect(card(/sábado 24/)).toHaveAttribute('aria-pressed', 'true');
+    });
+
+    await step('Espacio: selecciona la función y deselecciona la anterior', async () => {
+      await userEvent.keyboard(' ');
+      await expect(card(/domingo 25/)).toHaveAttribute('aria-pressed', 'true');
+      await expect(card(/sábado 24/)).toHaveAttribute('aria-pressed', 'false');
+    });
+
+    await step('←: función anterior', async () => {
+      await userEvent.keyboard('{ArrowLeft}');
+      await expect(card(/sábado 24/)).toHaveFocus();
+    });
+
+    await step('↓ y ↑: igual que → y ←', async () => {
+      await userEvent.keyboard('{ArrowDown}');
+      await expect(card(/domingo 25/)).toHaveFocus();
+      await userEvent.keyboard('{ArrowUp}');
+      await expect(card(/sábado 24/)).toHaveFocus();
+    });
+
+    await step('Inicio: primera función', async () => {
+      await userEvent.keyboard('{Home}');
+      await expect(card(/viernes 23/)).toHaveFocus();
+    });
+
+    await step('← en la primera: se queda en ella', async () => {
+      await userEvent.keyboard('{ArrowLeft}');
+      await expect(card(/viernes 23/)).toHaveFocus();
+    });
+
+    await step('Fin: última función', async () => {
+      await userEvent.keyboard('{End}');
+      await expect(card(/viernes 30/)).toHaveFocus();
+    });
+
+    await step('Enter: selecciona la función', async () => {
+      await userEvent.keyboard('{Enter}');
+      await expect(card(/viernes 30/)).toHaveAttribute('aria-pressed', 'true');
+      await expect(card(/domingo 25/)).toHaveAttribute('aria-pressed', 'false');
+    });
+
+    await step('Tab: sale del calendario (una sola parada)', async () => {
+      await userEvent.tab();
+      await expect(canvas.getByRole('button', { name: 'Continuar' })).toHaveFocus();
+    });
+
+    await step('Mayús + Tab: vuelve a la última función con foco', async () => {
+      await userEvent.tab({ shift: true });
+      await expect(card(/viernes 30/)).toHaveFocus();
+    });
+  }),
 });

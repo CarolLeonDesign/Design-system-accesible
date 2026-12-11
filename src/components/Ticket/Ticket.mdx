@@ -1,6 +1,7 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as TicketStories from './Ticket.stories';
 import { TokenTable, DocTable, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+import { Ticket } from './Ticket';
 
 <Meta of={TicketStories} />
 
@@ -123,12 +124,12 @@ El componente avisa con `onDelete` y expone `deleteRef`; la lista hace el resto:
 <DosAndDonts
   intro={{ do: 'Guía de recomendaciones para el uso del componente Ticket:', dont: 'Evita estos errores comunes cuando usas el componente Ticket:' }}
   dos={[
-    { text: <><strong>Información completa:</strong> muestra siempre zona, fila, asiento, tipo de butaca y precio para que la persona pueda revisar su compra sin volver al mapa.</> },
-    { text: <><strong>Agrupa en una lista:</strong> apila los tickets con 8px de separación dentro de una lista semántica, seguidos de los gastos de gestión y el total.</> },
+    { text: <><strong>Información completa:</strong> muestra siempre zona, fila, asiento, tipo de butaca y precio para que la persona pueda revisar su compra sin volver al mapa.</>, example: <div className="ds-fill"><ul aria-label="Ejemplo: información completa"><Ticket zone="Patio de butacas" rate="A" row={10} seat={21} price={28} seatType="Movilidad reducida" /></ul></div> },
+    { text: <><strong>Agrupa en una lista:</strong> apila los tickets con 8px de separación dentro de una lista semántica, seguidos de los gastos de gestión y el total.</>, example: <div className="ds-fill"><ul aria-label="Ejemplo: lista de entradas"><Ticket zone="Patio de butacas" rate="A" row={10} seat={21} price={28} /><Ticket zone="Patio de butacas" rate="A" row={10} seat={19} price={28} /></ul></div> },
   ]}
   donts={[
-    { text: <><strong>No truncar la ubicación:</strong> evita cortar el nombre de la zona o la fila con puntos suspensivos; deja que el texto pase a otra línea.</> },
-    { text: <><strong>No eliminar la letra de la tarifa:</strong> ocultar el icono SeatsTypes deja la tarifa sin identificar para quien no distingue colores.</> },
+    { text: <><strong>No truncar la ubicación:</strong> evita cortar el nombre de la zona o la fila con puntos suspensivos; deja que el texto pase a otra línea.</>, example: <div className="ds-fill"><ul aria-label="Ejemplo: ubicación truncada"><Ticket zone="Patio de bu…" rate="A" row={10} seat={21} price={28} /></ul></div> },
+    { text: <><strong>No eliminar la letra de la tarifa:</strong> ocultar el icono SeatsTypes deja la tarifa sin identificar para quien no distingue colores.</>, example: <div className="ds-fill ds-bad--sin-tarifa"><ul aria-label="Ejemplo: sin letra de tarifa"><Ticket zone="Patio de butacas" rate="A" row={10} seat={21} price={28} /></ul></div> },
   ]}
 />
 

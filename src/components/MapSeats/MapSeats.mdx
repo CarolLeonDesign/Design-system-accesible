@@ -3,6 +3,9 @@ import * as MapSeatsStories from './MapSeats.stories';
 import { SeatsTypes } from '../SeatsTypes/SeatsTypes';
 import { TokenTable, DocTable, Example, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
 import { A11yNote } from '../../docs/blocks/blocks';
+import { Seat } from './MapSeats.examples';
+import { Tooltip } from '../Tooltip/Tooltip';
+import { NavBar } from '../NavBar/NavBar';
 
 <Meta of={MapSeatsStories} />
 
@@ -56,7 +59,7 @@ El componente se organiza en dos niveles: el átomo Seat (cada butaca) y el orga
 - **Various:** estado mixto real con localidades disponibles, seleccionadas y ocupadas simultáneamente.
 
 <A11yNote title="State es ocupación, no interacción">
-  En Figma la propiedad `State` de MapSeats describe la ocupación de la zona, no un estado de interacción. Por eso sí es una prop (`state="Default" | "SoldOut" | "Various"`): son los datos de partida del plano. Figma no numera filas ni asientos; en código la fila 1 es la más cercana al escenario y los asientos se numeran de izquierda a derecha.
+  En Figma la propiedad `State` de MapSeats describe la ocupación de la zona, no un estado de interacción. Por eso sí es una prop (`state="Default" | "SoldOut" | "Various"`): son los datos de partida del plano. Figma no numera filas ni asientos; en código la fila 1 es la más cercana al escenario y los asientos se numeran desde el centro hacia los laterales: los impares a la derecha y los pares a la izquierda.
 </A11yNote>
 
 <Canvas of={MapSeatsStories.Zona1Agotada} />
@@ -176,18 +179,18 @@ El componente se organiza en dos niveles: el átomo Seat (cada butaca) y el orga
 <DosAndDonts
   intro={{ do: 'Guía de recomendaciones para el uso del componente MapSeats:', dont: 'Evita estos errores comunes cuando usas el componente MapSeats:' }}
   dos={[
-    { text: 'Incluir siempre la letra de tarifa (A, B, C, D), el icono «✓» o dejarlo vacío para poder diferenciar cada butaca en cuanto a tarifa y estado Seleccionada o No disponible.' },
-    { text: 'Permitir navegar entre filas y asientos con las flechas del teclado (roving tabindex) y salir del mapa con Tab.' },
-    { text: 'Mostrar un tooltip tanto en :hover como en :focus con fila, número de asiento y precio exacto.' },
-    { text: 'Dejar que las butacas ocupadas (Unavailable) sean inspeccionables con foco (aria-disabled="true") para que el usuario sepa qué asiento es y por qué no puede elegirlo.' },
-    { text: 'Vincular la selección con una región viva (role="status") que anuncie «Asiento 8, Fila 5 añadido. Total: 1 entrada».' },
+    { text: 'Incluir siempre la letra de tarifa (A, B, C, D), el icono «✓» o dejarlo vacío para poder diferenciar cada butaca en cuanto a tarifa y estado Seleccionada o No disponible.', example: <><Seat type="Price A" /><Seat type="Price B" /><Seat type="Price C" /><Seat type="Price D" /><Seat type="Selected" /><Seat type="Unavailable" /></> },
+    { text: 'Permitir navegar entre filas y asientos con las flechas del teclado (roving tabindex) y salir del mapa con Tab.', example: <><kbd className="ds-key">Tab ⇥</kbd><kbd className="ds-key">←</kbd><kbd className="ds-key">→</kbd><kbd className="ds-key">↑</kbd><kbd className="ds-key">↓</kbd></> },
+    { text: 'Mostrar un tooltip tanto en :hover como en :focus con fila, número de asiento y precio exacto.', example: <><Tooltip text="Patio de butacas" rowNumber="00" seatNumber="00" price="15,00" rate="A" /><Seat type="Price A" focus /></> },
+    { text: 'Dejar que las butacas ocupadas (Unavailable) sean inspeccionables con foco (aria-disabled="true") para que el usuario sepa qué asiento es y por qué no puede elegirlo.', example: <><p className="ds-announcement">🔉 Entresuelo, Fila 1, Asiento 5, No disponible, botón, atenuado</p><Seat type="Unavailable" /></> },
+    { text: 'Vincular la selección con una región viva (role="status") que anuncie «Asiento 8, Fila 5 añadido. Total: 1 entrada».', example: <><p className="ds-announcement">🔉 Asiento 8, Fila 5 añadido. Total: 1 entrada</p><Seat type="Selected" /></> },
   ]}
   donts={[
-    { text: 'Diferenciar las tarifas o el estado Seleccionada únicamente mediante cambios de tono de color.' },
-    { text: 'Obligar a tabular butaca por butaca de forma secuencial en salas con cientos de localidades.' },
-    { text: 'Mostrar la información del asiento únicamente al pasar el ratón (hover), ocultándola a usuarios de teclado.' },
-    { text: 'Eliminar del árbol de accesibilidad las butacas ocupadas provocando saltos confusos en la numeración de la fila (ej. saltar del asiento 4 al 7 sin explicar qué hay en medio).' },
-    { text: 'Mover el foco automáticamente al carrito cada vez que el usuario selecciona una butaca en el mapa.' },
+    { text: 'Diferenciar las tarifas o el estado Seleccionada únicamente mediante cambios de tono de color.', example: <div className="ds-bad--solo-color"><Seat type="Price A" /><Seat type="Price B" /><Seat type="Price C" /><Seat type="Price D" /></div> },
+    { text: 'Obligar a tabular butaca por butaca de forma secuencial en salas con cientos de localidades.', example: <><kbd className="ds-key">Tab ⇥</kbd><kbd className="ds-key">Tab ⇥</kbd><kbd className="ds-key">Tab ⇥</kbd><kbd className="ds-key">Tab ⇥</kbd><span>…</span></> },
+    { text: 'Mostrar la información del asiento únicamente al pasar el ratón (hover), ocultándola a usuarios de teclado.', example: <><Tooltip text="Patio de butacas" rowNumber="00" seatNumber="00" price="15,00" rate="A" /><Seat type="Price A" /><span>Solo con :hover</span></> },
+    { text: 'Eliminar del árbol de accesibilidad las butacas ocupadas provocando saltos confusos en la numeración de la fila (ej. saltar del asiento 4 al 7 sin explicar qué hay en medio).', example: <><span>Asiento 4</span><Seat type="Price A" /><Seat type="Price A" /><span>Asiento 7</span></> },
+    { text: 'Mover el foco automáticamente al carrito cada vez que el usuario selecciona una butaca en el mapa.', example: <div className="ds-navfragment ds-navfragment--cart-focus"><NavBar homeHref="#" withTickets="Yes" ticketCount={1} /></div> },
   ]}
 />
 

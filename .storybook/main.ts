@@ -35,7 +35,6 @@ export default defineMain({
         "Componentes",
         [
           "Button",
-          "Icon",
           "NavBar",
           "DateHourSelector",
           "TicketSelector",

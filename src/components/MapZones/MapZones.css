@@ -35,7 +35,7 @@
 .map-zones__hatch-bg { fill: var(--surface-disabled); }
 .map-zones__hatch-line { fill: var(--surface-default); }
 
-.map-zones__stage { fill: var(--surface-default); stroke: var(--borders-and-dividers-accent); stroke-width: var(--border-width-medium); }
+.map-zones__stage { fill: var(--surface-default); stroke: var(--borders-and-dividers-accent); stroke-width: var(--border-width-medium); stroke-dasharray: var(--spacing-8); }
 .map-zones__stage-text {
   fill: var(--text-primary);
   font-size: var(--heading-s-fontsize);

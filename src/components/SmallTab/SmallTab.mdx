@@ -1,7 +1,9 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as SmallTabStories from './SmallTab.stories';
-import { TokenTable, DocTable, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+import contract from './SmallTab.a11y';
+import { TokenTable, DocTable, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
 import { A11yNote } from '../../docs/blocks/blocks';
+import { SmallTab } from './SmallTab';
 
 <Meta of={SmallTabStories} />
 
@@ -98,15 +100,9 @@ Tokens semánticos aplicados por estado de _SmallTabItem.
 
 ## Guías de accesibilidad
 
-**Patrón de pestañas (1.3.1 · 4.1.2):**
+<A11yContractDoc contract={contract} />
 
-- Contenedor con `role="tablist"` y `aria-label="Información de la compra"`.
-- Cada _SmallTabItem es `role="tab"` con `aria-selected` y `aria-controls`; el contenido es `role="tabpanel"` con `aria-labelledby`.
-
-**Teclado (2.1.1):**
-
-- Tab entra en la pestaña activa (`tabindex="0"`; el resto `tabindex="-1"`).
-- Flechas izquierda/derecha cambian de pestaña; Inicio/Fin van a la primera/última.
+Prueba el teclado en el ejemplo: pulsa Tab para entrar, muévete con las flechas, Inicio y Fin, y activa la pestaña con Enter o Espacio.
 
 <Canvas of={SmallTabStories.Teclado} />
 
@@ -129,12 +125,12 @@ Tokens semánticos aplicados por estado de _SmallTabItem.
 <DosAndDonts
   intro={{ do: 'Guía de recomendaciones para el uso del componente SmallTab:', dont: 'Evita estos errores comunes cuando usas el componente SmallTab:' }}
   dos={[
-    { text: <><strong>Etiquetas cortas con icono:</strong> usa una o dos palabras que describan la vista y acompáñalas de un icono coherente.</> },
-    { text: <><strong>Muestra el contador en el texto:</strong> el número de entradas forma parte de la etiqueta para que también lo lean los lectores de pantalla.</> },
+    { text: <><strong>Etiquetas cortas con icono:</strong> usa una o dos palabras que describan la vista y acompáñalas de un icono coherente.</>, example: <div className="ds-fill"><SmallTab aria-label="Información de la compra" items={[{ label: 'Precios', icon: 'List', content: null }, { label: 'Tus entradas (0)', icon: 'Ticket', content: null }]} /></div> },
+    { text: <><strong>Muestra el contador en el texto:</strong> el número de entradas forma parte de la etiqueta para que también lo lean los lectores de pantalla.</>, example: <div className="ds-fill"><SmallTab aria-label="Información de la compra" items={[{ label: 'Precios', icon: 'List', content: null }, { label: 'Tus entradas (2)', icon: 'Ticket', content: null }]} /></div> },
   ]}
   donts={[
-    { text: <><strong>No usar solo iconos:</strong> sin etiqueta, el significado de cada pestaña no es evidente y el nombre accesible queda vacío.</> },
-    { text: <><strong>No ocultar el contador:</strong> sin el número, la persona no sabe cuántas entradas lleva sin abrir la pestaña.</> },
+    { text: <><strong>No usar solo iconos:</strong> sin etiqueta, el significado de cada pestaña no es evidente y el nombre accesible queda vacío.</>, example: <div className="ds-fill ds-bad--solo-iconos"><SmallTab aria-label="Información de la compra" items={[{ label: 'Precios', icon: 'List', content: null }, { label: 'Tus entradas (0)', icon: 'Ticket', content: null }]} /></div> },
+    { text: <><strong>No ocultar el contador:</strong> sin el número, la persona no sabe cuántas entradas lleva sin abrir la pestaña.</>, example: <div className="ds-fill"><SmallTab aria-label="Información de la compra" items={[{ label: 'Precios', icon: 'List', content: null }, { label: 'Tus entradas', icon: 'Ticket', content: null }]} /></div> },
   ]}
 />
 

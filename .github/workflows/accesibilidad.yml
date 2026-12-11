@@ -1,0 +1,45 @@
+# Comprobaciones de cada pull request: nada llega a main sin su contrato APG,
+# sin pasar el lint (con la regla de tokens) y el build, o con historias que fallan (play + axe).
+name: Accesibilidad y calidad
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Contratos de accesibilidad (APG)
+        run: npm run a11y:check
+
+      - name: Lint (incluye la regla de tokens)
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Navegador para los tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Historias de Storybook (play + axe)
+        run: npx storybook tools test run

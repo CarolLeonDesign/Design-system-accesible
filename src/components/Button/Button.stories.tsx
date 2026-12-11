@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { Button } from './Button';
 import { iconNames } from '../Icon/icons';
@@ -81,13 +82,16 @@ export const OnDark = meta.story({
   ),
 });
 
-/** Estado `Disable`: no dispara la acción. */
-const variants = (background: 'On light' | 'On dark' = 'On light') => (
+/** Las tres jerarquías, para mostrar un estado forzado en cada una. */
+const variants = (background: 'On light' | 'On dark' = 'On light', disabled = false) => (
   <div className="button-stories__row">
-    <Button variant="Primary">Seleccionar butacas</Button>
-    <Button variant="Secondary" background={background}>Cancelar</Button>
-    <Button variant="Ghost" background={background} type="Icon + text" icon="Edit">Personalizar</Button>
+    <Button variant="Primary" disabled={disabled}>Seleccionar butacas</Button>
+    <Button variant="Secondary" background={background} disabled={disabled}>Cancelar</Button>
+    <Button variant="Ghost" background={background} type="Icon + text" icon="Edit" disabled={disabled}>Personalizar</Button>
   </div>
+);
+const onDark = (background: 'On dark', disabled = false) => (
+  <div className="button-stories__dark">{variants(background, disabled)}</div>
 );
 
 /** Hover: cada variante cambia su fondo al token `bg hover`. */
@@ -102,28 +106,78 @@ export const Pressed = meta.story({
   parameters: { pseudo: { active: true } },
 });
 
-/** Hover sobre superficie oscura (On dark). */
-export const HoverOnDark = meta.story({
-  name: 'Hover · On dark',
-  render: () => <div className="button-stories__dark">{variants('On dark')}</div>,
-  parameters: { pseudo: { hover: true } },
+/** Estado `Focus`: anillo doble del «Focus style» y fondo `bg focus`, forzado con `:focus-visible`. */
+export const Focus = meta.story({
+  render: () => variants(),
+  parameters: { pseudo: { focusVisible: true } },
 });
 
+/** Estado `Disable`: no dispara la acción. */
 export const Disable = meta.story({
-  args: { disabled: true },
+  render: () => variants('On light', true),
   play: async ({ canvas, args }) => {
-    await expect(canvas.getByRole('button')).toBeDisabled();
+    for (const button of canvas.getAllByRole('button')) await expect(button).toBeDisabled();
     await expect(args.onClick).not.toHaveBeenCalled();
   },
 });
 
-/** Estado `Focus`: al llegar con Tab se ve el anillo doble del «Focus style». */
-export const Focus = meta.story({
-  parameters: { keepFocus: true },
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.tab();
-    await expect(canvas.getByRole('button')).toHaveFocus();
+/** Hover sobre superficie oscura (On dark). */
+export const HoverOnDark = meta.story({
+  name: 'Hover · On dark',
+  render: () => onDark('On dark'),
+  parameters: { pseudo: { hover: true } },
+});
+
+/** Pressed sobre superficie oscura (On dark). */
+export const PressedOnDark = meta.story({
+  name: 'Pressed · On dark',
+  render: () => onDark('On dark'),
+  parameters: { pseudo: { active: true } },
+});
+
+/** Focus sobre superficie oscura (On dark). */
+export const FocusOnDark = meta.story({
+  name: 'Focus · On dark',
+  render: () => onDark('On dark'),
+  parameters: { pseudo: { focusVisible: true } },
+});
+
+/** Disable sobre superficie oscura (On dark). */
+export const DisableOnDark = meta.story({
+  name: 'Disable · On dark',
+  render: () => onDark('On dark', true),
+  play: async ({ canvas }) => {
+    for (const button of canvas.getAllByRole('button')) await expect(button).toBeDisabled();
   },
+});
+
+/**
+ * Teclado del patrón Button de la APG (ver Button.a11y.ts): Tab llega al botón
+ * y tanto Enter como Espacio lo activan.
+ */
+export const Teclado = meta.story({
+  play: soloEnTests(async ({ canvas, userEvent, args, step }) => {
+    const button = canvas.getByRole('button', { name: 'Seleccionar butacas' });
+
+    await step('Tab: el botón recibe el foco', async () => {
+      await userEvent.tab();
+      await expect(button).toHaveFocus();
+    });
+
+    await step('Enter: activa el botón', async () => {
+      await userEvent.keyboard('{Enter}');
+      await expect(args.onClick).toHaveBeenCalledTimes(1);
+    });
+
+    await step('Espacio: activa el botón', async () => {
+      await userEvent.keyboard(' ');
+      await expect(args.onClick).toHaveBeenCalledTimes(2);
+    });
+
+    await step('Tras activarlo, el foco se queda en el botón', async () => {
+      await expect(button).toHaveFocus();
+    });
+  }),
 });
 
 /**
@@ -140,9 +194,9 @@ export const Grupo = meta.story({
           aria-label={`Acciones del formulario, talla ${size}`}
           className={`button-stories__group button-stories__group--${size.toLowerCase()}`}
         >
-          <Button {...args} size={size} variant="Primary">Aceptar</Button>
-          <Button {...args} size={size} variant="Secondary">Cancelar</Button>
-          <Button {...args} size={size} variant="Ghost">Personalizar</Button>
+          <Button {...args} size={size} variant="Primary">Primario</Button>
+          <Button {...args} size={size} variant="Secondary">Secundario</Button>
+          <Button {...args} size={size} variant="Ghost">Ghost</Button>
         </div>
       ))}
     </div>
