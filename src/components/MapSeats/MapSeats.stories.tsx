@@ -161,9 +161,9 @@ export const ZonaAgotadaConAviso = meta.story({
   render: () => (
     <div className="map-seats-stories__flow">
       <Button variant="Secondary" size="M" type="Icon + text" icon="Back">Volver a zonas</Button>
-      <h2 className="map-seats-stories__title">Palco Entresuelo</h2>
-      <Notification type="Info">Esta zona está completa. Vuelve a zonas para elegir otra.</Notification>
-      <MapSeats zone="2" state="SoldOut" />
+      <h2 className="map-seats-stories__title">Patio de butacas</h2>
+      <Notification type="Info">No hay butacas disponibles en la zona “Patio de butacas”</Notification>
+      <MapSeats zone="1" state="SoldOut" />
     </div>
   ),
 });

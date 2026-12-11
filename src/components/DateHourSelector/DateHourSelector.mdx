@@ -4,6 +4,7 @@ import contract from './DateHourSelector.a11y';
 import { Availability, AvailabilityLegend } from '../Availability/Availability';
 import { TokenTable, DocTable, Example, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
 import { A11yNote } from '../../docs/blocks/blocks';
+import { DateHourSelector } from './DateHourSelector';
 
 <Meta of={DateHourSelectorStories} />
 
@@ -175,11 +176,11 @@ Tokens semánticos aplicados por estado y por el subcomponente Availability.
   intro={{ do: 'Guía de recomendaciones para el uso del componente DateHourSelector:', dont: 'Evita estos errores comunes cuando usas el componente DateHourSelector:' }}
   dos={[
     { text: <><strong>Leyenda visible:</strong> cuando uses el indicador de disponibilidad, muestra la leyenda con forma y texto encima del calendario.</>, example: <AvailabilityLegend /> },
-    { text: <><strong>Agrupa por mes o por día:</strong> ordena las tarjetas cronológicamente en filas, con un título que dé contexto (mes para fecha y día de la semana para hora).</> },
+    { text: <><strong>Agrupa por mes o por día:</strong> ordena las tarjetas cronológicamente en filas, con un título que dé contexto (mes para fecha y día de la semana para hora).</>, example: <><DateHourSelector dateOrHour="18:00" price="18,00" fullDate="a las 18:00" /><DateHourSelector dateOrHour="20:30" price="15,00" fullDate="a las 20:30" selected="Yes" /><DateHourSelector dateOrHour="22:00" price="15,00" fullDate="a las 22:00" availabilityShape="Yes" availabilityType="Moderate" /></> },
   ]}
   donts={[
-    { text: <><strong>No mostrar disponibilidad sin leyenda:</strong> sin explicación, las formas de color no comunican nada y el lector no recibe la información.</> },
-    { text: <><strong>No omitir el precio:</strong> el precio «desde» ayuda a comparar funciones antes de seleccionar.</> },
+    { text: <><strong>No mostrar disponibilidad sin leyenda:</strong> sin explicación, las formas de color no comunican nada y el lector no recibe la información.</>, example: <><DateHourSelector dateOrHour="23" price="15,00" fullDate="23 de octubre de 2026" availabilityShape="Yes" availabilityType="Low" /><DateHourSelector dateOrHour="25" price="15,00" fullDate="25 de octubre de 2026" availabilityShape="Yes" availabilityType="Moderate" /></> },
+    { text: <><strong>No omitir el precio:</strong> el precio «desde» ayuda a comparar funciones antes de seleccionar.</>, example: <div className="ds-bad--sin-precio"><DateHourSelector dateOrHour="23" price="15,00" fullDate="23 de octubre de 2026" /></div> },
   ]}
 />
 

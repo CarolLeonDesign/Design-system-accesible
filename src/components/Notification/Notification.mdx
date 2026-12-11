@@ -2,6 +2,7 @@ import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as NotificationStories from './Notification.stories';
 import { Notification } from './Notification';
 import { TokenTable, DocTable, Example, Anatomy, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+import { Ticket } from '../Ticket/Ticket';
 
 <Meta of={NotificationStories} />
 
@@ -113,12 +114,12 @@ Ver [Button / Ghost · On light · S](?path=/docs/componentes-button--docs).
 <DosAndDonts
   intro={{ do: 'Guía de recomendaciones para el uso del componente Notification:', dont: 'Evita estos errores comunes cuando usas el componente Notification:' }}
   dos={[
-    { text: <><strong>Mensajes breves y accionables:</strong> redacta textos directos (1 o 2 líneas máximo) explicando qué ocurrió y, en caso de error, cómo resolverlo.</>, example: <Notification type="Error">El código no es válido. Revísalo e inténtalo de nuevo.</Notification> },
-    { text: <><strong>Ubicación contextual:</strong> sitúa la notificación justo encima del bloque o formulario al que hace referencia.</> },
+    { text: <><strong>Mensajes breves y accionables:</strong> redacta textos directos (1 o 2 líneas máximo) explicando qué ocurrió y, en caso de error, cómo resolverlo.</>, example: <Notification type="Warning" dismissible="Yes" dismissLabel="Cerrar aviso de butacas">Butacas no contiguas</Notification> },
+    { text: <><strong>Ubicación contextual:</strong> sitúa la notificación justo encima del bloque o formulario al que hace referencia.</>, example: <div className="ds-fill"><Notification type="Warning" dismissible="Yes" dismissLabel="Cerrar aviso sobre las entradas">Butacas no contiguas</Notification><ul aria-label="Ejemplo: entradas bajo el aviso"><Ticket zone="Patio de butacas" rate="D" row={10} seat={21} seatType="Movilidad reducida" price={28} /></ul></div> },
   ]}
   donts={[
-    { text: <><strong>No mezclar semánticas:</strong> no utilices la variante Error para avisos neutrales ni Warning para confirmaciones positivas.</>, example: <Notification type="Warning">Código promocional aplicado.</Notification> },
-    { text: <><strong>No ocultar mensajes críticos:</strong> evita la variante que se puede cerrar en notificaciones que contengan instrucciones o errores importantes.</>, example: <Notification type="Error" dismissible="Yes" dismissLabel="Cerrar error de ejemplo">No se ha podido completar el pago.</Notification> },
+    { text: <><strong>No mezclar semánticas:</strong> no utilices la variante Error para avisos neutrales ni Warning para confirmaciones positivas.</>, example: <Notification type="Error">La obra incluye efectos de luz estroboscópica.</Notification> },
+    { text: <><strong>No ocultar mensajes críticos:</strong> evita la variante que se puede cerrar en notificaciones que contengan instrucciones o errores importantes.</>, example: <Notification type="Warning" dismissible="Yes" dismissLabel="Cerrar aviso de ejemplo de visibilidad">Visibilidad reducida: no admite cambios ni devoluciones</Notification> },
   ]}
 />
 

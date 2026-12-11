@@ -106,3 +106,52 @@
 }
 .ds-doc__code--inline { display: inline-block; margin: 0 var(--spacing-4) var(--spacing-4) 0; }
 .ds-doc__a11y-list { display: grid; gap: var(--spacing-4); margin: 0 0 var(--spacing-16); padding-inline-start: var(--spacing-24); }
+
+/* ---------- Ejemplos de Do's y Don'ts ---------- */
+.ds-fill { display: grid; gap: var(--spacing-8); width: 100%; min-width: 0; }
+.ds-fill ul { display: grid; gap: var(--spacing-8); margin: 0; padding: 0; list-style: none; }
+.ds-announcement {
+  width: 100%;
+  margin: 0;
+  padding: var(--spacing-4) var(--spacing-8);
+  border: var(--border-width-thin) solid var(--borders-and-dividers-strong);
+  border-radius: var(--border-radius-sm);
+}
+.ds-key {
+  padding: var(--spacing-4) var(--spacing-8);
+  border-radius: var(--border-radius-md);
+  background: var(--surface-dark);
+  color: var(--text-inverse);
+  font-family: var(--font-family-roboto);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Versiones «mal hechas»: ocultan una parte del componente real */
+.ds-bad--sin-tarifa .seats-types,
+.ds-bad--sin-boton .timer-advice .button,
+.ds-bad--sin-etiqueta .text-field__label,
+.ds-bad--sin-disponibilidad .ticket-selector__availability,
+.ds-bad--sin-precio .date-hour-selector__price,
+.ds-bad--solo-iconos .small-tab__pill > span,
+.ds-bad--solo-iconos-nav .nav-bar__end .button__label { display: none; }
+.ds-bad--sin-numero .nav-bar__number { font-size: 0; }
+.ds-bad--solo-color .map-seats-demo .seats-types > * { visibility: hidden; }
+
+/* NavBar recortada: solo los accesos y el carrito, como en las fichas de Figma */
+.ds-navfragment { width: 100%; overflow-x: auto; }
+.ds-navfragment .nav-bar,
+.ds-navfragment .nav-bar__nav,
+.ds-navfragment .nav-bar__end { flex-wrap: nowrap; justify-content: flex-end; white-space: nowrap; }
+.ds-navfragment .nav-bar { padding-inline: var(--spacing-8); }
+.ds-navfragment .nav-bar__start,
+.ds-navfragment .nav-bar__skip { display: none; }
+.ds-navfragment--cart-focus .nav-bar__cart .button { box-shadow: var(--focus-style); }
+
+/* Butacas sueltas */
+.map-seats-demo { display: inline-flex; border-radius: var(--border-radius-full); }
+.map-seats-demo--focus { box-shadow: var(--focus-style); }
+
+/* En pantallas estrechas la columna no crece con el ejemplo: el ejemplo se ajusta o hace scroll */
+.ds-doc__guide { min-width: 0; }
+.ds-doc__guide-list { grid-template-columns: minmax(0, 1fr); }
+.ds-doc__guide-list > li { min-width: 0; }

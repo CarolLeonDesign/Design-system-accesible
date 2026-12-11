@@ -1,6 +1,9 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as TimerAdviceStories from './TimerAdvice.stories';
 import { TokenTable, DocTable, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+import { TimerAdvice } from './TimerAdvice';
+import { Button } from '../Button/Button';
+import { Icon } from '../Icon/Icon';
 
 <Meta of={TimerAdviceStories} />
 
@@ -111,12 +114,12 @@ Tokens semánticos aplicados a cada elemento del componente.
 <DosAndDonts
   intro={{ do: 'Guía de recomendaciones para el uso del componente TimerAdvice:', dont: 'Evita estos errores comunes cuando usas el componente TimerAdvice:' }}
   dos={[
-    { text: <><strong>Siempre visible:</strong> mantén el aviso en la misma posición, en la parte superior del panel de resumen, en todas las pantallas del proceso de compra.</> },
-    { text: <><strong>Ofrece ampliar antes de que acabe:</strong> el botón de ampliar debe estar disponible durante toda la cuenta atrás, no solo al expirar.</> },
+    { text: <><strong>Siempre visible:</strong> mantén el aviso en la misma posición, en la parte superior del panel de resumen, en todas las pantallas del proceso de compra.</>, example: <div className="ds-fill"><TimerAdvice timeLeft={594} /></div> },
+    { text: <><strong>Ofrece ampliar antes de que acabe:</strong> el botón de ampliar debe estar disponible durante toda la cuenta atrás, no solo al expirar.</>, example: <div className="ds-fill"><TimerAdvice timeLeft={60} /></div> },
   ]}
   donts={[
-    { text: <><strong>No ocultar la acción de ampliar:</strong> sin el botón, la persona no puede pedir más tiempo y se incumple 2.2.1.</> },
-    { text: <><strong>No mostrar solo la cifra:</strong> sin el texto, el tiempo no tiene contexto ni para personas videntes ni para lectores de pantalla.</> },
+    { text: <><strong>No ocultar la acción de ampliar:</strong> sin el botón, la persona no puede pedir más tiempo y se incumple 2.2.1.</>, example: <div className="ds-fill ds-bad--sin-boton"><TimerAdvice timeLeft={594} /></div> },
+    { text: <><strong>No mostrar solo la cifra:</strong> sin el texto, el tiempo no tiene contexto ni para personas videntes ni para lectores de pantalla.</>, example: <div className="ds-fill"><div className="timer-advice"><div className="timer-advice__message"><Icon name="Timer" size="24px" className="timer-advice__icon" /><span className="timer-advice__text">09:54</span></div><Button variant="Secondary" size="S" type="Icon + text" icon="Refresh">10 min</Button></div></div> },
   ]}
 />
 
