@@ -10,6 +10,7 @@ import '@fontsource/roboto/800.css';
 import '@fontsource/roboto/700-italic.css';
 import '../src/tokens/tokens.css';
 import '../src/styles/utilities.css';
+import '../src/docs/blocks/docs-page.css';
 
 /**
  * storybook-addon-pseudo-states copia `parameters.pseudo` de la historia a los globals, y ahí se

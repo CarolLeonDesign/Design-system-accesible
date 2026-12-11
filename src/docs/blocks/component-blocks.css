@@ -10,18 +10,18 @@
   border: var(--border-width-thin) solid var(--borders-and-dividers-default);
   border-radius: var(--border-radius-sm);
 }
-.ds-doc__token-text { display: flex; flex-direction: column; gap: var(--spacing-2); min-width: 0; }
+.ds-doc__token-text { display: flex; flex-direction: column; gap: var(--spacing-4); min-width: 0; }
 .ds-doc__token-text .ds-doc__code { align-self: flex-start; }
 
 /* ---------- Ejemplos ---------- */
-.ds-doc__example-figure { margin: 0 0 var(--spacing-16); }
-.ds-doc__example-figure figcaption { margin-block-start: var(--spacing-8); }
+.ds-doc__example-figure { margin: 0 0 var(--spacing-24); }
+.ds-doc__example-figure figcaption { margin-block-start: var(--spacing-12); }
 .ds-doc__example {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-16);
-  padding: var(--spacing-24);
+  gap: var(--spacing-24);
+  padding: var(--spacing-32);
   border: var(--border-width-thin) solid var(--borders-and-dividers-default);
   border-radius: var(--border-radius-lg);
 }
@@ -31,50 +31,51 @@
 .ds-doc__example--dark { background: var(--surface-dark); color: var(--text-inverse); }
 
 /* ---------- Anatomía ---------- */
-.ds-doc__anatomy { display: grid; gap: var(--spacing-16); margin-block-end: var(--spacing-16); }
-.ds-doc__anatomy-list { display: grid; gap: var(--spacing-4); margin: 0; padding-inline-start: var(--spacing-24); }
+.ds-doc__anatomy { display: grid; gap: var(--spacing-24); margin-block-end: var(--spacing-24); }
+.ds-doc__anatomy-list { display: grid; gap: var(--spacing-12); margin: 0; padding-inline-start: var(--spacing-24); }
 
 /* ---------- Do's y Don'ts ---------- */
 .ds-doc__guides {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(calc(var(--spacing-120) * 3), 1fr));
-  gap: var(--spacing-24);
-  margin-block-end: var(--spacing-16);
+  gap: var(--spacing-32);
+  margin-block-end: var(--spacing-24);
 }
 .ds-doc__guide {
-  padding: var(--spacing-16);
+  padding: var(--spacing-24);
   border-block-start: var(--border-width-thick) solid var(--status-success-border);
   border-radius: var(--border-radius-lg);
   background: var(--surface-sunken);
 }
 .ds-doc__guide--dont { border-block-start-color: var(--status-error-border); }
 .ds-doc__guide-title {
-  margin: 0 0 var(--spacing-8);
+  margin: 0 0 var(--spacing-16);
   font-size: var(--heading-s-fontsize);
   line-height: var(--heading-s-lineheight);
   font-weight: var(--heading-s-fontweight);
 }
-.ds-doc__guide-list { display: grid; gap: var(--spacing-16); margin: 0; padding: 0; list-style: none; }
-.ds-doc__guide-list .ds-doc__example { padding: var(--spacing-16); }
+.ds-doc__guide-list { display: grid; gap: var(--spacing-32); margin: 0; padding: 0; list-style: none; }
+.ds-doc__guide-list > li > * + * { margin-block-start: var(--spacing-12); }
+.ds-doc__guide-list .ds-doc__example { padding: var(--spacing-24); }
 
 /* ---------- Criterios de aceptación ---------- */
-.ds-doc__qa { margin-block-end: var(--spacing-16); }
+.ds-doc__qa { margin-block-end: var(--spacing-40); }
 .ds-doc__qa-title {
-  margin: 0 0 var(--spacing-8);
+  margin: 0 0 var(--spacing-16);
   font-size: var(--text-m-bold-fontsize);
   line-height: var(--text-m-bold-lineheight);
   font-weight: var(--text-m-bold-fontweight);
 }
-.ds-doc__qa-list { display: grid; gap: var(--spacing-12); margin: 0; }
+.ds-doc__qa-list { display: grid; gap: var(--spacing-20); margin: 0; }
 .ds-doc__qa-list dt { font-weight: var(--font-weight-bold); }
-.ds-doc__qa-list dd { margin: var(--spacing-2) 0 0 var(--spacing-24); }
+.ds-doc__qa-list dd { margin: var(--spacing-4) 0 0 var(--spacing-24); }
 
 /* ---------- Accesibilidad (contrato APG) ---------- */
 .ds-doc__apg {
   display: grid;
-  gap: var(--spacing-4);
-  margin-block-end: var(--spacing-24);
-  padding: var(--spacing-16) var(--spacing-20);
+  gap: var(--spacing-12);
+  margin-block-end: var(--spacing-32);
+  padding: var(--spacing-24);
   border: var(--border-width-thin) solid var(--status-info-border);
   border-inline-start-width: var(--border-width-thick);
   border-radius: var(--border-radius-lg);
@@ -105,7 +106,7 @@
   text-align: center;
 }
 .ds-doc__code--inline { display: inline-block; margin: 0 var(--spacing-4) var(--spacing-4) 0; }
-.ds-doc__a11y-list { display: grid; gap: var(--spacing-4); margin: 0 0 var(--spacing-16); padding-inline-start: var(--spacing-24); }
+.ds-doc__a11y-list { display: grid; gap: var(--spacing-12); margin: 0 0 var(--spacing-24); padding-inline-start: var(--spacing-24); }
 
 /* ---------- Ejemplos de Do's y Don'ts ---------- */
 .ds-fill { display: grid; gap: var(--spacing-8); width: 100%; min-width: 0; }

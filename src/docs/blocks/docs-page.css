@@ -1,0 +1,18 @@
+/* Ritmo vertical de las páginas de documentación. Solo tokens.
+   Solo afecta al texto de la página (hijos directos), no a los componentes de ejemplo. */
+
+/* Cada apartado se separa claramente del anterior */
+.sbdocs.sbdocs-content > h2 { margin-block: var(--spacing-64) var(--spacing-24); padding-block-end: var(--spacing-12); }
+.sbdocs.sbdocs-content > h3 { margin-block: var(--spacing-48) var(--spacing-16); }
+.sbdocs.sbdocs-content > h4 { margin-block: var(--spacing-32) var(--spacing-12); }
+.sbdocs.sbdocs-content > h2 + h3 { margin-block-start: var(--spacing-24); }
+
+.sbdocs.sbdocs-content > p { margin-block: var(--spacing-16); }
+
+/* Listas: aire entre puntos y entre niveles */
+.sbdocs.sbdocs-content > :where(ul, ol) { margin-block: var(--spacing-16) var(--spacing-24); }
+.sbdocs.sbdocs-content > :where(ul, ol) li + li { margin-block-start: var(--spacing-12); }
+.sbdocs.sbdocs-content > :where(ul, ol) li > :where(ul, ol) { margin-block-start: var(--spacing-12); }
+
+/* Bloques propios (tablas, ejemplos, ilustraciones) */
+.sbdocs.sbdocs-content > :where(.ds-doc, .ms-doc) { margin-block: var(--spacing-24) var(--spacing-40); }

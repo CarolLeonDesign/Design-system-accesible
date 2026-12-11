@@ -156,7 +156,7 @@ export function IndependenciaColor() {
 /** Leyenda visible del plano. Aquí es contenido real, no una ilustración. */
 export function Leyenda() {
   return (
-    <div className="ms-doc__legend">
+    <div className="sb-unstyled ms-doc__legend">
       <p className="ms-doc__legend-title">Disponibles:</p>
       <ul className="ms-doc__legend-prices">
         {RATES.map((r) => (
