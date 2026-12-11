@@ -8,7 +8,8 @@
   box-sizing: border-box;
   width: 100%;
   min-height: var(--spacing-48);
-  padding: var(--spacing-8);
+  /* En Figma el borde va por dentro: el padding lo descuenta */
+  padding: calc(var(--spacing-8) - var(--border-width-thin));
   border: var(--border-width-thin) solid var(--borders-and-dividers-strong);
   border-radius: var(--border-radius-lg);
   background: var(--status-info-bg);

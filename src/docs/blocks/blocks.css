@@ -7,7 +7,8 @@
   color: var(--text-primary);
 }
 
-.ds-doc p { margin: 0 0 var(--spacing-8); }
+/* Solo los párrafos de la documentación: los de los componentes de ejemplo conservan su propio margen */
+.ds-doc p:where(:not([class], .ds-doc__example *), [class^='ds-doc']) { margin: 0 0 var(--spacing-8); }
 
 .ds-doc__figma { display: block; font-weight: var(--font-weight-bold); }
 
