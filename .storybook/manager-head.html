@@ -44,8 +44,9 @@
       padding: 0 8px 8px 0;
       background: var(--grafito-900);
     }
+    /* Solo las esquinas de abajo: arriba recortaría los componentes pegados al borde (NavBar) */
     main iframe {
-      border-radius: 12px;
+      border-radius: 0 0 12px 12px;
     }
   }
 </style>

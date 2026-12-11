@@ -84,7 +84,20 @@
   border-radius: 12px;
   border-collapse: separate;
   border-spacing: 0;
-  overflow: hidden;
+}
+/* Las celdas de las esquinas se redondean una a una: la tabla no recorta sus fondos.
+   El radio es el de la tabla (12px) menos su borde (1px). */
+.sbdocs-content table:not(.sb-story *, .docblock-argstable) > thead > tr:first-child > :first-child {
+  border-start-start-radius: 11px;
+}
+.sbdocs-content table:not(.sb-story *, .docblock-argstable) > thead > tr:first-child > :last-child {
+  border-start-end-radius: 11px;
+}
+.sbdocs-content table:not(.sb-story *, .docblock-argstable) > tbody:last-child > tr:last-child > :first-child {
+  border-end-start-radius: 11px;
+}
+.sbdocs-content table:not(.sb-story *, .docblock-argstable) > tbody:last-child > tr:last-child > :last-child {
+  border-end-end-radius: 11px;
 }
 .sbdocs-content table:not(.sb-story *, .docblock-argstable) tr {
   border: 0;
@@ -110,4 +123,10 @@
   border: 1px solid var(--grafito-border);
   border-radius: 14px;
   box-shadow: 0 1px 2px rgb(16 18 22 / 4%), 0 8px 24px rgb(16 18 22 / 5%);
+}
+/* Los componentes a todo el ancho (NavBar) se ven tal cual: sin marco que les recorte las esquinas */
+.sbdocs-content .sbdocs-preview:has(.nav-bar) {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
