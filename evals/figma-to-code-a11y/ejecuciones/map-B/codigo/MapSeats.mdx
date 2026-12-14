@@ -1,0 +1,187 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as MapSeatsStories from './MapSeats.stories';
+import contract from './MapSeats.a11y';
+import { TokenTable, DocTable, Anatomy, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
+import { A11yNote } from '../../docs/blocks/blocks';
+import { MapSeats } from './MapSeats';
+
+<Meta of={MapSeatsStories} />
+
+# MapSeats
+
+El componente MapSeats permite a los usuarios visualizar la distribución espacial de la sala del teatro, identificar disponibilidad y tarifas por zona, y seleccionar o deseleccionar localidades de forma interactiva.
+
+En el proceso de compra se usa tras elegir una zona en [MapZones](?path=/docs/componentes-mapzones--docs): muestra el plano detallado de esa zona con cada butaca. Al enfocar o pasar el puntero por una butaca aparece el [Tooltip](?path=/docs/componentes-tooltip--docs) con sus datos.
+
+<Canvas of={MapSeatsStories.Various} />
+<Controls of={MapSeatsStories.Various} />
+
+## Anatomía
+
+<Anatomy
+  parts={[
+    <><strong>Contenedor del plano:</strong> agrupa las filas, los pasillos y la referencia espacial de la sala.</>,
+    <><strong>Referencia de escenario:</strong> borde discontinuo Accent con el texto «Escenario»; en la zona 3 lleva una flecha ↓ decorativa.</>,
+    <><strong>Butaca:</strong> subcomponentes _MapSeats / Prices, Selected y Unavailable.</>,
+    <><strong>Indicador de butaca accesible:</strong> contorno en Special color / Movilidad reducida para personas con movilidad reducida.</>,
+    <><strong>Relleno semántico:</strong> tarifa (A, B, C, D), estado (Selected, Unavailable) y visibilidad (normal o baja, círculo medio relleno).</>,
+    <><strong>Indicador de foco:</strong> doble anillo (Focus ring outer + Focus ring inner), ver <em>Focus style</em>.</>,
+    <><strong>Identificador:</strong> letra de la tarifa, icono ✓ o nada, como refuerzo independiente del color.</>,
+  ]}
+>
+  <MapSeats zone="2" state="Various" />
+</Anatomy>
+
+## Variantes y estados
+
+### Zone
+
+**Uso:** una zona por vista del plano. La numeración de filas empieza en la más cercana al escenario y la de asientos, en el centro.
+
+- **Zone 1 · Patio de butacas:** matriz ortogonal dividida en bloques por pasillos centrales y horizontales, con escenario frontal.
+- **Zone 2 · Palco entresuelo:** bloques verticales en parejas a un lado del escenario.
+- **Zone 3 · Entresuelo:** disposición curva en arco con indicador direccional hacia el escenario.
+
+<Canvas of={MapSeatsStories.Zona1} />
+<Canvas of={MapSeatsStories.Zona2} />
+<Canvas of={MapSeatsStories.Zona3} />
+
+### State
+
+**Uso:** ocupación del plano.
+
+- **Default:** todas las localidades disponibles con su tarifa.
+- **SoldOut:** todas las localidades en Unavailable (aforo completo).
+- **Various:** estado mixto con localidades disponibles, seleccionadas y ocupadas.
+
+<Canvas of={MapSeatsStories.Default} />
+<Canvas of={MapSeatsStories.SoldOut} />
+
+### Estados de la butaca
+
+Default, Selected, Unavailable, Focus y Hover. El estado no es una prop: se resuelve con `:focus-visible`, `:hover` y `aria-disabled`.
+
+<Canvas of={MapSeatsStories.Focus} />
+<Canvas of={MapSeatsStories.Hover} />
+<Canvas of={MapSeatsStories.Seleccion} />
+<Canvas of={MapSeatsStories.NoDisponible} />
+
+## Espaciado y dimensiones
+
+El plano se adapta al ancho del contenedor padre y se desplaza si no cabe.
+
+<DocTable
+  caption="Medidas de MapSeats"
+  columns={['Elemento', 'Valor', 'Token']}
+  rows={[
+    ['Diámetro visual de la butaca', '16px', 'Círculo de _MapSeats'],
+    ['Área interactiva de la butaca', '24 × 24px', <code>--spacing-24</code>],
+    ['Separación entre bloques', '16px · 32px', <code>--spacing-16 · --spacing-32</code>],
+    ['Padding vertical del escenario', '12px', <code>--spacing-12</code>],
+    ['Borde del escenario', '2px', <code>--border-width-medium</code>],
+    ['Texto del escenario', '20/28', 'Heading / S'],
+  ]}
+/>
+
+## Tokens y propiedades
+
+<TokenTable
+  caption="Tokens por estado de la butaca"
+  columns={['Variante · Estado', 'Fondo', 'Contenido', 'Indicador extra']}
+  rows={[
+    ['Disponible · Tarifa A', 'Seat/bg available price 1', 'Text/Inverse', 'Letra A centrada'],
+    ['Disponible · Tarifa B', 'Seat/bg available price 2', 'Text/Inverse', 'Letra B centrada'],
+    ['Disponible · Tarifa C', 'Seat/bg available price 3', 'Text/Inverse', 'Letra C centrada'],
+    ['Disponible · Tarifa D', 'Seat/bg available price 4', 'Text/Inverse', 'Letra D centrada'],
+    ['Selected', 'Seat/bg selected', 'Icon/Inverse', 'Icono ✓'],
+    ['Unavailable', 'Seat/bg unavailable', '—', '—'],
+    ['Focus', 'Mantiene su estado', '—', 'Focus style'],
+  ]}
+/>
+
+<TokenTable
+  caption="Tokens del indicador de escenario"
+  columns={['Elemento', 'Fondo', 'Borde', 'Texto']}
+  rows={[['Escenario', 'Surface/Default', 'Borders and dividers/Accent', 'Text/Primary']]}
+/>
+
+<A11yNote title="Nombre del token en Figma">
+  La ficha de Figma escribe «seats/bg available price 1», pero la variable real se llama «Seat/bg available price 1» y es la que usa el código.
+</A11yNote>
+
+### Propiedades del componente en Figma
+
+<DocTable
+  caption="Propiedades de Figma y props de código"
+  columns={['Propiedad', 'Tipo', 'Valores', 'Uso', 'En código']}
+  rows={[
+    ['Zone (MapSeats)', 'Variante', '1 · 2 · 3', 'Zona del teatro.', <code>zone</code>],
+    ['State (MapSeats)', 'Variante', 'Default · SoldOut · Various', 'Ocupación del plano.', <code>state</code>],
+    ['Type (_MapSeats / Prices)', 'Variante', 'A · B · C · D', 'Tarifa de la butaca.', 'Datos de cada butaca'],
+    ['Low visibility (_MapSeats / Prices)', 'Variante', 'No · Yes', 'Butaca de baja visibilidad.', 'Datos de cada butaca'],
+    ['State (subcomponentes)', 'Variante', 'Default · Focus', 'Anillo de foco.', <code>:focus-visible</code>],
+  ]}
+/>
+
+## Guías de accesibilidad
+
+<A11yContractDoc contract={contract} />
+
+Prueba el teclado en el ejemplo: pulsa Tab para entrar, muévete con las flechas, selecciona con Espacio o Enter y sal con Tab.
+
+<Canvas of={MapSeatsStories.Teclado} />
+
+**Nombre accesible:** cada butaca anuncia zona, fila, asiento, tarifa, características y precio, por ejemplo «Entresuelo, Fila 2, Asiento 12, Tarifa C, 26 euros». La selección se anuncia en una región `role="status"` («Asiento 8, Fila 5 añadido. Total: 1 entrada»).
+
+<Canvas of={MapSeatsStories.Tooltip} />
+
+**Reflujo (1.4.10):** el plano es contenido bidimensional y está exento del reflujo a 320 px; el resto de la página sí debe adaptarse.
+
+<A11yNote title="Pendiente fuera de MapSeats">
+  Quedan fuera de este componente los botones de ampliar, reducir y pantalla completa (y con ellos el Tab que sale hacia el botón «+» y el desplazamiento del plano ampliado), la Notification de zona agotada, el título y el botón «Volver a zonas», la leyenda, la tarjeta Ticket y el aviso de butacas no contiguas.
+</A11yNote>
+
+## Do's y Don'ts
+
+<DosAndDonts
+  intro={{ do: 'Guía de recomendaciones para el uso del componente MapSeats:', dont: 'Evita estos errores comunes cuando usas el componente MapSeats:' }}
+  dos={[
+    { text: <><strong>Letra, icono o vacío:</strong> la tarifa lleva su letra, Selected el icono ✓ y Unavailable nada, para no depender del color.</>, example: <MapSeats zone="2" state="Various" /> },
+    { text: <><strong>Flechas y Tab:</strong> el plano es una sola parada; las flechas mueven entre filas y asientos y Tab sale del mapa.</> },
+    { text: <><strong>Tooltip con hover y foco:</strong> muestra fila, asiento y precio exacto también con teclado.</> },
+    { text: <><strong>Butacas ocupadas enfocables:</strong> con <code>aria-disabled="true"</code> para que se sepa qué asiento es y por qué no se puede elegir.</> },
+    { text: <><strong>Región viva:</strong> anuncia «Asiento 8, Fila 5 añadido. Total: 1 entrada» al seleccionar.</> },
+  ]}
+  donts={[
+    { text: <><strong>No diferenciar solo por tono de color:</strong> ni las tarifas ni Selected.</> },
+    { text: <><strong>No obligar a tabular butaca por butaca:</strong> en salas con cientos de localidades sería interminable.</> },
+    { text: <><strong>No mostrar la información solo con hover:</strong> la ocultaría a quien usa teclado.</> },
+    { text: <><strong>No quitar del árbol de accesibilidad las ocupadas:</strong> la numeración de la fila daría saltos sin explicación.</> },
+    { text: <><strong>No mover el foco al carrito</strong> cada vez que se selecciona una butaca.</> },
+  ]}
+/>
+
+## 📋 Criterios de aceptación (QA)
+
+<Acceptance
+  groups={[
+    { title: 'Estructura, variantes y contraste', items: [
+      ['Zonas y estados', 'Las 3 zonas y los estados Default, SoldOut y Various muestran la disposición de filas, pasillos y escenario.'],
+      ['Color y forma', 'Toda butaca libre lleva su letra (A–D); Selected, el icono ✓; Unavailable, nada.'],
+      ['Área interactiva', 'Cada butaca tiene un área mínima de 24 × 24 px.'],
+    ] },
+    { title: 'Teclado', items: [
+      ['Entrada y salida con Tab', 'El foco entra en la primera butaca y Tab sale del plano.'],
+      ['Flechas', 'Recorren el plano por filas y columnas, saltando los pasillos.'],
+      ['Foco', 'La butaca activa muestra el doble anillo sin tapar a las vecinas y su tooltip, que se cierra con Esc.'],
+      ['Selección', 'Espacio o Enter seleccionan y deseleccionan manteniendo el foco.'],
+    ] },
+    { title: 'Lectores de pantalla', items: [
+      ['Nombre accesible', 'Cada butaca anuncia zona, fila, asiento, tarifa, precio y estado.'],
+      ['Tooltip', 'Va oculto con aria-hidden para evitar la doble lectura.'],
+      ['Escenario', 'Se anuncia como «Ubicación del escenario» y la flecha no se lee.'],
+      ['Anuncio dinámico', 'Al marcar una butaca, la región role="status" confirma el cambio sin mover el foco.'],
+      ...contract.manualChecks.map((c, i) => [`Comprobación manual ${i + 1}`, c]),
+    ] },
+  ]}
+/>

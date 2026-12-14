@@ -9,7 +9,7 @@ export default {
     pattern: '<Patrón>',
     url: 'https://www.w3.org/WAI/ARIA/apg/patterns/<slug>/',
     examples: ['https://www.w3.org/WAI/ARIA/apg/patterns/<slug>/examples/<ejemplo>/'],
-    consultedOn: 'AAAA-MM-DD',
+    consultedOn: 'AAAA-MM-DD', // fecha en que descargaste estas páginas en esta sesión; nunca sin descargarlas
   },
   nativeElement: '<elemento nativo usado, o por qué no hay>',
   roles: [{ part: '<Parte de la anatomía>', element: '<elemento>', role: '<rol si no es nativo>', attrs: ['<aria-…>'] }],

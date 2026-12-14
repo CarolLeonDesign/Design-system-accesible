@@ -1,0 +1,131 @@
+/*
+ * MapSeats: Figma «MapSeats» (Zone × State) con sus butacas «_MapSeats / Prices · Selected · Unavailable».
+ * Solo tokens (src/tokens/tokens.css). Las coordenadas de las butacas son datos del plano (seatData.ts):
+ * una unidad de plano equivale a 1/24 de Spacing/24 (la butaca ocupa 24 unidades).
+ */
+.map-seats {
+  --map-unit: calc(var(--spacing-24) / 24);
+  position: relative;
+  width: calc(var(--map-width) * var(--map-unit));
+  height: calc(var(--map-height) * var(--map-unit));
+  font-family: var(--font-family-roboto);
+}
+
+.map-seats__grid,
+.map-seats__row { display: contents; }
+
+.map-seats__cell {
+  position: absolute;
+  left: calc(var(--x) * var(--map-unit));
+  top: calc(var(--y) * var(--map-unit));
+  width: var(--spacing-24);
+  height: var(--spacing-24);
+}
+.map-seats__cell--tip { z-index: 2; }
+
+/* Área interactiva de 24 × 24 (2.5.8); el círculo visual es de 16 */
+.map-seats__button {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+.map-seats__button[aria-disabled='true'] { cursor: default; }
+
+.map-seats__svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* Color semántico de la butaca */
+.map-seats__hit { fill: transparent; }
+.map-seats__circle { fill: var(--seat-bg-unavailable); }
+.map-seats__seat--available.map-seats__seat--rate-a .map-seats__circle { fill: var(--seat-bg-available-price-1); }
+.map-seats__seat--available.map-seats__seat--rate-b .map-seats__circle { fill: var(--seat-bg-available-price-2); }
+.map-seats__seat--available.map-seats__seat--rate-c .map-seats__circle { fill: var(--seat-bg-available-price-3); }
+.map-seats__seat--available.map-seats__seat--rate-d .map-seats__circle { fill: var(--seat-bg-available-price-4); }
+.map-seats__seat--selected .map-seats__circle { fill: var(--seat-bg-selected); }
+.map-seats__seat--unavailable .map-seats__circle { fill: var(--seat-bg-unavailable); }
+
+/* Baja visibilidad: la mitad izquierda va en Strong, para que se distinga sin depender del color */
+.map-seats__seat .map-seats__circle:not(.map-seats__circle--low-vision):is(path) { fill: var(--borders-and-dividers-strong); }
+
+.map-seats__letter {
+  fill: var(--text-inverse);
+  font-size: var(--disclaimer-bold-fontsize);
+  font-weight: var(--disclaimer-bold-fontweight);
+  text-anchor: middle;
+  pointer-events: none;
+}
+.map-seats__check { fill: var(--icon-inverse); }
+.map-seats__pmr-outline {
+  fill: none;
+  stroke: var(--special-color-movilidad-reducida);
+  stroke-width: var(--border-width-medium);
+}
+
+/* State=Focus: doble anillo alrededor del círculo, sin mover a las vecinas (solo con teclado) */
+.map-seats__ring-outer,
+.map-seats__ring-inner { display: none; fill: none; stroke-width: var(--border-width-medium); }
+.map-seats__ring-outer { stroke: var(--interaction-focus-ring-outer); }
+.map-seats__ring-inner { stroke: var(--interaction-focus-ring-inner); }
+.map-seats__button:focus-visible .map-seats__ring-outer,
+.map-seats__button:focus-visible .map-seats__ring-inner { display: inline; }
+
+/* Tooltip: pegado a la butaca (sin hueco) para poder señalarlo con el puntero sin que desaparezca (1.4.13).
+   Se centra con flex para no escribir medidas: el tooltip es más ancho que la butaca y se desborda por igual. */
+.map-seats__tip {
+  position: absolute;
+  top: var(--spacing-24);
+  left: var(--spacing-0);
+  display: flex;
+  justify-content: center;
+  width: var(--spacing-24);
+}
+.map-seats__tip > * { flex: none; }
+.map-seats__tip--above { top: auto; bottom: var(--spacing-24); }
+.map-seats__tip--start { justify-content: flex-start; }
+.map-seats__tip--end { justify-content: flex-end; }
+
+/* Referencia de escenario */
+.map-seats__stage {
+  position: absolute;
+  left: calc(var(--x) * var(--map-unit));
+  top: calc(var(--y) * var(--map-unit));
+  width: calc(var(--w) * var(--map-unit));
+  height: calc(var(--h) * var(--map-unit));
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--spacing-12);
+  border: var(--border-width-medium) dashed var(--borders-and-dividers-accent);
+  background: var(--surface-default);
+  color: var(--text-primary);
+}
+.map-seats__stage-text {
+  font-size: var(--heading-s-fontsize);
+  line-height: var(--heading-s-lineheight);
+  font-weight: var(--heading-s-fontweight);
+}
+.map-seats__arrow {
+  position: absolute;
+  left: calc(var(--x) * var(--map-unit));
+  top: calc(var(--y) * var(--map-unit));
+}
+
+@media (forced-colors: active) {
+  .map-seats__svg { forced-color-adjust: none; }
+  .map-seats__seat--available .map-seats__circle { fill: CanvasText; }
+  .map-seats__seat--selected .map-seats__circle { fill: Highlight; }
+  .map-seats__seat--unavailable .map-seats__circle { fill: GrayText; }
+  .map-seats__letter { fill: Canvas; }
+  .map-seats__check { fill: HighlightText; }
+  .map-seats__pmr-outline { stroke: CanvasText; }
+  .map-seats__ring-outer { stroke: Highlight; }
+  .map-seats__ring-inner { stroke: Canvas; }
+  .map-seats__stage { border-color: CanvasText; }
+}
