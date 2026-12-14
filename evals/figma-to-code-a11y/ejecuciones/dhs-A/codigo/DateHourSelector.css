@@ -1,0 +1,72 @@
+/* DateHourSelector: Figma «DateHourSelector» (Selected × State × Availability shape). 116 × 60px. */
+.date-hour-selector {
+  /* Grosor y color del borde según el estado; el padding compensa para que el contenido no se mueva */
+  --date-hour-selector-border-width: var(--border-width-thin);
+  --date-hour-selector-border: var(--borders-and-dividers-interactive);
+  --date-hour-selector-bg: var(--surface-default);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-4);
+  box-sizing: border-box;
+  width: calc(var(--spacing-112) + var(--spacing-4));
+  height: calc(var(--spacing-56) + var(--spacing-4));
+  margin: 0;
+  padding: calc(var(--spacing-8) + var(--border-width-medium) - var(--date-hour-selector-border-width))
+    calc(var(--spacing-8) + var(--border-width-medium) - var(--date-hour-selector-border-width))
+    calc(var(--spacing-4) + var(--border-width-medium) - var(--date-hour-selector-border-width));
+  border: var(--date-hour-selector-border-width) solid var(--date-hour-selector-border);
+  border-radius: var(--border-radius-lg);
+  background: var(--date-hour-selector-bg);
+  color: var(--text-primary);
+  font-family: var(--font-family-roboto);
+  cursor: pointer;
+}
+
+.date-hour-selector__date {
+  font-size: var(--text-s-bold-fontsize);
+  line-height: var(--text-s-bold-lineheight);
+  font-weight: var(--text-s-bold-fontweight);
+}
+
+.date-hour-selector__price {
+  display: flex;
+  gap: var(--spacing-4);
+  font-size: var(--disclaimer-regular-fontsize);
+  line-height: var(--disclaimer-regular-lineheight);
+  font-weight: var(--disclaimer-regular-fontweight);
+}
+
+/* Indicador en la esquina superior izquierda */
+.date-hour-selector__availability {
+  position: absolute;
+  top: var(--spacing-4);
+  left: var(--spacing-4);
+}
+
+/* State=Hover sin seleccionar: el borde pasa a 2px */
+.date-hour-selector:hover { --date-hour-selector-border-width: var(--border-width-medium); }
+
+/* Selected=Yes: borde Accent de 2px */
+.date-hour-selector--selected {
+  --date-hour-selector-border-width: var(--border-width-medium);
+  --date-hour-selector-border: var(--borders-and-dividers-accent);
+}
+.date-hour-selector--selected:hover { --date-hour-selector-border: var(--interaction-general-interaction-hover); }
+/* State=Active (solo seleccionada): fondo Accent 2 */
+.date-hour-selector--selected:active {
+  --date-hour-selector-border: var(--borders-and-dividers-accent);
+  --date-hour-selector-bg: var(--surface-accent-2);
+}
+
+/* State=Focus: doble anillo, distinto del borde de selección */
+.date-hour-selector:focus-visible { outline: none; box-shadow: var(--focus-style); }
+
+@media (forced-colors: active) {
+  .date-hour-selector { border-color: ButtonText; }
+  .date-hour-selector--selected { border-color: Highlight; }
+  .date-hour-selector:focus-visible { outline: var(--border-width-medium) solid Highlight; outline-offset: var(--spacing-2); }
+}

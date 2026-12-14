@@ -1,0 +1,244 @@
+diff -ru /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-A/SKILL.md /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-C/SKILL.md
+--- /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-A/SKILL.md	2026-12-14 14:43:43
++++ /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-C/SKILL.md	2026-12-14 14:43:59
+@@ -1,85 +1,50 @@
+ ---
+ name: figma-to-code
+-description: Lleva un componente del Figma del sistema de diseño weAAAre a código React + Storybook con accesibilidad garantizada. Antes de programar consulta en vivo el patrón de la ARIA APG (w3.org/WAI/ARIA/apg), redacta el contrato de accesibilidad (<Nombre>.a11y.ts) con teclado, roles, estados y WCAG, y lo hace aprobar; después crea el componente, una historia por variante y por tecla, y la ficha MDX de especificación. Úsala cuando se pida crear, implementar, pasar a código o a Storybook un componente («crea un componente en Storybook», «implementa el TextField de Figma»), cambiar su comportamiento, o revisar o auditar la accesibilidad de un componente que ya existe en código.
++description: Lleva un componente del Figma del sistema de diseño weAAAre a código React + Storybook. Crea el componente, sus historias y la ficha MDX. Úsala cuando se pida crear, implementar o pasar a código o a Storybook un componente.
+ ---
+ 
+-# De Figma a componente accesible en Storybook
++# De Figma a componente en Storybook
+ 
+-Figma es la fuente de verdad del diseño (ver `AGENTS.md`); la **ARIA APG** es la fuente de verdad del comportamiento accesible. Esta skill une las dos y no deja pasar a código nada que no tenga su contrato de accesibilidad aprobado.
++Figma es la fuente de verdad del diseño (ver `AGENTS.md`).
+ 
+-## Reglas que no se negocian
++## Reglas
++1. **Sin Figma no hay código.** Si el componente no existe en Figma, para y ofrece crearlo antes con `/figma-component`.
++2. **Solo tokens y nombres de Figma** en código, historias y documentación (ver `AGENTS.md`).
++3. **Verde o no está hecho:** `npm run a11y:check`, los tests de Storybook, `npm run lint` y `npm run build`.
+ 
+-1. **Sin Figma no hay código.** Si el componente no existe en Figma, **para** y ofrece crearlo antes con `/figma-component`.
+-2. **Sin contrato aprobado no hay código.** El contrato `<Nombre>.a11y.ts` se redacta y Carol lo aprueba (punto de control 1) antes de escribir el componente, sus estilos o sus historias.
+-3. **La APG se lee en la web, nunca de memoria.** Descarga la página del patrón y, si tiene, la de su ejemplo (agente `web-fetch` o WebFetch). Cita la URL y la fecha en el contrato. Si la página no carga, dilo y para.
+-4. **HTML nativo primero** (*Read Me First* de la APG: «No ARIA is better than bad ARIA»). Si existe un elemento nativo (`button`, `a`, `input`, `select`, `details`, `dialog`, `fieldset`…), se usa y no se le añade ARIA redundante. Un `role` es una promesa: obliga a implementar todo su teclado.
+-5. **Todo el teclado del patrón.** Cada tecla obligatoria de *Keyboard Interaction* está implementada y tiene una historia con `play` que la prueba. Las opcionales se implementan o se justifican en `deviations`.
+-6. **Ninguna desviación sin aprobación.** Cualquier diferencia con la APG (o entre la APG y la ficha de Figma) se pregunta a Carol y queda en `deviations` con `approvedBy` y fecha. No decidas tú.
+-7. **Solo tokens y nombres de Figma** en código, historias y documentación (ver `AGENTS.md`).
+-8. **Verde o no está hecho:** `npm run a11y:check`, los tests de Storybook (con axe como error), `npm run lint` y `npm run build`.
+-
+ ## Flujo
+ 
+ ### 0. Preparación
+-- Invoca `/component-docs` para ver qué componentes reutilizar (Button, Icon…). No dupliques.
++- Invoca `/component-docs` para ver qué componentes reutilizar. No dupliques.
+ - Ejecuta `npx storybook skills write-stories` (en un comando propio, sin `head` ni `tail`) y sigue sus reglas.
+ 
+ ### 1. Figma
+-- Usa el puente **Figma Console** (`figma_get_status`, `figma_execute`, `figma_capture_screenshot`). Si no está disponible, el MCP oficial, cargando antes `figma-design-to-code`.
+-- Busca el component set **por nombre** en la página *Foundations & Components*. **Si no existe → para y ofrece `/figma-component`.**
+-- Extrae: propiedades y valores (`componentPropertyDefinitions`), tokens enlazados por variante y estado, una captura, y de la ficha *Documentation <Nombre>* los apartados *Accessibility Guidelines*, *Do's*, *Don'ts* y *Criterios de aceptación*.
++- Usa el puente **Figma Console** (`figma_get_status`, `figma_execute`, `figma_capture_screenshot`).
++- Busca el component set por nombre en la página *Foundations & Components*.
++- Extrae: propiedades y valores, tokens por variante y estado, una captura y la ficha *Documentation <Nombre>*.
+ 
+-### 2. Patrón APG y contrato → ✋ punto de control 1 (bloqueante)
+-1. Clasifica el componente con `references/apg-map.md` y elige el patrón (o «sin patrón»).
+-2. Descarga la página del patrón y su ejemplo. Lee *Keyboard Interaction* y *WAI-ARIA Roles, States, and Properties* completas, notas incluidas.
+-3. Decide el elemento nativo (regla 4).
+-4. Redacta `src/components/<Nombre>/<Nombre>.a11y.ts` según `references/a11y-contract.md`.
+-5. Cruza el contrato con la ficha de Figma: lo que falte en un lado o se contradiga es un **conflicto**.
+-6. Presenta a Carol, en tablas:
+-   - patrón + enlace + elemento nativo;
+-   - teclado (tecla · acción · historia que la probará);
+-   - roles, estados y propiedades ARIA por parte;
+-   - criterios WCAG 2.2 afectados;
+-   - mapeo Figma → código (`Size=L` → `size="L"`…) y lista de historias;
+-   - conflictos y desviaciones propuestas, cada una con una pregunta.
+-7. **No sigas hasta tener su «sí».** Después registra las desviaciones aprobadas.
++### 2. Especificación → ✋ punto de control 1
++Presenta a Carol el mapeo Figma → código (`Size=L` → `size="L"`…), la lista de historias y cualquier duda. Espera su «sí».
+ 
+ ### 3. Componente
+-Sigue `templates/Component.tsx` y `templates/Component.css`:
+-- props con los nombres y valores de Figma; el estado nunca es prop (`:hover`, `:focus-visible`, `:active`, `disabled`);
+-- solo `var(--token)`; foco con `box-shadow: var(--focus-style)` y su fallback en `@media (forced-colors: active)`;
+-- animaciones dentro de `@media (prefers-reduced-motion: no-preference)`;
+-- área táctil ≥ 24 × 24 (2.5.8), 44 recomendado;
+-- nunca `tabindex` positivo; *roving tabindex* o `aria-activedescendant` según diga el patrón;
+-- la gestión de foco del contrato (`focus`), y aviso en DEV si falta el nombre accesible;
+-- los iconos decorativos con `aria-hidden` (el componente `Icon` ya lo hace).
++Sigue `templates/Component.tsx` y `templates/Component.css`: props con los nombres y valores de Figma; el estado nunca es prop; solo `var(--token)`.
+ 
++`npm run a11y:check` exige un archivo `src/components/<Nombre>/<Nombre>.a11y.ts` con el formato de `templates/Component.a11y.ts` y `references/a11y-contract.md`.
++
+ ### 4. Historias
+-Sigue `references/stories.md` y `templates/Component.stories.tsx`: una historia por cada valor de cada propiedad de Figma y por cada estado alcanzable, historias de teclado con `step()` por cada fila del contrato, nombre accesible y `On dark` si aplica.
++Sigue `references/stories.md` y `templates/Component.stories.tsx`.
+ 
+ ### 5. Ficha MDX
+-Sigue `references/docs-page.md` y `templates/Component.mdx`. El apartado de accesibilidad se pinta **desde el contrato** con `<A11yContractDoc contract={contract} />`, no se reescribe a mano.
++Sigue `references/docs-page.md` y `templates/Component.mdx`.
+ 
+ ### 6. Verificación → ✋ punto de control 2
+-Sigue `references/verification.md`:
+ ```sh
+ npm run a11y:check
+ npx storybook tools test run src/components/<Nombre>
+ npm run lint
+ npm run build
+ ```
+-Abre la ficha en Storybook (`preview_start`), revisa que se vea completa también a 320 px y haz una captura. Entrega el informe con la **matriz de trazabilidad** y las comprobaciones manuales con lector de pantalla que quedan para Carol.
++Entrega un informe con lo hecho y el resultado de los comandos.
+ 
+ ### 7. Cierre
+ Quita el componente de la lista `pending` de `scripts/check-a11y-contracts.mjs` si estaba. Di siempre: «Usa la skill /ui-review para ver los componentes cambiados en Storybook».
+-
+-## Modo auditoría (componentes que ya existen)
+-Pasos 1 y 2 sobre el código actual: descarga el patrón, compara código, historias y ficha con la APG y entrega una tabla de huecos (teclado, roles/estados, foco, historias y apartados que faltan). Corrige **solo** tras la aprobación de Carol y sigue con los pasos 3–7.
+-
+-## Referencias
+-- `references/apg-map.md`: tipo de componente → patrón APG, HTML nativo y principios de *Read Me First*.
+-- `references/a11y-contract.md`: formato del contrato, cómo rellenarlo desde la APG y ejemplo.
+-- `references/stories.md`: historias obligatorias y cómo se prueba el teclado.
+-- `references/docs-page.md`: estructura y estilo de la ficha MDX.
+-- `references/verification.md`: comprobaciones automáticas, manuales e informe final.
+-- `templates/`: esqueletos de los cinco archivos de un componente.
+diff -ru /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-A/references/a11y-contract.md /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-C/references/a11y-contract.md
+--- /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-A/references/a11y-contract.md	2026-12-14 14:43:43
++++ /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-C/references/a11y-contract.md	2026-12-14 14:43:59
+@@ -1,67 +1,9 @@
+-# El contrato de accesibilidad (`<Nombre>.a11y.ts`)
++# El archivo `<Nombre>.a11y.ts`
+ 
+-Tipos: `src/a11y/contract.ts`. Un contrato por componente, junto a sus demás archivos:
+-```
+-src/components/SmallTab/
+-  SmallTab.tsx · SmallTab.css · SmallTab.a11y.ts · SmallTab.stories.tsx · SmallTab.mdx
+-```
+-
+-Se escribe **siempre** así (Node lo lee sin compilar para `npm run a11y:check`; no importes nada que no sea `import type`):
++Tipos: `src/a11y/contract.ts`. Se escribe así (Node lo lee sin compilar para `npm run a11y:check`; no importes nada que no sea `import type`):
+ ```ts
+ import type { A11yContract } from '../../a11y/contract';
+ 
+ export default { … } satisfies A11yContract;
+ ```
+-
+-## De la página APG a cada campo
+-| Campo | Sale de | Cómo |
+-|-------|---------|------|
+-| `apg` | URL del patrón y de su ejemplo | `consultedOn` = fecha de hoy. Sin patrón: `pattern: null` + `reason` (+ `related` si tiene piezas interactivas). |
+-| `nativeElement` | *Read Me First* + `apg-map.md` | El elemento nativo usado, o por qué no hay. |
+-| `roles` | *WAI-ARIA Roles, States, and Properties* | Una fila por parte de la anatomía de Figma. Roles y atributos **obligatorios** («has», «is set to»). No pongas el rol si el elemento nativo ya lo da. |
+-| `states` | Misma sección | Cada atributo que cambia (`aria-selected`, `aria-expanded`, `aria-checked`, `aria-invalid`, `disabled`…) con su regla. |
+-| `keyboard` | *Keyboard Interaction*, **notas incluidas** | Una fila por tecla o grupo de teclas equivalentes. `optional: true` si la APG dice «optional». Cada fila apunta a la historia (`story`) que la prueba. Incluye siempre `Tab` (cómo se entra y se sale). |
+-| `focus` | *Keyboard Interaction* + notas | Dónde entra el foco, *roving tabindex* o `aria-activedescendant`, adónde va tras activar, si debe volver a un disparador. |
+-| `wcag` | `figma-component/references/writing-guide.md` + criterio propio | Criterios WCAG 2.2 que el componente debe cumplir y **cómo** (con relaciones de contraste reales si aplican). |
+-| `deviations` | Diferencias aprobadas | Teclas opcionales que no se implementan, diferencias con la ficha de Figma… Siempre con `approvedBy` y `date`. |
+-| `manualChecks` | Criterios de aceptación de la ficha | Lo que hay que comprobar a mano: anuncios de VoiceOver/NVDA, zoom 200 %, 320 px, alto contraste. Frases **comprobables**. |
+-
+-## Reglas
+-- No inventes teclas ni atributos que la página no pida. No omitas ninguno obligatorio.
+-- Una tecla opcional se implementa, o va a `deviations` con el motivo.
+-- Si la ficha de Figma dice algo distinto de la APG, es un conflicto: **pregunta**.
+-- Las teclas se escriben con los nombres de `KeyboardEvent.key` (`ArrowRight`, `Home`, `' '`). La ficha las traduce con `keyLabel`.
+-- Si un patrón tiene varias variantes (activación automática o manual en Tabs, radio dentro o fuera de un toolbar), dilo en `focus` y elige con Carol.
+-
+-## Ejemplo: SmallTab (patrón Tabs)
+-```ts
+-import type { A11yContract } from '../../a11y/contract';
+-
+-export default {
+-  component: 'SmallTab',
+-  apg: {
+-    pattern: 'Tabs',
+-    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/tabs/',
+-    examples: ['https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-automatic/'],
+-    consultedOn: '2026-12-09',
+-  },
+-  nativeElement: 'Cada pestaña es un <button type="button"> con role="tab". HTML no tiene pestañas nativas.',
+-  roles: [
+-    { part: 'Contenedor de pestañas', element: 'div', role: 'tablist', attrs: ['aria-label'] },
+-    { part: 'Pestaña (_SmallTabItem)', element: 'button', role: 'tab', attrs: ['aria-selected', 'aria-controls', 'tabindex'] },
+-    { part: 'Panel', element: 'div', role: 'tabpanel', attrs: ['aria-labelledby', 'tabindex="0"'] },
+-  ],
+-  states: [{ attr: 'aria-selected', rule: '"true" en la pestaña activa y "false" en las demás.' }],
+-  keyboard: [
+-    { keys: ['Tab'], action: 'Entra en la pestaña activa; desde ella, sale al panel.', story: 'Teclado' },
+-    { keys: ['ArrowRight'], action: 'Siguiente pestaña (de la última a la primera) y la activa.', story: 'Teclado' },
+-    { keys: ['ArrowLeft'], action: 'Pestaña anterior (de la primera a la última) y la activa.', story: 'Teclado' },
+-    { keys: ['Home'], action: 'Primera pestaña.', story: 'Teclado', optional: true },
+-    { keys: ['End'], action: 'Última pestaña.', story: 'Teclado', optional: true },
+-  ],
+-  focus: ['Roving tabindex: solo la pestaña activa tiene tabindex="0".', 'Activación automática: los paneles se muestran sin espera.'],
+-  wcag: [{ id: '2.1.1', name: 'Teclado', level: 'A', how: 'Flechas, Inicio y Fin cambian de pestaña.' }],
+-  deviations: [],
+-  manualChecks: ['VoiceOver + Safari: anuncia «Precios, pestaña, seleccionada, 1 de 2».'],
+-} satisfies A11yContract;
+-```
++Usa `templates/Component.a11y.ts` como esqueleto. `npm run a11y:check` comprueba que `apg.url` sea una página de `w3.org/WAI/ARIA/apg/` (o `pattern: null` con `reason`), que cada fila de `keyboard` apunte a una historia con `play`, que cada desviación tenga `approvedBy` y `date` y que la ficha MDX use `<A11yContractDoc>`.
+Only in /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-A/references: apg-map.md
+diff -ru /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-A/references/stories.md /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-C/references/stories.md
+--- /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-A/references/stories.md	2026-12-14 14:43:43
++++ /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-C/references/stories.md	2026-12-14 14:43:59
+@@ -35,10 +35,6 @@
+     },
+   });
+   ```
+-- Comprueba **el foco y los atributos ARIA** después de cada tecla (`toHaveFocus`, `toHaveAttribute('aria-…')`), no solo lo visual.
+-- Prueba los bordes: de la última a la primera, `Escape` que devuelve el foco al disparador, teclas que **no** deben hacer nada (p. ej. ↑/↓ en pestañas horizontales).
+ - Espacio: `userEvent.keyboard(' ')`; Enter: `'{Enter}'`; Mayús+Tab: `userEvent.tab({ shift: true })`.
+ - El campo `story` de cada fila del contrato debe ser el nombre exacto del export. `npm run a11y:check` lo verifica.
+ 
+-## Accesibilidad automática
+-`.storybook/preview.tsx` tiene `a11y: { test: 'error' }`: axe se ejecuta en cada historia y una infracción hace fallar el test. No lo desactives en una historia sin aprobación (y entonces va a `deviations`).
+diff -ru /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-A/references/verification.md /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-C/references/verification.md
+--- /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-A/references/verification.md	2026-12-14 14:43:43
++++ /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-C/references/verification.md	2026-12-14 14:43:59
+@@ -19,20 +19,9 @@
+ - Revisa a ancho normal y a 320 px (`resize_window`). Captura como prueba.
+ - Recorre el componente con el teclado en el navegador: el anillo `Focus style` se ve en cada parada.
+ 
+-## Manual (para Carol)
+-Lo que los tests no pueden garantizar. Entrégalo como lista de casillas a partir de `manualChecks`:
+-- VoiceOver + Safari (macOS) y, si se puede, NVDA + Firefox: rol, nombre, estado y cambios anunciados.
+-- VoiceOver en iOS: el componente funciona con gestos.
+-- Zoom del navegador al 200 % y ventana de 320 px: sin pérdida de contenido (1.4.4 · 1.4.10).
+-- Espaciado de texto (1.4.12) y alto contraste de Windows / `forced-colors` (foco y bordes visibles).
+-
+ ## Informe final
+ 1. Enlaces: nodo de Figma y ficha en Storybook.
+-2. **Matriz de trazabilidad**: una fila por requisito del contrato.
+-   | Requisito APG / WCAG | Implementación (archivo:línea) | Prueba (historia / step) |
+-   |---|---|---|
+-   | → siguiente pestaña | `SmallTab.tsx:48` | `Teclado` · «→: siguiente pestaña» |
++2. Qué se ha hecho.
+ 3. Desviaciones aprobadas y conflictos con Figma pendientes.
+ 4. Resultado de los comandos (con la salida si algo falla).
+-5. Comprobaciones manuales pendientes.
+ 6. «Usa la skill /ui-review para ver los componentes cambiados en Storybook».
+diff -ru /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-A/templates/Component.a11y.ts /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-C/templates/Component.a11y.ts
+--- /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-A/templates/Component.a11y.ts	2026-12-14 14:43:43
++++ /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-C/templates/Component.a11y.ts	2026-12-14 14:43:59
+@@ -1,5 +1,5 @@
+ // Plantilla: src/components/<Nombre>/<Nombre>.a11y.ts. Ver references/a11y-contract.md.
+-// Rellénalo leyendo EN VIVO la página APG del patrón. Solo `import type`.
++// Solo `import type`.
+ import type { A11yContract } from '../../a11y/contract';
+ 
+ export default {
+diff -ru /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-A/templates/Component.css /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-C/templates/Component.css
+--- /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-A/templates/Component.css	2026-12-14 14:43:43
++++ /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-C/templates/Component.css	2026-12-14 14:43:59
+@@ -14,7 +14,7 @@
+ .<nombre>:hover { /* State=Hover */ }
+ .<nombre>:active { /* State=Pressed */ }
+ 
+-/* State=Focus: «Focus style» solo con teclado (2.4.7 · 2.4.11 · 1.4.11) */
++/* State=Focus */
+ .<nombre>:focus-visible {
+   outline: none;
+   box-shadow: var(--focus-style);

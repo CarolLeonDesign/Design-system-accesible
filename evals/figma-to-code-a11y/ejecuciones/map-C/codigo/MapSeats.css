@@ -1,0 +1,95 @@
+/*
+ * MapSeats: Figma «MapSeats» (Zone × State) y subcomponentes «_MapSeats / Prices», «Selected» y «Unavailable».
+ * Solo tokens (src/tokens/tokens.css). Las posiciones de las butacas son datos del plano (seatData.ts).
+ */
+.map-seats {
+  font-family: var(--font-family-roboto);
+  max-width: 100%;
+  color: var(--text-primary);
+}
+
+.map-seats__plane { display: block; max-width: 100%; height: auto; overflow: visible; }
+
+/* Referencia de escenario: Surface/Default, borde discontinuo Accent, Heading/S */
+.map-seats__stage-box {
+  fill: var(--surface-default);
+  stroke: var(--borders-and-dividers-accent);
+  stroke-width: var(--border-width-medium);
+  stroke-dasharray: var(--spacing-8);
+}
+.map-seats__stage-text {
+  fill: var(--text-primary);
+  font-size: var(--heading-s-fontsize);
+  font-weight: var(--heading-s-fontweight);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.map-seats__arrow { color: var(--icon-default); }
+
+/* Área interactiva de 24 × 24: el tamaño lo da el foreignObject de cada butaca */
+.map-seats__cell { overflow: visible; }
+.map-seats__button {
+  display: block;
+  width: var(--spacing-24);
+  height: var(--spacing-24);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  outline: none;
+}
+.map-seats__button[aria-disabled='true'] { cursor: not-allowed; }
+.map-seats__svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* ---------- Dibujo de la butaca (SeatShape) ---------- */
+.map-seats__hit { fill: transparent; }
+.map-seats__circle { fill: var(--seat-fill); }
+.map-seats__circle--low-vision { fill: var(--surface-default); stroke: var(--seat-fill); stroke-width: var(--border-width-medium); }
+.map-seats__letter {
+  fill: var(--text-inverse);
+  font-size: var(--text-xs-regular-fontsize);
+  font-weight: var(--text-xs-bold-fontweight);
+  text-anchor: middle;
+}
+.map-seats__check { fill: var(--icon-inverse); }
+.map-seats__pmr-outline { fill: none; stroke: var(--special-color-movilidad-reducida); stroke-width: var(--border-width-medium); }
+
+.map-seats__seat--rate-a { --seat-fill: var(--seat-bg-available-price-1); }
+.map-seats__seat--rate-b { --seat-fill: var(--seat-bg-available-price-2); }
+.map-seats__seat--rate-c { --seat-fill: var(--seat-bg-available-price-3); }
+.map-seats__seat--rate-d { --seat-fill: var(--seat-bg-available-price-4); }
+.map-seats__seat--selected { --seat-fill: var(--seat-bg-selected); }
+.map-seats__seat--unavailable { --seat-fill: var(--seat-bg-unavailable); }
+
+/* State=Hover: la butaca no cambia de color; cambia el cursor y aparece el tooltip */
+
+/* State=Focus: doble anillo (Focus ring outer + inner) sin desplazar a las vecinas */
+.map-seats__ring-outer,
+.map-seats__ring-inner { display: none; fill: none; stroke-width: var(--border-width-medium); }
+.map-seats__ring-outer { stroke: var(--interaction-focus-ring-outer); }
+.map-seats__ring-inner { stroke: var(--interaction-focus-ring-inner); }
+.map-seats__button:focus-visible .map-seats__ring-outer,
+.map-seats__button:focus-visible .map-seats__ring-inner { display: inline; }
+
+/* Tooltip: encima de la butaca (foreignObject anclado por abajo), sin tapar la butaca */
+.map-seats__tooltip-box { display: flex; align-items: flex-end; height: 100%; pointer-events: none; }
+.map-seats__tooltip-box > * { pointer-events: auto; }
+
+/* Región viva: visible para los lectores, no para la vista */
+.map-seats__live {
+  position: absolute;
+  width: var(--border-width-thin);
+  height: var(--border-width-thin);
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .map-seats__seat { forced-color-adjust: none; }
+  .map-seats__ring-outer { stroke: Highlight; }
+  .map-seats__ring-inner { stroke: Canvas; }
+  .map-seats__stage-box { stroke: CanvasText; }
+}

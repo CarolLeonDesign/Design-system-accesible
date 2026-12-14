@@ -1,0 +1,132 @@
+diff -ru /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-A/SKILL.md /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-B/SKILL.md
+--- /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-A/SKILL.md	2026-12-14 14:43:43
++++ /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-B/SKILL.md	2026-12-14 14:43:43
+@@ -12,8 +12,6 @@
+ 1. **Sin Figma no hay código.** Si el componente no existe en Figma, **para** y ofrece crearlo antes con `/figma-component`.
+ 2. **Sin contrato aprobado no hay código.** El contrato `<Nombre>.a11y.ts` se redacta y Carol lo aprueba (punto de control 1) antes de escribir el componente, sus estilos o sus historias.
+ 3. **La APG se lee en la web, nunca de memoria.** Descarga la página del patrón y, si tiene, la de su ejemplo (agente `web-fetch` o WebFetch). Cita la URL y la fecha en el contrato. Si la página no carga, dilo y para.
+-4. **HTML nativo primero** (*Read Me First* de la APG: «No ARIA is better than bad ARIA»). Si existe un elemento nativo (`button`, `a`, `input`, `select`, `details`, `dialog`, `fieldset`…), se usa y no se le añade ARIA redundante. Un `role` es una promesa: obliga a implementar todo su teclado.
+-5. **Todo el teclado del patrón.** Cada tecla obligatoria de *Keyboard Interaction* está implementada y tiene una historia con `play` que la prueba. Las opcionales se implementan o se justifican en `deviations`.
+ 6. **Ninguna desviación sin aprobación.** Cualquier diferencia con la APG (o entre la APG y la ficha de Figma) se pregunta a Carol y queda en `deviations` con `approvedBy` y fecha. No decidas tú.
+ 7. **Solo tokens y nombres de Figma** en código, historias y documentación (ver `AGENTS.md`).
+ 8. **Verde o no está hecho:** `npm run a11y:check`, los tests de Storybook (con axe como error), `npm run lint` y `npm run build`.
+@@ -32,7 +30,6 @@
+ ### 2. Patrón APG y contrato → ✋ punto de control 1 (bloqueante)
+ 1. Clasifica el componente con `references/apg-map.md` y elige el patrón (o «sin patrón»).
+ 2. Descarga la página del patrón y su ejemplo. Lee *Keyboard Interaction* y *WAI-ARIA Roles, States, and Properties* completas, notas incluidas.
+-3. Decide el elemento nativo (regla 4).
+ 4. Redacta `src/components/<Nombre>/<Nombre>.a11y.ts` según `references/a11y-contract.md`.
+ 5. Cruza el contrato con la ficha de Figma: lo que falte en un lado o se contradiga es un **conflicto**.
+ 6. Presenta a Carol, en tablas:
+@@ -47,12 +44,7 @@
+ ### 3. Componente
+ Sigue `templates/Component.tsx` y `templates/Component.css`:
+ - props con los nombres y valores de Figma; el estado nunca es prop (`:hover`, `:focus-visible`, `:active`, `disabled`);
+-- solo `var(--token)`; foco con `box-shadow: var(--focus-style)` y su fallback en `@media (forced-colors: active)`;
+-- animaciones dentro de `@media (prefers-reduced-motion: no-preference)`;
+-- área táctil ≥ 24 × 24 (2.5.8), 44 recomendado;
+-- nunca `tabindex` positivo; *roving tabindex* o `aria-activedescendant` según diga el patrón;
+-- la gestión de foco del contrato (`focus`), y aviso en DEV si falta el nombre accesible;
+-- los iconos decorativos con `aria-hidden` (el componente `Icon` ya lo hace).
++- solo `var(--token)`.
+ 
+ ### 4. Historias
+ Sigue `references/stories.md` y `templates/Component.stories.tsx`: una historia por cada valor de cada propiedad de Figma y por cada estado alcanzable, historias de teclado con `step()` por cada fila del contrato, nombre accesible y `On dark` si aplica.
+@@ -77,7 +69,7 @@
+ Pasos 1 y 2 sobre el código actual: descarga el patrón, compara código, historias y ficha con la APG y entrega una tabla de huecos (teclado, roles/estados, foco, historias y apartados que faltan). Corrige **solo** tras la aprobación de Carol y sigue con los pasos 3–7.
+ 
+ ## Referencias
+-- `references/apg-map.md`: tipo de componente → patrón APG, HTML nativo y principios de *Read Me First*.
++- `references/apg-map.md`: índice de patrones APG.
+ - `references/a11y-contract.md`: formato del contrato, cómo rellenarlo desde la APG y ejemplo.
+ - `references/stories.md`: historias obligatorias y cómo se prueba el teclado.
+ - `references/docs-page.md`: estructura y estilo de la ficha MDX.
+diff -ru /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-A/references/a11y-contract.md /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-B/references/a11y-contract.md
+--- /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-A/references/a11y-contract.md	2026-12-14 14:43:43
++++ /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-B/references/a11y-contract.md	2026-12-14 14:43:43
+@@ -13,26 +13,6 @@
+ export default { … } satisfies A11yContract;
+ ```
+ 
+-## De la página APG a cada campo
+-| Campo | Sale de | Cómo |
+-|-------|---------|------|
+-| `apg` | URL del patrón y de su ejemplo | `consultedOn` = fecha de hoy. Sin patrón: `pattern: null` + `reason` (+ `related` si tiene piezas interactivas). |
+-| `nativeElement` | *Read Me First* + `apg-map.md` | El elemento nativo usado, o por qué no hay. |
+-| `roles` | *WAI-ARIA Roles, States, and Properties* | Una fila por parte de la anatomía de Figma. Roles y atributos **obligatorios** («has», «is set to»). No pongas el rol si el elemento nativo ya lo da. |
+-| `states` | Misma sección | Cada atributo que cambia (`aria-selected`, `aria-expanded`, `aria-checked`, `aria-invalid`, `disabled`…) con su regla. |
+-| `keyboard` | *Keyboard Interaction*, **notas incluidas** | Una fila por tecla o grupo de teclas equivalentes. `optional: true` si la APG dice «optional». Cada fila apunta a la historia (`story`) que la prueba. Incluye siempre `Tab` (cómo se entra y se sale). |
+-| `focus` | *Keyboard Interaction* + notas | Dónde entra el foco, *roving tabindex* o `aria-activedescendant`, adónde va tras activar, si debe volver a un disparador. |
+-| `wcag` | `figma-component/references/writing-guide.md` + criterio propio | Criterios WCAG 2.2 que el componente debe cumplir y **cómo** (con relaciones de contraste reales si aplican). |
+-| `deviations` | Diferencias aprobadas | Teclas opcionales que no se implementan, diferencias con la ficha de Figma… Siempre con `approvedBy` y `date`. |
+-| `manualChecks` | Criterios de aceptación de la ficha | Lo que hay que comprobar a mano: anuncios de VoiceOver/NVDA, zoom 200 %, 320 px, alto contraste. Frases **comprobables**. |
+-
+-## Reglas
+-- No inventes teclas ni atributos que la página no pida. No omitas ninguno obligatorio.
+-- Una tecla opcional se implementa, o va a `deviations` con el motivo.
+-- Si la ficha de Figma dice algo distinto de la APG, es un conflicto: **pregunta**.
+-- Las teclas se escriben con los nombres de `KeyboardEvent.key` (`ArrowRight`, `Home`, `' '`). La ficha las traduce con `keyLabel`.
+-- Si un patrón tiene varias variantes (activación automática o manual en Tabs, radio dentro o fuera de un toolbar), dilo en `focus` y elige con Carol.
+-
+ ## Ejemplo: SmallTab (patrón Tabs)
+ ```ts
+ import type { A11yContract } from '../../a11y/contract';
+diff -ru /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-A/references/apg-map.md /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-B/references/apg-map.md
+--- /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-A/references/apg-map.md	2026-12-14 14:43:43
++++ /private/tmp/claude-501/s/374623652146/scratchpad/eval2/skill-B/references/apg-map.md	2026-12-14 14:43:43
+@@ -2,32 +2,8 @@
+ 
+ Índice de patrones: https://www.w3.org/WAI/ARIA/apg/patterns/ · *Read Me First*: https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/
+ 
+-Esta tabla sirve para **elegir** el patrón. El contenido (teclas, roles, estados) se toma **siempre de la página en vivo**: la APG cambia y algunos patrones están en revisión (p. ej. Tooltip está marcado como *work in progress*).
++Esta tabla sirve para elegir el patrón. El contenido se toma de la página en vivo.
+ 
+-## Principios de *Read Me First*
+-- **No ARIA is better than bad ARIA.** Una ARIA incorrecta engaña a quien usa tecnologías de apoyo. Primero HTML nativo.
+-- **Un rol es una promesa.** `role="button"` no da teclado ni foco: hay que programar todo lo que el patrón exige.
+-- **ARIA puede ocultar o reforzar semántica.** Cuidado con anular la semántica nativa sin querer (p. ej. un `role` en una `<table>` o en un `<ul>` que deja de ser lista).
+-- **Los ejemplos de la APG no son código de producción.** No llevan arreglos para fallos de navegadores o lectores; hay que probar con tecnologías de apoyo reales antes de publicar.
+-- **Móvil y táctil**: la APG no garantiza soporte táctil y algunas propiedades ARIA no funcionan en navegadores móviles. Prueba también con VoiceOver en iOS / TalkBack.
+-
+-## Utilidades del sistema
+-- `src/a11y/useRovingFocus.ts`: foco itinerante para grupos que se recorren con flechas (una sola parada de Tab, flechas, Inicio y Fin, sin dar la vuelta). Úsalo en vez de reescribirlo en cada componente o historia.
+-
+-## Primero, ¿hay HTML nativo?
+-| Necesidad | Usa | No uses |
+-|-----------|-----|---------|
+-| Acción en la misma pantalla | `<button type="button">` | `div role="button"` |
+-| Navegar a otra URL | `<a href>` | `button` con `onClick` que navega |
+-| Opción única en un formulario | `<fieldset>` + `<legend>` + `<input type="radio">` | `radiogroup` hecho a mano, salvo que el diseño lo impida |
+-| Casilla | `<input type="checkbox">` | `role="checkbox"` |
+-| Mostrar/ocultar | `<button aria-expanded>` o `<details><summary>` | — |
+-| Ventana modal | `<dialog>` con `showModal()` | `div role="dialog"` sin trampa de foco |
+-| Campo de texto | `<label>` + `<input>` | placeholder como etiqueta |
+-| Lista desplegable sencilla | `<select>` | combobox propio sin necesidad |
+-
+-Si el nativo no cubre el diseño de Figma, anótalo en `nativeElement` y explica por qué.
+-
+ ## Patrones APG
+ | Patrón | URL (`https://www.w3.org/WAI/ARIA/apg/patterns/` +) | Se usa para |
+ |--------|------|-------------|
+@@ -61,20 +37,4 @@
+ | Window Splitter | `windowsplitter/` | Divisores redimensionables |
+ 
+ ## Sin patrón APG
+-Algunos componentes no son widgets (tarjetas, avisos de tiempo, iconos, leyendas). Entonces `apg.pattern` es `null`, `apg.reason` explica por qué y el contrato se apoya en WCAG y en los patrones de las piezas interactivas que contenga (un Ticket con un botón «Eliminar» sigue el patrón *Button* para ese botón). Regiones vivas: `role="status"` (educado) o `role="alert"` (urgente), criterio 4.1.3.
+-
+-## Componentes de Teatro Lara (punto de partida, a confirmar en la web)
+-| Componente | Patrón probable | Notas |
+-|-----------|-----------------|-------|
+-| Button | Button (nativo `<button>`) | Enlace `<a>` si navega; `aria-pressed` solo si es conmutable |
+-| SmallTab | Tabs | Activación automática; panel con `tabindex="0"` si no tiene contenido enfocable |
+-| TicketSelector | Button (`aria-pressed`) | Decidido: botones conmutables en una lista, una parada de Tab por zona |
+-| DateHourSelector | Button (`aria-pressed`) + foco de Toolbar | Decidido: botones conmutables en `role="group"`; el calendario se recorre con flechas, Inicio y Fin (`useRovingFocus`) |
+-| Notification | Alert | `role="alert"` para errores, `role="status"` para el resto; no roba el foco |
+-| Tooltip | Tooltip | Escape lo cierra; el disparador lo referencia con `aria-describedby` |
+-| NavBar | Landmarks + Disclosure | `header`, `nav` con nombre, `aria-current="page"` |
+-| MapSeats · MapZones | Grid, o alternativa en lista | Teclado completo (2.1.1) y alternativa textual (1.1.1) |
+-| TimerAdvice | Sin patrón | WCAG 2.2.1 (tiempo ajustable), `role="timer"`/`status`, anuncios solo en hitos |
+-| TextField | Sin patrón (nativo) | `<label>`, `aria-describedby`, `aria-invalid`, `autocomplete` |
+-| Ticket · Availability · SeatsTypes | Sin patrón | Estructura (listas, encabezados) + Button para las acciones |
+-| Icon | Sin patrón | Decorativo `aria-hidden="true"` o informativo `role="img"` + nombre |
++Si el componente no es un widget, `apg.pattern` es `null` y `apg.reason` explica por qué.

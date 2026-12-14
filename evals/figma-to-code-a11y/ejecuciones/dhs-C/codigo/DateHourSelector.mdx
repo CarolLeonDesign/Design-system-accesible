@@ -1,0 +1,194 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './DateHourSelector.stories';
+import contract from './DateHourSelector.a11y';
+import { TokenTable, DocTable, Anatomy, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
+import { A11yNote } from '../../docs/blocks/blocks';
+import { DateHourSelector } from './DateHourSelector';
+
+<Meta of={Stories} />
+
+# DateHourSelector
+
+El componente DateHourSelector es una tarjeta seleccionable para elegir el día o la hora de una función, con el precio mínimo y, opcionalmente, un indicador de disponibilidad.
+
+Se usa en la pantalla «Selecciona fecha y hora» agrupado en filas. Incluye el subcomponente Availability, que marca con forma y color las funciones con poca o moderada disponibilidad.
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## Anatomía
+
+Cada instancia del componente consta de los siguientes elementos estructurales:
+
+<Anatomy
+  parts={[
+    <><strong>Contenedor:</strong> superficie blanca con radio LG; el borde (1px gris / 2px rojo) indica si está seleccionado.</>,
+    <><strong>Indicador de disponibilidad (Availability):</strong> subcomponente opcional de 10px en la esquina superior izquierda: círculo (poca) o triángulo (moderada).</>,
+    <><strong>Fecha u hora:</strong> día del mes o franja horaria (Text / S / Bold). Propiedad de texto «Date or hour» (<code>dateOrHour</code>).</>,
+    <><strong>Precio desde:</strong> «Desde» + importe mínimo + «€» (Disclaimer / Regular). Propiedad de texto «Price» (<code>price</code>).</>,
+  ]}
+>
+  <DateHourSelector dateOrHour="23" price="15,00" availabilityShape="Yes" availabilityType="Low" />
+</Anatomy>
+
+**Subcomponente Availability:**
+
+- Type = Low: círculo en Status / Error / Dark → poca disponibilidad.
+- Type = Moderate: triángulo en Status / Warning / Dark → disponibilidad moderada. Con borde blanco para asegurar el contraste en todos los estados.
+
+La forma, y no solo el color, diferencia los dos niveles.
+
+## Variantes y estados
+
+Combina selección (Selected), estado de interacción (State) y la presencia del indicador (Availability shape).
+
+### Selected
+
+**Uso:** `No` son las funciones disponibles (borde Interactive de 1px). `Yes` es la función elegida (borde Accent de 2px); solo una por grupo.
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Selected} />
+
+### Availability shape
+
+**Uso:** `No` es disponibilidad normal. `Yes` muestra el subcomponente Availability (Low o Moderate) y va acompañada de una leyenda visible en la pantalla.
+
+<Canvas of={Stories.AvailabilityLow} />
+<Canvas of={Stories.AvailabilityModerate} />
+
+### Fecha u hora
+
+**Uso:** el mismo componente sirve para el día («23») y para la hora («18:00»).
+
+<Canvas of={Stories.Hora} />
+
+### Estados de interacción
+
+Default · Hover · Focus · Active (Active no aplica con Selected = No). Hover: borde de 2px (Hover si está seleccionado). Focus: doble anillo, ver [especificaciones de foco](?path=/docs/fundamentos-foco--docs). Active: fondo Accent 2, solo con Selected = Yes.
+
+<Canvas of={Stories.Hover} />
+<Canvas of={Stories.HoverSelected} />
+<Canvas of={Stories.Pressed} />
+<Canvas of={Stories.Focus} />
+
+### Grupo
+
+**Uso:** las tarjetas se ordenan cronológicamente en filas, con un título que dé contexto y la leyenda de disponibilidad encima.
+
+<Canvas of={Stories.Grupo} />
+
+## Espaciado y dimensiones
+
+Tarjeta de tamaño fijo (116 × 60px) que se repite en filas con separación constante.
+
+<DocTable
+  caption="Medidas de DateHourSelector"
+  columns={['Elemento', 'Valor', 'Token']}
+  rows={[
+    ['Tamaño', '116 × 60px', <code>calc(--spacing-112 + --spacing-4) × calc(--spacing-56 + --spacing-4)</code>],
+    ['Padding', '8px (4px inferior)', <code>--spacing-8 · --spacing-4</code>],
+    ['Gap fecha – precio', '4px', <code>--spacing-4</code>],
+    ['Gap «Desde» – importe – «€»', '4px', <code>--spacing-4</code>],
+    ['Radio de borde', '8px', <code>--border-radius-lg</code>],
+    ['Borde', '1px / 2px (seleccionado y hover)', <code>--border-width-thin · --border-width-medium</code>],
+    ['Indicador Availability', '10 × 10px', <code>calc(--spacing-8 + --spacing-2)</code>],
+    ['Tipografía', '16/24 bold · 12/16', 'Text / S / Bold · Disclaimer / Regular'],
+  ]}
+/>
+
+## Tokens y propiedades
+
+<TokenTable
+  caption="Tokens por variante y estado"
+  columns={['Variante · Estado', 'Background', 'Border', 'Texto / Forma']}
+  rows={[
+    ['No · Default', 'Surface/Default', 'Borders and dividers/Interactive', 'Text/Primary'],
+    ['No · Hover (2px)', 'Surface/Default', 'Borders and dividers/Interactive', 'Text/Primary'],
+    ['Yes · Default', 'Surface/Default', 'Borders and dividers/Accent', 'Text/Primary'],
+    ['Yes · Hover', 'Surface/Default', 'Interaction/General interaction/Hover', 'Text/Primary'],
+    ['Yes · Active', 'Surface/Accent 2', 'Borders and dividers/Accent', 'Text/Primary'],
+    ['Focus', 'Focus style', '—', 'Text/Primary'],
+    ['Availability · Low', '—', '—', 'Status/Error/Dark'],
+    ['Availability · Moderate', '—', 'Borders and dividers/Inverse', 'Status/Warning/Dark'],
+  ]}
+/>
+
+### Propiedades del componente en Figma
+
+<DocTable
+  caption="Propiedades de Figma y props de código"
+  columns={['Propiedad', 'Tipo', 'Valores', 'Uso', 'En código']}
+  rows={[
+    ['Date or hour', 'Texto', '«00»', 'Día del mes u hora.', <code>dateOrHour</code>],
+    ['Price', 'Texto', '«00,00»', 'Precio mínimo de la función.', <code>price</code>],
+    ['Selected', 'Variante', 'Yes · No', 'Función elegida.', <code>selected</code>],
+    ['State', 'Variante', 'Default · Hover · Focus · Active', 'Estado de interacción; Active solo seleccionado.', <><code>:hover</code> · <code>:focus-visible</code> · <code>:active</code></>],
+    ['Availability shape', 'Variante', 'Yes · No', 'Muestra el indicador de disponibilidad.', <code>availabilityShape</code>],
+    ['Type (Availability)', 'Variante', 'Low · Moderate', 'Forma y nivel de disponibilidad.', <code>availabilityType</code>],
+  ]}
+/>
+
+## Guías de accesibilidad
+
+<A11yContractDoc contract={contract} />
+
+Prueba el teclado en el ejemplo: pulsa Tab para entrar, muévete con las flechas y selecciona con Intro o Espacio.
+
+<Canvas of={Stories.Teclado} />
+
+**Nombre accesible completo (4.1.2):**
+
+- «23» no basta. Para un día, pasa `aria-label` con la fecha completa, empezando por el texto visible (2.5.3): «23 Desde 15,00 €, viernes 23 de octubre de 2026, poca disponibilidad». Sin `aria-label`, el nombre es el texto visible: «18:00 Desde 18,00 €». Un `aria-label` debe contener el texto visible (2.5.3).
+
+<Canvas of={Stories.NombreCompleto} />
+
+**Disponibilidad sin depender del color (1.4.1 · 1.4.11):**
+
+- Círculo = poca disponibilidad, triángulo = disponibilidad moderada, con leyenda visible y texto en el nombre accesible. La forma lleva `aria-hidden="true"`.
+- Contraste de la forma sobre blanco: Status / Error / Dark ≈ 6,9:1; Status / Warning / Dark ≈ 3:1 (en el límite: no lo aclares).
+
+**Selección, foco y tamaño (2.4.7 · 2.5.8):**
+
+- Seleccionado: borde de 2px en lugar de 1px (cambia grosor, no solo color).
+- Doble anillo de foco y área de 116 × 60px, por encima de 24 × 24px.
+
+<A11yNote title="Pendiente de decidir en Figma">
+  El `aria-label` de ejemplo de la ficha («Viernes 23 de octubre de 2026, desde 15 €…») no contiene el texto visible «23 Desde 15,00 €» y axe lo marca (2.5.3); por eso el ejemplo del código lo incluye al principio. Además, la ficha de Figma pide a la vez un `radiogroup`, `aria-pressed` y un calendario con días sin función («31 de octubre, sin función», `aria-disabled`). El código implementa botones con `aria-pressed` en un `role="group"` (desviación aprobada, ver arriba). El estado de un día sin función no existe como variante en Figma, así que el código no lo incluye.
+</A11yNote>
+
+## Do's y Don'ts
+
+<DosAndDonts
+  intro={{ do: 'Guía de recomendaciones para el uso del componente DateHourSelector:', dont: 'Evita estos errores comunes cuando usas el componente DateHourSelector:' }}
+  dos={[
+    { text: <><strong>Leyenda visible:</strong> cuando uses el indicador de disponibilidad, muestra la leyenda con forma y texto encima del calendario.</>, example: <DateHourSelector dateOrHour="19:30" price="18,00" availabilityShape="Yes" availabilityType="Low" /> },
+    { text: <><strong>Agrupa por mes o por día:</strong> ordena las tarjetas cronológicamente en filas, con un título que dé contexto (mes para fecha y día de la semana para hora).</>, example: <DateHourSelector dateOrHour="18:00" price="18,00" selected="Yes" /> },
+  ]}
+  donts={[
+    { text: <><strong>No mostrar disponibilidad sin leyenda:</strong> sin explicación, las formas de color no comunican nada y el lector no recibe la información.</>, example: <DateHourSelector dateOrHour="19:30" price="18,00" availabilityShape="Yes" availabilityType="Moderate" /> },
+    { text: <><strong>No omitir el precio:</strong> el precio «desde» ayuda a comparar funciones antes de seleccionar.</>, example: <DateHourSelector dateOrHour="21:00" price="22,00" /> },
+  ]}
+/>
+
+## 📋 Criterios de aceptación (QA)
+
+<Acceptance
+  groups={[
+    { title: 'Estructura y variantes', items: [
+      ['Renderizado', 'Cada tarjeta muestra fecha u hora y precio «Desde»; con Availability shape = Yes aparece la forma correcta (círculo o triángulo).'],
+      ['Selección única', 'Solo una tarjeta del grupo tiene Selected = Yes; al elegir otra, la anterior se deselecciona.'],
+    ] },
+    { title: 'Teclado', items: [
+      ['Navegación', 'Tab entra al grupo en la tarjeta seleccionada; las flechas recorren las funciones; Espacio o Intro selecciona.'],
+    ] },
+    { title: 'Lectores de pantalla', items: [
+      ['Nombre completo', 'Se anuncia fecha completa (día de la semana, día y mes) u hora, precio desde, disponibilidad y estado.'],
+      ['Formas ocultas', 'El subcomponente Availability no se anuncia por separado.'],
+      ...contract.manualChecks.map((c, i) => [`Comprobación ${i + 1}`, c]),
+    ] },
+    { title: 'Contraste y reflujo', items: [
+      ['Indicadores', 'Las formas de Availability alcanzan al menos 3:1 sobre blanco.'],
+      ['Zoom al 200 % y 320 px', 'Las tarjetas pasan a varias filas sin solaparse y el texto no se corta.'],
+    ] },
+  ]}
+/>
