@@ -96,7 +96,19 @@ function resolveVar(v, seen = new Set()) {
     const target = byName.get(val.alias);
     if (!target) throw new Error(`Alias roto: ${v.name} → ${val.alias}`);
     const t = resolveVar(target, seen);
-    return { css: `var(${cssVarName(target.collection, target.name)})`, resolved: t.resolved, alias: target.name };
+    const targetVar = `var(${cssVarName(target.collection, target.name)})`;
+    if (typeof val.opacity === 'number' && val.opacity < 100) {
+      // Alias con opacidad (Figma: variable de color "al X %"): se mantiene el token de origen.
+      const m = /^#([0-9A-F]{6})$/i.exec(t.resolved);
+      if (!m) throw new Error(`Opacidad sobre un color no hexadecimal en ${v.name}: ${t.resolved}`);
+      const rgb = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)).join(', ');
+      return {
+        css: `color-mix(in srgb, ${targetVar} ${val.opacity}%, transparent)`,
+        resolved: `rgba(${rgb}, ${+(val.opacity / 100).toFixed(3)})`,
+        alias: target.name,
+      };
+    }
+    return { css: targetVar, resolved: t.resolved, alias: target.name };
   }
   if (val && typeof val === 'object' && 'opacity' in val && val.color) {
     // Color con opacidad aplicada sobre un alias (Figma: "color al X %").

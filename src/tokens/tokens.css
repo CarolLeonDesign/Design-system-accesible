@@ -1,6 +1,6 @@
 /*
  * ARCHIVO GENERADO: no lo edites a mano.
- * Origen: Figma "Proyecto - Curso weAAAre" (exportado 2026-12-09T11:21:16.418Z).
+ * Origen: Figma "Proyecto - Curso weAAAre" (exportado 2026-12-14T13:16:55.759Z).
  * Para actualizarlo: vuelve a exportar tokens/figma-variables.json y ejecuta `npm run tokens`.
  */
 :root {
@@ -111,6 +111,7 @@
   --status-success-text-accent: var(--status-success-dark);
   --status-info-text-accent: var(--status-info-dark);
   --borders-and-dividers-interactive: var(--grey-400);
+  --surface-overlay: color-mix(in srgb, var(--neutral-black) 50%, transparent);
 
   /* Texto primitivos */
   --font-family-roboto: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;

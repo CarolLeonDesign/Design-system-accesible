@@ -296,12 +296,18 @@ const _setChipText = async (chip, text) => {
   const t = chip.findAll(n => n.type === 'TEXT' && n.visible).pop();
   if (t && t.characters !== text) t.characters = text;
 };
+// El chip Variable sample trae un "#" delante del nombre (propiedad booleana "#"): los tokens van sin él.
+const _hideHash = (chip) => {
+  const hp = Object.keys(chip.componentProperties).find(p => p.startsWith('#'));
+  if (hp) chip.setProperties({ [hp]: false });
+};
 // Chip de token / atributo. sample = nombre de variable de color para la muestra.
 H.chip = async (parent, text, sample) => {
   const { chip } = await H.docsSets();
   const v = chip.children.find(c => c.variantProperties.Type === (sample ? 'Variable sample' : 'Text'));
   const i = v.createInstance();
   if (parent) parent.appendChild(i);
+  if (sample) _hideHash(i);
   await _setChipText(i, text);
   if (sample) { const sw = i.findOne(n => n.type === 'RECTANGLE'); if (sw) H.fill(sw, sample); }
   return i;
@@ -316,9 +322,12 @@ H.cell = async (parent, type, value, w) => {
   else if (type === 'Default') i.setProperties({ [_prop(i, 'Edit Text')]: value });
   else if (type === 'Type') {
     const chip = i.findOne(n => n.type === 'INSTANCE');
+    const isColor = !!(H._vars[value] && H._vars[value].resolvedType === 'COLOR');
+    // Los tokens de color llevan siempre su muestra: el chip pasa a Type=Variable sample.
+    if (isColor) { chip.setProperties({ Type: 'Variable sample' }); _hideHash(chip); }
     await _setChipText(chip, value);
     const sw = chip.findOne(n => n.type === 'RECTANGLE');
-    if (sw && H._vars[value] && H._vars[value].resolvedType === 'COLOR') H.fill(sw, value);
+    if (sw && isColor) H.fill(sw, value);
   }
   if (w) { i.layoutSizingHorizontal = 'FIXED'; i.resize(w, i.height); }
   return i;
@@ -336,8 +345,22 @@ H.table = async (parent, headers, rows, widths) => {
       if (c && typeof c === 'object' && c.token) await H.cell(row, 'Type', c.token, W[i]);
       else await H.cell(row, 'Default', c === undefined || c === null || c === '' ? '—' : String(c), W[i]);
     }
+    // Todas las celdas de la fila igualan su alto con la más alta: así los bordes verticales no se cortan
+    // cuando un texto ocupa dos líneas.
+    for (const c of row.children) c.layoutSizingVertical = 'FILL';
   }
+  H.closeTable(tb);
   return tb;
+};
+// Las celdas solo traen borde superior e izquierdo: se cierra la tabla con el borde derecho de la última
+// columna y el inferior de la última fila (grosor Border width/thin).
+H.closeTable = (tb) => {
+  const w = H.v('Border width/thin');
+  const set = (c, side) => { try { c.setBoundVariable(side, w); } catch (e) { c[side] = 1; } };
+  tb.children.forEach((r, ri) => r.children.forEach((c, ci) => {
+    if (ci === r.children.length - 1) set(c, 'strokeRightWeight');
+    if (ri === tb.children.length - 1) set(c, 'strokeBottomWeight');
+  }));
 };
 
 // ---- Anatomía ------------------------------------------------------------------
