@@ -1,7 +1,8 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as ButtonStories from './Button.stories';
+import contract from './Button.a11y';
 import { Button } from './Button';
-import { TokenTable, DocTable, Example, Anatomy, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+import { TokenTable, DocTable, Example, Anatomy, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
 import { A11yNote } from '../../docs/blocks/blocks';
 
 <Meta of={ButtonStories} />
@@ -100,6 +101,12 @@ El estado no es una propiedad en código: lo da el navegador con `:hover`, `:foc
 <Canvas of={ButtonStories.Focus} />
 <Canvas of={ButtonStories.Disable} />
 
+Y sobre superficie oscura (`background="On dark"`):
+
+<Canvas of={ButtonStories.PressedOnDark} />
+<Canvas of={ButtonStories.FocusOnDark} />
+<Canvas of={ButtonStories.DisableOnDark} />
+
 ### Primario
 
 <TokenTable
@@ -172,6 +179,12 @@ En **Focused**, «Focus style» es el efecto de foco general: ver [Fundamentos /
 
 ## Guías de accesibilidad
 
+<A11yContractDoc contract={contract} />
+
+<Canvas of={ButtonStories.Teclado} />
+
+### Uso
+
 - **Semántica HTML:** utilizar siempre la etiqueta nativa `<button>` para acciones en la misma pantalla y `<a>` (con aspecto de botón) únicamente cuando navegue a una URL distinta o a un enlace externo.
 - **Nombre accesible:** se respetará siempre el texto que lleve el botón y, si no lleva (botón solo icono), se le dará mediante `aria-label`.
 - **Icono:** si lleva, se marcará como decorativo (`aria-hidden="true"`; el componente lo hace solo).
@@ -185,14 +198,14 @@ En **Focused**, «Focus style» es el efecto de foco general: ver [Fundamentos /
 <DosAndDonts
   intro={{ do: 'Guía de recomendaciones para el uso del componente Button:', dont: 'Evita estos errores comunes cuando usas el componente Button:' }}
   dos={[
-    { text: <>Usa el botón Primario para la acción principal de la página o del flujo. Ejemplo: «Seleccionar butacas», «Ir al pago».</>, example: <Button>Ir al pago</Button> },
+    { text: <>Usa el botón Primario para la acción principal de la página o del flujo. Ejemplo: «Seleccionar butacas», «Ir al pago».</>, example: <><Button>Seleccionar butacas</Button><Button>Ir al pago</Button></> },
     { text: <>Mantén el texto corto y claro y que indique una acción. Ejemplo: utiliza «Guardar» en lugar de «Pulsa para guardar tus datos».</>, example: <Button variant="Secondary">Guardar</Button> },
     { text: <>Utiliza iconos que se entiendan fácilmente. Ejemplo: el icono «papelera» significa que va a eliminar algo.</>, example: <Button type="Icon + text" icon="Delete">Eliminar</Button> },
   ]}
   donts={[
-    { text: 'No coloques más de un botón Primario dentro de un mismo grupo de acciones. Esto crea confusión sobre cuál es la acción principal.', example: <><Button>Guardar</Button><Button>Continuar</Button></> },
-    { text: 'No uses textos largos, ni a dos líneas.', example: <Button variant="Secondary">Pulsa para guardar tus datos</Button> },
-    { text: 'No uses Ghost para acciones críticas o destructivas. Esto puede confundir a la persona usuaria.', example: <Button variant="Ghost" type="Icon + text" icon="Delete">Eliminar compra</Button> },
+    { text: 'No coloques más de un botón Primario dentro de un mismo grupo de acciones. Esto crea confusión sobre cuál es la acción principal.', example: <><Button>Enviar formulario</Button><Button>Comprar ahora</Button><Button variant="Secondary">Siguiente</Button></> },
+    { text: 'No uses textos largos, ni a dos líneas.', example: <Button>Haz clic aquí para completar el proceso de registro</Button> },
+    { text: 'No uses Ghost para acciones críticas o destructivas. Esto puede confundir a la persona usuaria.', example: <Button variant="Ghost">Guardar</Button> },
   ]}
 />
 
@@ -210,18 +223,18 @@ Cuando varios botones aparecen agrupados en una misma sección, barra de herrami
 - **Coherencia de tamaño:** todos los botones que formen parte de un mismo grupo horizontal o vertical deben compartir exactamente el mismo tamaño (L, M o S).
 
 <Example column>
-  <div role="group" aria-label="Guardar cambios" style={{ display: 'flex', gap: 'var(--spacing-16)' }}>
-    <Button>Guardar cambios</Button>
-    <Button variant="Secondary">Cancelar</Button>
+  <div role="group" aria-label="Primario y Secundario" style={{ display: 'flex', gap: 'var(--spacing-16)' }}>
+    <Button>Primario</Button>
+    <Button variant="Secondary">Secundario</Button>
   </div>
-  <div role="group" aria-label="Preferencias" style={{ display: 'flex', gap: 'var(--spacing-16)' }}>
-    <Button>Aceptar</Button>
-    <Button variant="Secondary">Cancelar</Button>
-    <Button variant="Ghost">Personalizar</Button>
+  <div role="group" aria-label="Primario, Secundario y Ghost" style={{ display: 'flex', gap: 'var(--spacing-16)' }}>
+    <Button>Primario</Button>
+    <Button variant="Secondary">Secundario</Button>
+    <Button variant="Ghost">Ghost</Button>
   </div>
-  <div role="group" aria-label="Exportar" style={{ display: 'flex', gap: 'var(--spacing-16)' }}>
-    <Button variant="Secondary">Exportar CSV</Button>
-    <Button variant="Secondary">Exportar PDF</Button>
+  <div role="group" aria-label="Dos Secundarios" style={{ display: 'flex', gap: 'var(--spacing-16)' }}>
+    <Button variant="Secondary">Secundario</Button>
+    <Button variant="Secondary">Secundario</Button>
   </div>
 </Example>
 
@@ -238,9 +251,9 @@ Cuando varios botones aparecen agrupados en una misma sección, barra de herrami
     <Button>Aceptar</Button>
   </div>
   <div role="group" aria-label="Acciones del formulario" style={{ display: 'flex', gap: 'var(--spacing-16)' }}>
-    <Button>Aceptar</Button>
-    <Button variant="Secondary">Cancelar</Button>
-    <Button variant="Ghost">Personalizar</Button>
+    <Button>Guardar cambios</Button>
+    <Button variant="Secondary">Guardar borrador</Button>
+    <Button variant="Ghost">Cancelar</Button>
   </div>
   <div role="group" aria-label="Acciones del plano" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-8)', alignItems: 'flex-start' }}>
     <Button variant="Secondary" size="M" type="Icon" icon="Add" aria-label="Ampliar plano" />

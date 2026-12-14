@@ -11,6 +11,7 @@ export { Icon } from './components/Icon/Icon';
 export type { IconProps, IconName } from './components/Icon/Icon';
 export { iconNames } from './components/Icon/icons';
 export { tokens, textStyles, effectStyles } from './tokens/tokens';
+export { useRovingFocus } from './a11y/useRovingFocus';
 export type { Token, TextStyle, EffectStyle } from './tokens/tokens';
 
 export { Availability, AvailabilityLegend } from './components/Availability/Availability';

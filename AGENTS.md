@@ -9,6 +9,7 @@ Archivo de Figma: [Proyecto - Curso weAAAre · Foundations & Components](https:/
 - Solo se usan tokens: nada de valores en crudo ni medidas escritas a mano.
 - Si el código y Figma no coinciden, pregunta antes de cambiar nada.
 - Para crear un componente nuevo en Figma (component set + ficha "Documentation <Nombre>"), usa la skill `/figma-component`.
+- Para crear, cambiar o auditar un componente en código (React + Storybook), usa la skill `/figma-to-code`. Antes de escribir el componente, su patrón de la [ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/) se consulta en la web y su contrato de accesibilidad (`<Nombre>.a11y.ts`: teclado, roles, estados y WCAG) se aprueba. Sin contrato aprobado no se escribe el componente, y `npm run a11y:check` tiene que pasar. Lo comprueban el hook `pre-commit` (oxlint + `a11y:check`, se instala con `npm install`) y la GitHub Action de cada pull request (además, build y tests de Storybook con axe). No te saltes el hook.
 
 ### Cómo se traducen los nombres de Figma
 
@@ -26,6 +27,17 @@ Archivo de Figma: [Proyecto - Curso weAAAre · Foundations & Components](https:/
 - `tokens/figma-variables.json` es una exportación de las variables y estilos de Figma. No se edita a mano: se vuelve a exportar desde Figma.
 - `src/tokens/tokens.css` y `src/tokens/tokens.ts` se generan con `npm run tokens`. No se editan a mano.
 - Los valores en crudo (hex, px, rgba…) solo existen en esos archivos generados. Componentes, estilos y documentación usan `var(--token)`.
+
+### Comprobación automática de tokens
+
+Esta regla no depende de que alguien la lea: `npm run lint:tokens` (`scripts/check-tokens.mjs` + `stylelint.config.mjs`) falla si encuentra un color o una medida escritos a mano en CSS o en los `style={{…}}` de TSX y MDX. Se ejecuta:
+
+- **Después de cada edición de Claude Code** (hook en `.claude/settings.json`): si hay un valor a mano, el agente recibe el error y tiene que corregirlo.
+- **En cada commit** (pre-commit con `simple-git-hooks` + `lint-staged`), para cualquier agente o persona.
+- **En cada pull request** (GitHub Action «Accesibilidad y calidad», dentro de `npm run lint`).
+- **En el build de Vercel**: nada con valores a mano llega a publicarse.
+
+No hay excepciones: los comentarios `stylelint-disable` se ignoran. Se permiten solo palabras clave que no son ni color ni medida (`0`, `auto`, `none`, `transparent`, `currentColor`, `inherit`, `100%`…), los colores del sistema en `@media (forced-colors: active)` y los `px` de los puntos de corte en `@media`. Los valores de las props de Figma (`<Icon size="16px">`) no son estilos y no cuentan. Si falta el token que necesitas, no inventes un valor: pregunta, porque el token se crea en Figma.
 
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->

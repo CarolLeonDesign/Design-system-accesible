@@ -7,7 +7,8 @@
   color: var(--text-primary);
 }
 
-.ds-doc p { margin: 0 0 var(--spacing-8); }
+/* Solo los párrafos de la documentación: los de los componentes de ejemplo conservan su propio margen */
+.ds-doc p:where(:not([class], .ds-doc__example *), [class^='ds-doc']) { margin: 0 0 var(--spacing-8); }
 
 .ds-doc__figma { display: block; font-weight: var(--font-weight-bold); }
 
@@ -32,7 +33,7 @@
   text-align: start;
 }
 .ds-doc__table caption {
-  margin-block-end: var(--spacing-8);
+  margin-block-end: var(--spacing-16);
   text-align: start;
   font-size: var(--text-s-bold-fontsize);
   line-height: var(--text-s-bold-lineheight);
@@ -40,7 +41,7 @@
 }
 .ds-doc__table th,
 .ds-doc__table td {
-  padding: var(--spacing-8) var(--spacing-12);
+  padding: var(--spacing-16) var(--spacing-12);
   border-block-end: var(--border-width-thin) solid var(--borders-and-dividers-default);
   text-align: start;
   vertical-align: middle;
@@ -51,7 +52,7 @@
 }
 .ds-doc__table tbody th { font-weight: var(--font-weight-regular); }
 .ds-doc__table td > * + *,
-.ds-doc__table th > * + * { margin-block-start: var(--spacing-2); }
+.ds-doc__table th > * + * { margin-block-start: var(--spacing-4); }
 .ds-doc__table td > .ds-doc__code,
 .ds-doc__table th > .ds-doc__code { display: table; }
 

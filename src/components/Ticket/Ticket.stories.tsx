@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import preview from '../../../.storybook/preview';
+import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { Ticket, type TicketProps } from './Ticket';
 import { formatPrice } from '../../utils/format';
@@ -13,7 +14,7 @@ const meta = preview.meta({
       <Ticket {...args} />
     </ul>
   ),
-  args: { zone: 'Patio de butacas', rate: 'A', row: 10, seat: 21, seatType: 'Estándar', price: 15, onDelete: fn() },
+  args: { zone: 'Patio de butacas', rate: 'A', row: 10, seat: 21, seatType: 'Estándar', price: 28, onDelete: fn() },
 });
 
 /** Entrada estándar con tarifa A. */
@@ -31,10 +32,10 @@ export const Estandar = meta.story({
 export const Tarifas = meta.story({
   render: (args) => (
     <ul className="ticket-stories__list" aria-label="Entradas seleccionadas">
-      <Ticket {...args} rate="A" seat={21} price={15} />
+      <Ticket {...args} rate="A" seat={21} price={28} />
       <Ticket {...args} rate="B" seat={22} price={18} />
       <Ticket {...args} rate="C" zone="Entresuelo" row={2} seat={12} price={26} />
-      <Ticket {...args} rate="D" zone="Entresuelo" row={1} seat={12} price={28} />
+      <Ticket {...args} rate="D" zone="Palco Entresuelo" row={2} seat={7} price={15} />
     </ul>
   ),
 });
@@ -42,7 +43,7 @@ export const Tarifas = meta.story({
 /** Butaca de movilidad reducida (PMR): el texto sustituye a «Estándar». */
 export const MovilidadReducida = meta.story({
   name: 'Movilidad reducida',
-  args: { zone: 'Entresuelo', rate: 'D', row: 7, seat: 21, seatType: 'Movilidad reducida', price: 28 },
+  args: { seatType: 'Movilidad reducida' },
 });
 
 /** Estados del botón eliminar (Button / Ghost · M): hover. */
@@ -93,12 +94,11 @@ function TicketList() {
 
 /** Lista con eliminación: el foco pasa al siguiente ticket y se anuncia el nuevo total en `role="status"`. */
 export const ListaInteractiva = meta.story({
-  parameters: { keepFocus: true },
   name: 'Lista interactiva',
   render: () => <TicketList />,
-  play: async ({ canvas, userEvent }) => {
+  play: soloEnTests(async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Eliminar entrada: Patio de butacas, fila 10, asiento 21' }));
     await expect(canvas.getByRole('status')).toHaveTextContent('Entrada eliminada. Total: 28,00');
     await expect(canvas.getAllByRole('listitem')).toHaveLength(1);
-  },
+  }),
 });

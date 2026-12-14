@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { useEffect, useRef, useState } from 'react';
 import { MapSeats } from './MapSeats';
@@ -45,49 +46,47 @@ export const Zona3Agotada = meta.story({ name: 'Zone 3 · SoldOut', args: { zone
  */
 export const Zona3Teclado = meta.story({
   name: 'Zone 3 · Teclado',
-  parameters: { keepFocus: true },
   args: { zone: '3', state: 'Default' },
-  play: async ({ canvas, userEvent }) => {
+  play: soloEnTests(async ({ canvas, userEvent }) => {
     const seat = (name: RegExp) => canvas.getByRole('button', { name });
     await userEvent.tab();
     // Entra por la primera butaca de la fila 1: C de baja visibilidad
-    await expect(seat(/Fila 3, Asiento 1, Tarifa C, Baja visibilidad/)).toHaveFocus();
+    await expect(seat(/Fila 1, Asiento 28, Tarifa C, Baja visibilidad/)).toHaveFocus();
     await userEvent.keyboard('{ArrowRight}{ArrowRight}');
-    await expect(seat(/Fila 3, Asiento 3, Tarifa C, 26/)).toHaveFocus();
+    await expect(seat(/Fila 1, Asiento 24, Tarifa C, 26/)).toHaveFocus();
     await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}');
     // Tras las C de la izquierda siguen las D
-    await expect(seat(/Fila 1, Asiento 1, Tarifa D/)).toHaveFocus();
+    await expect(seat(/Fila 1, Asiento 16, Tarifa D/)).toHaveFocus();
     await userEvent.keyboard('{ArrowUp}');
-    await expect(seat(/Fila 2, Asiento 1, Tarifa C/)).toHaveFocus();
+    await expect(seat(/Fila 2, Asiento 12, Tarifa C/)).toHaveFocus();
     await userEvent.keyboard('{ArrowRight}');
-    await expect(seat(/Fila 2, Asiento 2, Tarifa C/)).toHaveFocus();
+    await expect(seat(/Fila 2, Asiento 10, Tarifa C/)).toHaveFocus();
     await userEvent.keyboard('{ArrowDown}');
-    await expect(seat(/Fila 1, Asiento 3, Tarifa D/)).toHaveFocus();
+    await expect(seat(/Fila 1, Asiento 12, Tarifa D/)).toHaveFocus();
     await userEvent.keyboard('{End}');
-    await expect(seat(/Fila 4, Asiento 3, Tarifa C/)).toHaveFocus();
+    await expect(seat(/Fila 1, Asiento 21, Tarifa C/)).toHaveFocus();
     await userEvent.keyboard('{ArrowDown}');
-    await expect(seat(/Fila 4, Asiento 3, Tarifa C/)).toHaveFocus();
-  },
+    await expect(seat(/Fila 1, Asiento 21, Tarifa C/)).toHaveFocus();
+  }),
 });
 
 /** Teclado: una sola parada de Tab, flechas para moverse y Espacio para seleccionar; se anuncia el total. */
 export const Teclado = meta.story({
-  parameters: { keepFocus: true },
   args: { zone: '2', state: 'Default' },
-  play: async ({ canvas, userEvent, args }) => {
+  play: soloEnTests(async ({ canvas, userEvent, args }) => {
     await userEvent.tab();
-    const first = canvas.getByRole('button', { name: 'Palco Entresuelo, Fila 6, Asiento 1, Tarifa A, 15 euros' });
+    const first = canvas.getByRole('button', { name: 'Palco Entresuelo, Fila 2, Asiento 12, Tarifa A, 15 euros' });
     await expect(first).toHaveFocus();
     await userEvent.keyboard('{ArrowRight}');
-    const second = canvas.getByRole('button', { name: 'Palco Entresuelo, Fila 6, Asiento 2, Tarifa C, 26 euros' });
+    const second = canvas.getByRole('button', { name: 'Palco Entresuelo, Fila 1, Asiento 11, Tarifa C, 26 euros' });
     await expect(second).toHaveFocus();
     await userEvent.keyboard(' ');
     await expect(second).toHaveAttribute('aria-pressed', 'true');
-    await expect(canvas.getByRole('status')).toHaveTextContent('Asiento 2, Fila 6 añadido. Total: 1 entrada');
+    await expect(canvas.getByRole('status')).toHaveTextContent('Asiento 11, Fila 1 añadido. Total: 1 entrada');
     await expect(args.onSelectionChange).toHaveBeenCalledTimes(1);
     await userEvent.keyboard('{ArrowDown}');
-    await expect(canvas.getByRole('button', { name: /Fila 5, Asiento 2/ })).toHaveFocus();
-  },
+    await expect(canvas.getByRole('button', { name: /Fila 1, Asiento 9/ })).toHaveFocus();
+  }),
 });
 
 /** Butaca no disponible: recibe el foco, se anuncia «no disponible» y no se puede seleccionar. */
@@ -95,7 +94,7 @@ export const NoDisponible = meta.story({
   name: 'Butaca no disponible',
   args: { zone: '2', state: 'Various' },
   play: async ({ canvas, userEvent, args }) => {
-    const seat = canvas.getByRole('button', { name: 'Palco Entresuelo, Fila 6, Asiento 2, No disponible' });
+    const seat = canvas.getByRole('button', { name: 'Palco Entresuelo, Fila 1, Asiento 11, No disponible' });
     await expect(seat).toHaveAttribute('aria-disabled', 'true');
     await userEvent.click(seat);
     await expect(seat).toHaveAttribute('aria-pressed', 'false');
@@ -142,17 +141,17 @@ function ZoneFlow({ soldOut = [] as ZoneId[] }) {
 
 export const FlujoConZonas = meta.story({
   name: 'Flujo con MapZones',
-  parameters: { keepFocus: true, layout: 'padded' },
+  parameters: { layout: 'padded' },
   render: () => <ZoneFlow soldOut={['2']} />,
-  play: async ({ canvas, userEvent }) => {
+  play: soloEnTests(async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Patio de butacas' }));
     await expect(canvas.getByRole('heading', { name: 'Patio de butacas' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Volver a zonas' })).toHaveFocus();
     await userEvent.tab();
-    await expect(canvas.getByRole('button', { name: /^Patio de butacas, Fila 14, Asiento 1,/ })).toHaveFocus();
+    await expect(canvas.getByRole('button', { name: /^Patio de butacas, Fila 14, Asiento 26,/ })).toHaveFocus();
     await userEvent.click(canvas.getByRole('button', { name: 'Volver a zonas' }));
     await expect(canvas.getByRole('button', { name: 'Patio de butacas' })).toHaveFocus();
-  },
+  }),
 });
 
 /** Acceso directo a una zona agotada: Notification informativa encima del plano y «Volver a zonas». */
@@ -162,9 +161,9 @@ export const ZonaAgotadaConAviso = meta.story({
   render: () => (
     <div className="map-seats-stories__flow">
       <Button variant="Secondary" size="M" type="Icon + text" icon="Back">Volver a zonas</Button>
-      <h2 className="map-seats-stories__title">Palco Entresuelo</h2>
-      <Notification type="Info">Esta zona está completa. Vuelve a zonas para elegir otra.</Notification>
-      <MapSeats zone="2" state="SoldOut" />
+      <h2 className="map-seats-stories__title">Patio de butacas</h2>
+      <Notification type="Info">No hay butacas disponibles en la zona “Patio de butacas”</Notification>
+      <MapSeats zone="1" state="SoldOut" />
     </div>
   ),
 });

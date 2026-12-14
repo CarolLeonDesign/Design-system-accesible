@@ -1,0 +1,30 @@
+/*
+ * <Nombre>: Figma «<Nombre>». Solo tokens (src/tokens/tokens.css).
+ */
+.<nombre> {
+  box-sizing: border-box;
+  padding: var(--spacing-8) var(--spacing-16);
+  border: var(--border-width-thin) solid var(--borders-and-dividers-default); /* el borde se ve en alto contraste */
+  border-radius: var(--border-radius-lg);
+  background: var(--surface-default);
+  color: var(--text-primary);
+  font-family: var(--font-family-roboto);
+}
+
+.<nombre>:hover { /* State=Hover */ }
+.<nombre>:active { /* State=Pressed */ }
+
+/* State=Focus: «Focus style» solo con teclado (2.4.7 · 2.4.11 · 1.4.11) */
+.<nombre>:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-style);
+}
+
+@media (forced-colors: active) {
+  /* Las sombras desaparecen en alto contraste: se vuelve al outline del sistema */
+  .<nombre>:focus-visible { outline: var(--border-width-medium) solid Highlight; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .<nombre> { /* transiciones, si las hay */ }
+}

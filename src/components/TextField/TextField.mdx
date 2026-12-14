@@ -35,8 +35,8 @@ El componente combina dos tallas, cinco estados y la presencia opcional del text
 - **Ancho:** 328px por defecto; se adecuará al tipo de información que esté pidiendo.
 
 <Example column>
-  <TextField size="S" label="Código (talla S)" placeholder="Introduce tu código" helpText="Lo encontrarás en el email de tu promoción." />
-  <TextField size="M" label="Código (talla M)" placeholder="Introduce tu código" helpText="Lo encontrarás en el email de tu promoción." />
+  <TextField size="S" label="Código" placeholder="Introduce tu código" helpText="Lo encontrarás en el email de tu promoción." />
+  <TextField size="M" label="Código" placeholder="Introduce tu código" helpText="Lo encontrarás en el email de tu promoción." />
 </Example>
 
 ### Con y sin texto de ayuda
@@ -144,12 +144,12 @@ Tokens semánticos aplicados por estado.
 <DosAndDonts
   intro={{ do: 'Guía de recomendaciones para el uso del componente TextField:', dont: 'Evita estos errores comunes cuando usas el componente TextField:' }}
   dos={[
-    { text: <><strong>Etiqueta siempre visible:</strong> mantén la etiqueta encima del campo y usa el placeholder solo como ejemplo de formato.</> },
-    { text: <><strong>Errores que ayudan a corregir:</strong> indica qué ha fallado y qué hacer, junto al campo afectado.</>, example: <TextField label="Código del ejemplo" defaultValue="TEATRO" invalid helpText="El código no es válido. Revísalo e inténtalo de nuevo." /> },
+    { text: <><strong>Etiqueta siempre visible:</strong> mantén la etiqueta encima del campo y usa el placeholder solo como ejemplo de formato.</>, example: <div className="ds-fill"><TextField label="Código" placeholder="Introduce tu código" helpText="Lo encontrarás en el email de tu promoción." /></div> },
+    { text: <><strong>Errores que ayudan a corregir:</strong> indica qué ha fallado y qué hacer, junto al campo afectado.</>, example: <TextField label="Código" defaultValue="TEATRO2026" invalid helpText="El código no es válido. Revísalo e inténtalo de nuevo." /> },
   ]}
   donts={[
-    { text: <><strong>No usar el placeholder como etiqueta:</strong> al escribir desaparece y la persona pierde el contexto del campo; además, muchos lectores no lo anuncian como nombre.</> },
-    { text: <><strong>No indicar el error solo con color:</strong> un borde rojo sin mensaje no explica el problema ni es perceptible para todas las personas.</> },
+    { text: <><strong>No usar el placeholder como etiqueta:</strong> al escribir desaparece y la persona pierde el contexto del campo; además, muchos lectores no lo anuncian como nombre.</>, example: <div className="ds-fill ds-bad--sin-etiqueta"><TextField label="Código" placeholder="Introduce tu código" withHelpText="No" /></div> },
+    { text: <><strong>No indicar el error solo con color:</strong> un borde rojo sin mensaje no explica el problema ni es perceptible para todas las personas.</>, example: <div className="ds-fill"><TextField label="Código" defaultValue="TEATRO2026" invalid withHelpText="No" /></div> },
   ]}
 />
 

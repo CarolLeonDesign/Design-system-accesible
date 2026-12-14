@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { NavBar } from './NavBar';
 
@@ -22,19 +23,18 @@ export const SinEntradas = meta.story({
 /** `With ticket(s)=Yes`: el contador _Number se dice dentro del nombre del carrito. */
 export const ConEntradas = meta.story({
   name: 'Con entradas',
-  args: { withTickets: 'Yes', ticketCount: 2 },
+  args: { withTickets: 'Yes', ticketCount: 1 },
   play: async ({ canvas, userEvent, args }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Carrito, 2 entradas' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Carrito, 1 entrada' }));
     await expect(args.onCart).toHaveBeenCalledTimes(1);
   },
 });
 
 /** Orden de tabulación: Saltar al contenido → Menú → logo → Tarjeta regalo → Ayuda → Carrito. */
 export const OrdenDeFoco = meta.story({
-  parameters: { keepFocus: true },
   name: 'Orden de foco',
   args: { withTickets: 'Yes', ticketCount: 1 },
-  play: async ({ canvas, userEvent }) => {
+  play: soloEnTests(async ({ canvas, userEvent }) => {
     const order = [
       canvas.getByRole('link', { name: 'Saltar al contenido principal' }),
       canvas.getByRole('button', { name: 'Abrir menú' }),
@@ -47,8 +47,8 @@ export const OrdenDeFoco = meta.story({
       await userEvent.tab();
       await expect(el).toHaveFocus();
     }
-  },
+  }),
 });
 
 /** Hover de los botones Ghost · On dark. */
-export const Hover = meta.story({ args: { withTickets: 'Yes', ticketCount: 2 }, parameters: { pseudo: { hover: ['.button'] } } });
+export const Hover = meta.story({ args: { withTickets: 'Yes', ticketCount: 1 }, parameters: { pseudo: { hover: ['.button'] } } });

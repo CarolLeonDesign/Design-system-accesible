@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/check-tokens.mjs\" --hook",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Edit(/.claude/settings.json)",
+      "Write(/.claude/settings.json)",
+      "Edit(/stylelint.config.mjs)",
+      "Write(/stylelint.config.mjs)",
+      "Edit(/scripts/check-tokens.mjs)",
+      "Write(/scripts/check-tokens.mjs)",
+      "Edit(/.github/workflows/**)",
+      "Write(/.github/workflows/**)",
+      "Bash(git commit --no-verify:*)",
+      "Bash(git commit -n:*)",
+      "Bash(SKIP_SIMPLE_GIT_HOOKS=*)"
+    ]
+  }
+}

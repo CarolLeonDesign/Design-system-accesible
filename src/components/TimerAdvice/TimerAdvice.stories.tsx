@@ -24,7 +24,7 @@ export const CuentaAtras = meta.story({
 /** Últimos minutos: mismo componente; el aviso se refuerza con un anuncio, no solo con el valor. */
 export const UltimosMinutos = meta.story({
   name: 'Últimos minutos',
-  args: { timeLeft: 45 },
+  args: { timeLeft: 59 },
 });
 
 /** Estados del botón «10 min» (Button / Secondary · S): hover. */

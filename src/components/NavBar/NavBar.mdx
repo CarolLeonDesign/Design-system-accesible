@@ -2,6 +2,7 @@ import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as NavBarStories from './NavBar.stories';
 import { TokenTable, DocTable, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
 import { A11yNote } from '../../docs/blocks/blocks';
+import { NavBar } from './NavBar';
 
 <Meta of={NavBarStories} />
 
@@ -132,12 +133,12 @@ Tokens semánticos aplicados a la barra y al subcomponente _Number.
 <DosAndDonts
   intro={{ do: 'Guía de recomendaciones para el uso del componente NavBar:', dont: 'Evita estos errores comunes cuando usas el componente NavBar:' }}
   dos={[
-    { text: <><strong>Navegación consistente:</strong> mantén los mismos elementos, en el mismo orden, en todas las pantallas del proceso de compra.</> },
-    { text: <><strong>Etiquetas de texto en escritorio:</strong> acompaña los accesos secundarios con texto visible para que su función sea evidente.</> },
+    { text: <><strong>Navegación consistente:</strong> mantén los mismos elementos, en el mismo orden, en todas las pantallas del proceso de compra.</>, example: <div className="ds-navfragment"><NavBar homeHref="#" withTickets="Yes" ticketCount={1} /></div> },
+    { text: <><strong>Etiquetas de texto en escritorio:</strong> acompaña los accesos secundarios con texto visible para que su función sea evidente.</>, example: <div className="ds-navfragment"><NavBar homeHref="#" /></div> },
   ]}
   donts={[
-    { text: <><strong>No mostrar el contador sin número:</strong> un punto rojo sin cifra no indica cuántas entradas hay ni se puede anunciar.</> },
-    { text: <><strong>No eliminar las etiquetas en escritorio:</strong> iconos solos como «regalo» o «ayuda» son ambiguos si hay espacio para el texto.</> },
+    { text: <><strong>No mostrar el contador sin número:</strong> un punto rojo sin cifra no indica cuántas entradas hay ni se puede anunciar.</>, example: <div className="ds-navfragment ds-bad--sin-numero"><NavBar homeHref="#" withTickets="Yes" ticketCount={1} /></div> },
+    { text: <><strong>No eliminar las etiquetas en escritorio:</strong> iconos solos como «regalo» o «ayuda» son ambiguos si hay espacio para el texto.</>, example: <div className="ds-navfragment ds-bad--solo-iconos-nav"><NavBar homeHref="#" /></div> },
   ]}
 />
 

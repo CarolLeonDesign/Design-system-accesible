@@ -24,7 +24,9 @@ export interface DateHourSelectorProps extends Omit<ButtonHTMLAttributes<HTMLBut
 
 /**
  * Tarjeta seleccionable para elegir el día o la hora de una función, con su precio «desde».
- * Es un botón con `aria-pressed`. El grupo se recorre con las flechas (ver la historia «Calendario»).
+ * Es un botón conmutable con `aria-pressed` y se selecciona con Enter o Espacio. En el calendario, el grupo
+ * es una sola parada de Tab y se recorre con las flechas: aplica `useRovingFocus` (src/a11y) a las tarjetas
+ * (ver DateHourSelector.a11y.ts y la historia «Calendario»).
  */
 export function DateHourSelector({
   dateOrHour,

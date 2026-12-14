@@ -1,6 +1,8 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as TicketSelectorStories from './TicketSelector.stories';
-import { TokenTable, DocTable, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+import contract from './TicketSelector.a11y';
+import { TokenTable, DocTable, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
+import { TicketSelector } from './TicketSelector';
 
 <Meta of={TicketSelectorStories} />
 
@@ -110,6 +112,10 @@ Tokens semánticos aplicados por variante y estado.
 
 ## Guías de accesibilidad
 
+<A11yContractDoc contract={contract} />
+
+<Canvas of={TicketSelectorStories.Teclado} />
+
 **Nombre accesible completo:**
 
 - El lector anuncia: «Patio de butacas de 18,00 € a 28,00 €, 24 entradas disponibles, botón de alternar, no pulsado» y, por estar en una lista, «1 de 3».
@@ -133,12 +139,12 @@ Tokens semánticos aplicados por variante y estado.
 <DosAndDonts
   intro={{ do: 'Guía de recomendaciones para el uso del componente TicketSelector:', dont: 'Evita estos errores comunes cuando usas el componente TicketSelector:' }}
   dos={[
-    { text: <><strong>Información comparable:</strong> muestra en todas las tarjetas los mismos datos y en el mismo orden (zona, precios, disponibilidad) para facilitar la comparación.</> },
-    { text: <><strong>Disponibilidad en texto:</strong> indica el número de entradas con palabras; no uses solo un color o un indicador gráfico.</> },
+    { text: <><strong>Información comparable:</strong> muestra en todas las tarjetas los mismos datos y en el mismo orden (zona, precios, disponibilidad) para facilitar la comparación.</>, example: <div className="ds-fill"><TicketSelector zone="Patio de butacas" minPrice={18} maxPrice={28} available={24} selected="Yes" /><TicketSelector zone="Palco Entresuelo" minPrice={15} maxPrice={26} available={12} /></div> },
+    { text: <><strong>Disponibilidad en texto:</strong> indica el número de entradas con palabras; no uses solo un color o un indicador gráfico.</>, example: <div className="ds-fill"><TicketSelector zone="Patio de butacas" minPrice={18} maxPrice={28} available={3} /></div> },
   ]}
   donts={[
-    { text: <><strong>No ocultar la disponibilidad:</strong> sin ese dato la persona no sabe si la zona tiene sitio hasta entrar al mapa.</> },
-    { text: <><strong>No abreviar los precios:</strong> quitar la moneda o los decimales hace ambiguo el rango, también para el lector de pantalla.</> },
+    { text: <><strong>No ocultar la disponibilidad:</strong> sin ese dato la persona no sabe si la zona tiene sitio hasta entrar al mapa.</>, example: <div className="ds-fill ds-bad--sin-disponibilidad"><TicketSelector zone="Patio de butacas" minPrice={18} maxPrice={28} available={24} /></div> },
+    { text: <><strong>No abreviar los precios:</strong> quitar la moneda o los decimales hace ambiguo el rango, también para el lector de pantalla.</>, example: <div className="ds-fill"><button type="button" className="ticket-selector"><span className="ticket-selector__zone">Patio de butacas</span><span className="ticket-selector__prices">18 - 28</span><span className="ticket-selector__availability">24 entradas disponibles</span></button></div> },
   ]}
 />
 
@@ -151,6 +157,7 @@ Tokens semánticos aplicados por variante y estado.
     ] },
     { title: 'Teclado', items: [
       ['Foco visible', 'La tarjeta con foco muestra el doble anillo, distinto del borde de selección.'],
+      ['Navegación', 'Tab y Mayús + Tab recorren las zonas una a una, también las agotadas; Espacio o Intro selecciona; las flechas no hacen nada.'],
     ] },
     { title: 'Lectores de pantalla', items: [
       ['Nombre, rol y estado', 'Se anuncia nombre de la zona, rango de precios legible, disponibilidad y que es un botón de selección.'],
