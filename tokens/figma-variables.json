@@ -2,7 +2,7 @@
   "source": {
     "fileKey": "PRuMLMUFA37ZjOFAmy5YD4",
     "fileName": "Proyecto - Curso weAAAre",
-    "exportedAt": "2026-12-09T11:21:16.418Z"
+    "exportedAt": "2026-12-14T13:16:55.759Z"
   },
   "collections": [
     {
@@ -2619,6 +2619,21 @@
         "STROKE_COLOR"
       ],
       "description": ""
+    },
+    {
+      "collection": "Colores semanticos",
+      "name": "Surface/Overlay",
+      "type": "COLOR",
+      "value": {
+        "alias": "Neutral/Black",
+        "aliasCollection": "Colores primitivos",
+        "opacity": 50
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": "Capa translúcida (scrim) detrás de diálogos y modales. Surface/Dark al 50 %."
     }
   ],
   "textStyles": [

@@ -1,6 +1,6 @@
 /*
  * ARCHIVO GENERADO: no lo edites a mano.
- * Origen: Figma "Proyecto - Curso weAAAre" (exportado 2026-12-09T11:21:16.418Z).
+ * Origen: Figma "Proyecto - Curso weAAAre" (exportado 2026-12-14T13:16:55.759Z).
  * Para actualizarlo: vuelve a exportar tokens/figma-variables.json y ejecuta `npm run tokens`.
  */
 export interface Token {
@@ -44,7 +44,7 @@ export interface TextStyle {
 export const figmaSource = {
   "fileKey": "PRuMLMUFA37ZjOFAmy5YD4",
   "fileName": "Proyecto - Curso weAAAre",
-  "exportedAt": "2026-12-09T11:21:16.418Z"
+  "exportedAt": "2026-12-14T13:16:55.759Z"
 } as const;
 
 export const tokens: Token[] = [
@@ -1304,6 +1304,19 @@ export const tokens: Token[] = [
       "STROKE_COLOR"
     ],
     "description": ""
+  },
+  {
+    "name": "Surface/Overlay",
+    "collection": "Colores semanticos",
+    "type": "COLOR",
+    "cssVar": "--surface-overlay",
+    "value": "rgba(0, 0, 0, 0.5)",
+    "alias": "Neutral/Black",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Capa translúcida (scrim) detrás de diálogos y modales. Surface/Dark al 50 %."
   },
   {
     "name": "Font Family/Roboto",
