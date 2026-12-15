@@ -1,0 +1,48 @@
+# Publica la librería en GitHub Packages cuando se publica una Release.
+# Flujo: `npm version minor` → `git push --follow-tags` → crear la Release de la etiqueta vX.Y.Z.
+name: Publicar en GitHub Packages
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: '@carolleondesign'
+
+      - name: Comprobar que la etiqueta coincide con package.json
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "::error::La etiqueta $TAG no coincide con la versión v$VERSION de package.json"
+            exit 1
+          fi
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      # prepublishOnly ejecuta a11y:check, lint y build:lib antes de subir el paquete.
+      - name: Publicar
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

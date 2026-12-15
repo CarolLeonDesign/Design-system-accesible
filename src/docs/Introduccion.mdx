@@ -22,6 +22,24 @@ El diseño vive en Figma: [Proyecto – Curso weAAAre · Foundations & Component
 - **Basado en tokens**: colores, tipografía, espaciado, radios, bordes y sombras salen de las variables y estilos de Figma.
 - **HTML semántico primero**: usamos elementos nativos (`<button>`, `<a>`, `<label>`…) antes que ARIA.
 
+## Cómo se instala
+
+La librería se publica en GitHub Packages como `@carolleondesign/design-system`. GitHub pide un token con el permiso `read:packages` incluso para instalarla, y el proyecto que la usa necesita este `.npmrc`:
+
+```ini
+@carolleondesign:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
+
+Después se instala con `npm install @carolleondesign/design-system`. Los estilos se importan una vez, en la entrada de la app, antes que los componentes:
+
+```tsx
+import '@carolleondesign/design-system/styles.css';
+import { Button } from '@carolleondesign/design-system';
+```
+
+`styles.css` trae los tokens, la fuente Roboto y los estilos de todos los componentes; `tokens.css` trae solo las variables CSS. Los pasos completos, y cómo se publica una versión nueva, están en el `README.md` del repositorio.
+
 ## Cómo se actualizan los tokens
 
 1. Se exportan de Figma las variables y los estilos a `tokens/figma-variables.json`.
