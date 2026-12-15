@@ -103,7 +103,8 @@ export const Grupo = meta.story({
  */
 export const Teclado = meta.story({
   render: () => <ZoneList />,
-  play: soloEnTests(async ({ canvas, userEvent, step }) => {
+  play: soloEnTests((ctx) =>
+    withScreenReader(ctx, async (sr, { canvas, userEvent, step }) => {
     const patio = () => canvas.getByRole('button', { name: /^Patio de butacas/ });
     const entresuelo = () => canvas.getByRole('button', { name: /^Entresuelo/ });
     const palco = () => canvas.getByRole('button', { name: /^Palco Entresuelo/ });
@@ -111,6 +112,8 @@ export const Teclado = meta.story({
     await step('Tab: la primera zona recibe el foco', async () => {
       await userEvent.tab();
       await expect(patio()).toHaveFocus();
+      // Rango de precios, entradas disponibles y si está seleccionada
+      await sr.expectSpoken(/button, Patio de butacas de .*disponibles, (not )?pressed/);
     });
 
     await step('Tab: pasa a la siguiente zona', async () => {
@@ -134,6 +137,7 @@ export const Teclado = meta.story({
       await userEvent.tab();
       await expect(palco()).toHaveFocus();
       await expect(palco()).toHaveAttribute('aria-disabled', 'true');
+      await sr.expectSpoken(/button, Palco Entresuelo .*Entradas agotadas, disabled, not pressed/);
     });
 
     await step('Espacio en la zona agotada: no la selecciona', async () => {
@@ -146,9 +150,11 @@ export const Teclado = meta.story({
       await userEvent.tab({ shift: true });
       await userEvent.tab({ shift: true });
       await expect(patio()).toHaveFocus();
+      // Tras Enter, la seleccionada es Entresuelo: Patio vuelve a oírse «not pressed»
+      await sr.expectSpoken(/button, Patio de butacas .*disponibles, not pressed/);
       await userEvent.keyboard(' ');
       await expect(patio()).toHaveAttribute('aria-pressed', 'true');
       await expect(entresuelo()).toHaveAttribute('aria-pressed', 'false');
     });
-  }),
+  })),
 });

@@ -11,6 +11,7 @@ npm run build
 - falta `<Nombre>.a11y.ts`, `<Nombre>.stories.tsx` o `<Nombre>.mdx`;
 - `apg.url` no es una página de `w3.org/WAI/ARIA/apg/` (o `pattern: null` sin `reason`);
 - una fila de `keyboard` apunta a una historia que no existe o que no tiene `play`;
+- una historia de teclado del contrato no comprueba el lector de pantalla (`withScreenReader`), o ninguna historia lo hace;
 - una desviación no tiene `approvedBy` y `date`;
 - la ficha MDX no usa `<A11yContractDoc>`.
 
@@ -18,6 +19,7 @@ npm run build
 - `preview_start` y abre la ficha (`?path=/docs/componentes-<nombre>--docs`).
 - Revisa a ancho normal y a 320 px (`resize_window`). Captura como prueba.
 - Recorre el componente con el teclado en el navegador: el anillo `Focus style` se ve en cada parada.
+- Abre la historia `Teclado`, pestaña **Lector de pantalla**, y pulsa **Ejecutar la prueba**: cada paso sale con su nombre, lo que se anuncia y «· pasa». Lee las frases: tienen que tener sentido para quien no ve la pantalla, no solo pasar. Captura como prueba.
 
 ## Manual (para Carol)
 Lo que los tests no pueden garantizar. Entrégalo como lista de casillas a partir de `manualChecks`:
@@ -32,6 +34,7 @@ Lo que los tests no pueden garantizar. Entrégalo como lista de casillas a parti
    | Requisito APG / WCAG | Implementación (archivo:línea) | Prueba (historia / step) |
    |---|---|---|
    | → siguiente pestaña | `SmallTab.tsx:48` | `Teclado` · «→: siguiente pestaña» |
+   | Se anuncia `tab, Precios, selected` | `SmallTab.tsx:61` | `Teclado` · `sr.expectSpoken` en «Tab: entra en la pestaña activa» |
 3. Desviaciones aprobadas y conflictos con Figma pendientes.
 4. Resultado de los comandos (con la salida si algo falla).
 5. Comprobaciones manuales pendientes.
