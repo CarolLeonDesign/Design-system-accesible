@@ -30,8 +30,7 @@ export default defineMain({
           "Iconos",
           "Espaciado",
           "Radios y bordes",
-          "Foco",
-          "Lector de pantalla"
+          "Foco"
         ],
         "Componentes",
         [

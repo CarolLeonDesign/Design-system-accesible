@@ -48,7 +48,7 @@ Nombres de las historias en español o con el valor literal de Figma, como en la
 - El campo `story` de cada fila del contrato debe ser el nombre exacto del export. `npm run a11y:check` lo verifica, y también que esa historia usa `withScreenReader`.
 
 ## Lector de pantalla
-Cada componente comprueba lo que anuncia un lector de pantalla, con el lector virtual de Guidepup. Lo que se anuncia se ve en la pestaña **Lector de pantalla** de Storybook. Guía completa: *Fundamentos › Lector de pantalla* (`src/docs/fundamentos/LectorDePantalla.mdx`).
+Cada componente comprueba lo que anuncia un lector de pantalla, con el lector virtual de Guidepup. Lo que se anuncia se ve en la pestaña **Lector de pantalla** de Storybook. La API completa está documentada en `src/test/screenReader.ts`.
 
 - **Qué se comprueba:** rol, nombre, descripción (`aria-describedby`) y estado de cada parte del contrato (`roles` y `states`), el orden de lectura y los avisos de las regiones vivas (`polite:` para `role="status"`, `assertive:` para `role="alert"`). Lo decorativo no se anuncia (`sr.expectNeverSpoken`).
 - **Formato:** `rol, nombre, descripción, estado`, con los roles y estados en inglés (`button, Seleccionar butacas, disabled`). Las frases exactas se fijan ejecutando la prueba. Si algo suena mal porque el componente falla, para y avisa: no ajustes la frase a un fallo.
@@ -65,6 +65,7 @@ Cada componente comprueba lo que anuncia un lector de pantalla, con el lector vi
   ```
 - **API:** `sr.expectSpoken(texto | RegExp)` (se ha anunciado desde la comprobación anterior), `sr.waitForSpoken(texto, ms)` (igual, esperando: regiones vivas o foco diferido), `sr.expectNeverSpoken`, y `sr.next()` / `sr.nextUntil(texto)` para leer lo que no recibe el foco (títulos, listas, textos).
 - **Límite:** el lector virtual solo habla cuando cambia el foco o una región viva. Si Enter o Espacio cambian un estado sin mover el foco, comprueba el nuevo estado al volver a ese elemento o al pasar al siguiente.
+- **Nota aclaratoria:** si el componente no anuncia nada a propósito, o algo puede parecer un fallo sin serlo, explícalo en la pestaña con `parameters: { screenReader: { note: { title, body } } }` en el `meta` (sale en todas sus historias). Párrafos separados por una línea en blanco; el texto entre comillas invertidas sale como código. Ejemplo: `Tooltip.stories.tsx`.
 - No sustituye a VoiceOver ni a NVDA: lo que dicen los `manualChecks` del contrato se sigue probando a mano.
 
 ## Accesibilidad automática
