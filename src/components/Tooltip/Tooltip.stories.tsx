@@ -5,7 +5,22 @@ import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
   component: Tooltip,
-  parameters: { layout: 'centered' },
+  parameters: {
+    layout: 'centered',
+    // Nota de la pestaña «Lector de pantalla»: explica por qué el Tooltip no anuncia nada
+    screenReader: {
+      note: {
+        title: 'Oculto a los lectores de pantalla, a propósito',
+        body: `El Tooltip lleva \`aria-hidden="true"\`: el lector no lo anuncia, y por eso esta historia no anuncia nada. No es un fallo.
+
+Todo lo que muestra (zona, fila, asiento, tarifa, precio, baja visibilidad, movilidad reducida o «No disponible») ya está en el nombre accesible de la butaca del plano (MapSeats). Al llegar a una butaca, el lector dice: \`button, Palco Entresuelo, Fila 2, Asiento 12, Tarifa A, 15 euros, not pressed\`. Si el Tooltip también se leyera, se oiría todo dos veces en cada butaca.
+
+Por eso no sigue el patrón Tooltip de la ARIA APG (\`role="tooltip"\` con \`aria-describedby\`), pensado para un tooltip que añade información.
+
+Si lo usas fuera de MapSeats, pon esa información en el nombre accesible del elemento que lo abre: si no, se pierde para quien usa lector de pantalla.`,
+      },
+    },
+  },
   tags: ['autodocs'],
   args: { text: 'Patio de butacas', rowNumber: 7, seatNumber: 12, price: '15,00', rate: 'A' },
 });

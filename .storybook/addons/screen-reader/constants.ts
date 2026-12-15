@@ -27,3 +27,12 @@ export type ScreenReaderLog = {
   /** Mensaje del primer `expect` que falló, si falló alguno. */
   error?: string;
 };
+
+/**
+ * `parameters.screenReader` de una historia o de su `meta`. `note` es una nota aclaratoria que la
+ * pestaña muestra arriba: por ejemplo, por qué un componente no anuncia nada a propósito.
+ * Los párrafos se separan con una línea en blanco; el texto entre `comillas invertidas` sale como código.
+ */
+export type ScreenReaderParameters = {
+  note?: { title: string; body: string };
+};
