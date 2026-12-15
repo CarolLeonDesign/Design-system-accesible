@@ -14,7 +14,7 @@ export default () =>
       try {
         const channel = addons.getChannel();
         channel.on(EVENTS.REQUEST, ({ component }: { component: string }) => {
-          channel.emit(EVENTS.RESPONSE, { component, groups: tokensOfComponent(component) });
+          channel.emit(EVENTS.RESPONSE, { component, sections: tokensOfComponent(component) });
         });
       } catch {
         // Sin canal (tests de Vitest): no hay pestaña a la que responder.

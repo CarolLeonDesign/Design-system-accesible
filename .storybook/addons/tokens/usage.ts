@@ -1,8 +1,10 @@
 import { effectStyles, textStyles, tokens } from '../../../src/tokens/tokens';
-import type { TokenGroup, UsedToken } from './constants';
+import type { TokenGroup, TokenSection, UsedToken } from './constants';
 
 /**
- * Lee el CSS y el TSX de cada componente (src/components/<Nombre>/) y saca los `var(--token)` que usa.
+ * Lee el CSS y el TSX de cada componente (src/components/<Nombre>/) y saca los `var(--token)` que usa,
+ * agrupados por el modificador BEM de la regla donde aparecen (`.button--secondary.button--on-dark` →
+ * «Secondary · On dark») y por el estado (`:hover`, `:focus-visible`, `:disabled`…).
  * Se ignoran las historias, la documentación y los tests: solo cuenta lo que se publica.
  */
 const sources = import.meta.glob<string>(
@@ -25,65 +27,133 @@ const collectionGroup: Record<string, string> = {
   'Border width': 'Anchos de borde',
 };
 
+const COMMON = 'Común';
+const DEFAULT_STATE = 'Default';
+const STATE_ORDER = [DEFAULT_STATE, 'Hover', 'Active', 'Focus', 'Disabled'];
+const pseudoLabel: Record<string, string> = {
+  hover: 'Hover',
+  active: 'Active',
+  focus: 'Focus',
+  'focus-visible': 'Focus',
+  'focus-within': 'Focus',
+  disabled: 'Disabled',
+};
+
 const stripComments = (code: string) => code.replace(/\/\*[\s\S]*?\*\//g, '');
 
-/** Variables `--x` usadas por cada archivo del componente. */
-function varsByFile(component: string): Map<string, Set<string>> {
-  const found = new Map<string, Set<string>>();
+/** `size-l` → «Size L», `on-dark` → «On dark»: las letras sueltas (tallas) van en mayúscula. */
+const modifierLabel = (modifier: string) => {
+  const words = modifier.split('-').map((w) => (w.length === 1 ? w.toUpperCase() : w));
+  const text = words.join(' ');
+  return text.charAt(0).toUpperCase() + text.slice(1);
+};
+
+type Usage = { cssVar: string; section: string; state: string };
+
+/** Modificadores y estado de un selector, p. ej. `.button--secondary.button--on-dark:hover:not(:disabled)`. */
+function describeSelector(selector: string): { section: string; state: string } {
+  const clean = selector.replace(/:not\([^)]*\)/g, '');
+  const modifiers = [...clean.matchAll(/\.[\w-]*?--([\w-]+)/g)].map((m) => modifierLabel(m[1]));
+  const pseudo = clean.match(/:(hover|active|focus-visible|focus-within|focus|disabled)\b/);
+  const attribute = clean.match(/\[([\w-]+)(?:="?([^"\]]*)"?)?\]/);
+  return {
+    section: modifiers.length ? [...new Set(modifiers)].join(' · ') : COMMON,
+    state: pseudo ? pseudoLabel[pseudo[1]] : attribute ? (attribute[2] ? `${attribute[1]}=${attribute[2]}` : attribute[1]) : DEFAULT_STATE,
+  };
+}
+
+/** Cada `var(--token)` de los archivos del componente, con la sección y el estado de su regla. */
+function usagesOf(component: string): Usage[] {
+  const usages: Usage[] = [];
   for (const [path, code] of Object.entries(sources)) {
     const match = path.match(/components\/([^/]+)\/([^/]+)$/);
     if (!match || match[1] !== component) continue;
-    for (const [, cssVar] of stripComments(code).matchAll(/var\(\s*(--[a-z0-9-]+)/g)) {
-      if (!found.has(cssVar)) found.set(cssVar, new Set());
-      found.get(cssVar)!.add(match[2]);
+    if (match[2].endsWith('.tsx')) {
+      for (const [, cssVar] of code.matchAll(/var\(\s*(--[a-z0-9-]+)/g)) {
+        usages.push({ cssVar, section: COMMON, state: DEFAULT_STATE });
+      }
+      continue;
+    }
+    for (const [, selectors, body] of stripComments(code).matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const vars = [...body.matchAll(/var\(\s*(--[a-z0-9-]+)/g)].map((m) => m[1]);
+      if (!vars.length) continue;
+      for (const selector of selectors.split(',')) {
+        const { section, state } = describeSelector(selector);
+        for (const cssVar of vars) usages.push({ cssVar, section, state });
+      }
     }
   }
-  return found;
+  return usages;
 }
 
-export function tokensOfComponent(component: string): TokenGroup[] {
-  const groups = new Map<string, Map<string, UsedToken>>();
-  const add = (group: string, item: UsedToken) => {
-    if (!groups.has(group)) groups.set(group, new Map());
-    const items = groups.get(group)!;
-    const previous = items.get(item.cssVar);
-    if (previous) previous.files = [...new Set([...previous.files, ...item.files])];
-    else items.set(item.cssVar, item);
-  };
-
-  for (const [cssVar, fileSet] of varsByFile(component)) {
-    const files = [...fileSet].sort();
-    const token = byCssVar.get(cssVar);
-    const effect = effectByVar.get(cssVar);
-    const textPart = cssVar.match(TEXT_PART);
-    const text = textPart && textByPrefix.get(textPart[1]);
-    if (token) {
-      add(collectionGroup[token.collection] ?? 'Otros', {
+/** Convierte una variable CSS en el token que muestra la pestaña, o `undefined` si no es un token. */
+function resolve(cssVar: string): { group: string; token: Omit<UsedToken, 'states'> } | undefined {
+  const textPart = cssVar.match(TEXT_PART);
+  const text = textPart && textByPrefix.get(textPart[1]);
+  if (text && textPart) {
+    return {
+      group: 'Estilos de texto',
+      token: {
+        name: text.name,
+        cssVar: textPart[1],
+        value: `${text.figma.fontStyle} ${text.figma.fontSize}/${text.figma.lineHeight}`,
+        alias: null,
+        kind: 'other',
+      },
+    };
+  }
+  const token = byCssVar.get(cssVar);
+  if (token) {
+    return {
+      group: collectionGroup[token.collection] ?? 'Otros',
+      token: {
         // Variables sueltas (`8`, `LG`) se muestran con su colección: «Spacing / 8»
         name: token.name.includes('/') ? token.name : `${token.collection}/${token.name}`,
         cssVar,
         value: token.value,
         alias: token.alias,
         kind: token.type === 'COLOR' ? 'color' : token.type === 'FLOAT' ? 'size' : 'other',
-        files,
-      });
-    } else if (effect) {
-      add('Efectos', { name: effect.name, cssVar, value: effect.css, alias: null, kind: 'other', files });
-    } else if (text && textPart) {
-      const prefix = textPart[1];
-      add('Estilos de texto', {
-        name: text.name,
-        cssVar: prefix,
-        value: `${text.figma.fontStyle} ${text.figma.fontSize}/${text.figma.lineHeight}`,
-        alias: null,
-        kind: 'other',
-        files,
-      });
-    }
+      },
+    };
+  }
+  const effect = effectByVar.get(cssVar);
+  if (effect) {
+    return { group: 'Efectos', token: { name: effect.name, cssVar, value: effect.css, alias: null, kind: 'other' } };
+  }
+  return undefined;
+}
+
+const stateRank = (state: string) => {
+  const i = STATE_ORDER.indexOf(state);
+  return i === -1 ? STATE_ORDER.length : i;
+};
+
+export function tokensOfComponent(component: string): TokenSection[] {
+  // sección → grupo → variable → token con sus estados
+  const sections = new Map<string, Map<string, Map<string, UsedToken>>>();
+  for (const { cssVar, section, state } of usagesOf(component)) {
+    const found = resolve(cssVar);
+    if (!found) continue;
+    if (!sections.has(section)) sections.set(section, new Map());
+    const groups = sections.get(section)!;
+    if (!groups.has(found.group)) groups.set(found.group, new Map());
+    const items = groups.get(found.group)!;
+    const item = items.get(found.token.cssVar) ?? { ...found.token, states: [] };
+    if (!item.states.includes(state)) item.states.push(state);
+    items.set(found.token.cssVar, item);
   }
 
-  return GROUP_ORDER.filter((title) => groups.has(title)).map((title) => ({
-    title,
-    items: [...groups.get(title)!.values()].sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true })),
-  }));
+  const order = [...sections.keys()];
+  // «Común» primero; el resto, en el orden en que aparece en el CSS
+  order.sort((a, b) => Number(b === COMMON) - Number(a === COMMON));
+  return order.map((title) => {
+    const groups = sections.get(title)!;
+    const result: TokenGroup[] = GROUP_ORDER.filter((g) => groups.has(g)).map((g) => ({
+      title: g,
+      items: [...groups.get(g)!.values()]
+        .map((item) => ({ ...item, states: [...item.states].sort((a, b) => stateRank(a) - stateRank(b)) }))
+        .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true })),
+    }));
+    return { title, groups: result };
+  });
 }

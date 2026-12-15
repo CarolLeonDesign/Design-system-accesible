@@ -33,11 +33,27 @@ const Wrapper = styled.div(({ theme }) => ({
 }));
 const Intro = styled.p(({ theme }) => ({ margin: 0, color: theme.textMutedColor, maxWidth: 720 }));
 const Section = styled.section({ display: 'grid', gap: 8 });
-const Heading = styled.h2(({ theme }) => ({
+const SectionHeading = styled.h2(({ theme }) => ({
+  margin: 0,
+  paddingBottom: 6,
+  fontSize: theme.typography.size.m1,
+  fontWeight: theme.typography.weight.bold,
+  color: theme.color.defaultText,
+  borderBottom: `1px solid ${theme.appBorderColor}`,
+}));
+const Heading = styled.h3(({ theme }) => ({
   margin: 0,
   fontSize: theme.typography.size.s2,
   fontWeight: theme.typography.weight.bold,
   color: theme.color.defaultText,
+}));
+const States = styled.span({ display: 'flex', flexWrap: 'wrap', gap: 4 });
+const State = styled.span(({ theme }) => ({
+  padding: '0 6px',
+  borderRadius: 10,
+  border: `1px solid ${theme.appBorderColor}`,
+  color: theme.textMutedColor,
+  fontSize: theme.typography.size.s1,
 }));
 const Count = styled.span(({ theme }) => ({ color: theme.textMutedColor, fontWeight: theme.typography.weight.regular }));
 const List = styled.ul(({ theme }) => ({
@@ -78,6 +94,14 @@ function Row_({ item }: { item: UsedToken }) {
           {item.value}
           {item.alias ? ` · ${item.alias.split('/').join(' / ')}` : ''}
         </Muted>
+        {/* «Default» solo no aporta nada: los estados solo se muestran si el token cambia con ellos */}
+        {item.states.some((state) => state !== 'Default') && (
+          <States>
+            {item.states.map((state) => (
+              <State key={state}>{state}</State>
+            ))}
+          </States>
+        )}
       </Text>
     </Row>
   );
@@ -98,12 +122,12 @@ function Panel({ active }: { active: boolean }) {
     return () => clearInterval(retry);
   }, [active, component, loaded]);
 
-  const total = response?.groups.reduce((n, g) => n + g.items.length, 0) ?? 0;
+  const total = response?.sections.reduce((n, s) => n + s.groups.reduce((m, g) => m + g.items.length, 0), 0) ?? 0;
 
   return (
     <Wrapper>
       <Intro>
-        Los tokens de Figma que usa el CSS de <strong>{component}</strong>, con su variable CSS y su valor final. Se
+        Los tokens de Figma que usa el CSS de <strong>{component}</strong>, por variante y por estado, con su variable CSS y su valor final. Se
         leen del código, así que siempre están al día. Si el componente incluye otros componentes (por ejemplo un
         Button), los tokens de estos se ven en su propia página.
       </Intro>
@@ -112,16 +136,21 @@ function Panel({ active }: { active: boolean }) {
       ) : total === 0 ? (
         <Muted>Este componente no usa tokens.</Muted>
       ) : (
-        response.groups.map((group) => (
-          <Section key={group.title} aria-label={group.title}>
-            <Heading>
-              {group.title} <Count>· {group.items.length}</Count>
-            </Heading>
-            <List>
-              {group.items.map((item) => (
-                <Row_ key={item.cssVar} item={item} />
-              ))}
-            </List>
+        response.sections.map((section) => (
+          <Section key={section.title} aria-label={section.title}>
+            <SectionHeading>{section.title}</SectionHeading>
+            {section.groups.map((group) => (
+              <Section key={group.title} aria-label={`${section.title}: ${group.title}`}>
+                <Heading>
+                  {group.title} <Count>· {group.items.length}</Count>
+                </Heading>
+                <List>
+                  {group.items.map((item) => (
+                    <Row_ key={item.cssVar} item={item} />
+                  ))}
+                </List>
+              </Section>
+            ))}
           </Section>
         ))
       )}

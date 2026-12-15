@@ -22,10 +22,14 @@ export type UsedToken = {
   /** Variable de Figma a la que apunta, si es un alias. */
   alias: string | null;
   kind: 'color' | 'size' | 'other';
-  /** Archivos del componente donde aparece. */
-  files: string[];
+  /** Estados en los que se aplica (`Default`, `Hover`, `Focus`…). */
+  states: string[];
 };
 
+/** Tokens de una misma clase (Color, Espaciado…) dentro de una sección. */
 export type TokenGroup = { title: string; items: UsedToken[] };
 
-export type TokensResponse = { component: string; groups: TokenGroup[] };
+/** Una variante o combinación de modificadores del componente: «Primary», «Secondary · On dark», «Size L»… */
+export type TokenSection = { title: string; groups: TokenGroup[] };
+
+export type TokensResponse = { component: string; sections: TokenSection[] };
