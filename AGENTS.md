@@ -53,6 +53,11 @@ For every change to how the UI looks (you create, change, or delete a component,
    npx storybook tools test run [files...]   # every story, or these story files
    npx storybook tools test run --changed    # the stories your changes affect
    ```
-4. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
+4. Auditoría de accesibilidad independiente: cuando termines de crear o cambiar un componente (o su story o tokens), lanza el auditor `accessibility-auditor` (definido en `.claude/agents/accessibility-auditor.md`). Pásale solo el nombre del componente y las rutas, sin tu razonamiento ni tus decisiones, para que audite con contexto limpio. Es de solo lectura: no corrige, informa. Lánzalo con la herramienta Agent y `subagent_type: "accessibility-auditor"`; si esa herramienta no lo lista, usa el CLI, que sí lo carga:
+   ```sh
+   claude --agent accessibility-auditor -p "Audita la accesibilidad del componente <Nombre>. Rutas: src/components/<Nombre>/ y tokens en src/tokens/tokens.css."
+   ```
+   Aplica tú sus hallazgos y vuelve a lanzarlo hasta que el veredicto sea APTO. Lo que él marque como "No verificado" lo compruebas tú con el paso 3.
+5. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
 
 <!-- END:storybook-skills -->
