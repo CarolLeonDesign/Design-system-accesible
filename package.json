@@ -1,8 +1,34 @@
 {
-  "name": "design-system",
-  "private": true,
-  "version": "0.0.0",
+  "name": "@carolleondesign/design-system",
+  "version": "0.1.0",
+  "description": "Sistema de diseño accesible weAAAre: componentes React y tokens de Figma.",
+  "license": "UNLICENSED",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CarolLeonDesign/Design-system-accesible.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "lib"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./lib/index.js",
+  "module": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js"
+    },
+    "./styles.css": "./lib/style.css",
+    "./tokens.css": "./lib/tokens.css",
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -13,15 +39,17 @@
     "tokens": "node scripts/build-tokens.mjs",
     "a11y:check": "node scripts/check-a11y-contracts.mjs",
     "lint:tokens": "node scripts/check-tokens.mjs",
-    "prepare": "simple-git-hooks"
+    "prepare": "simple-git-hooks",
+    "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/clean-lib-types.mjs",
+    "prepublishOnly": "npm run a11y:check && npm run lint && npm run build:lib"
   },
-  "dependencies": {
-    "@fontsource/roboto": "^5.3.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "latest",
+    "@fontsource/roboto": "^5.3.1",
     "@guidepup/virtual-screen-reader": "^0.33.0",
     "@storybook/addon-a11y": "^11.0.3",
     "@storybook/addon-docs": "^11.0.3",
@@ -36,7 +64,9 @@
     "lint-staged": "17.7.0",
     "oxlint": "^1.94.0",
     "playwright": "latest",
+    "react": "^19.3.1",
     "react-docgen": "^8.0.2",
+    "react-dom": "^19.3.1",
     "simple-git-hooks": "2.14.0",
     "storybook": "^11.0.3",
     "storybook-addon-pseudo-states": "^11.0.3",
