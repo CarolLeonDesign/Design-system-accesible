@@ -4,6 +4,7 @@ import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { TicketSelector } from './TicketSelector';
 import './TicketSelector.stories.css';
+import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
   component: TicketSelector,
@@ -73,11 +74,27 @@ function ZoneList() {
 /** Grupo de opción única en una lista: «lista, 3 elementos». Al elegir otra zona, la anterior se deselecciona. */
 export const Grupo = meta.story({
   render: () => <ZoneList />,
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: /^Entresuelo/ }));
-    await expect(canvas.getByRole('button', { name: /^Entresuelo/ })).toHaveAttribute('aria-pressed', 'true');
-    await expect(canvas.getByRole('button', { name: /^Patio de butacas/ })).toHaveAttribute('aria-pressed', 'false');
-  },
+  // Pulsa teclas: como el resto de historias de teclado, solo se ejecuta en los tests o desde la pestaña Lector de pantalla
+  play: soloEnTests((ctx) =>
+    withScreenReader(ctx, async (sr) => {
+      const { canvas } = ctx;
+      // Cada zona dice su rango de precios, las entradas disponibles y si está seleccionada.
+      // Los precios llevan un espacio duro antes del «€» (formato es-ES): por eso `\s`.
+      await sr.expectSpoken('list, Zonas entradas');
+      await sr.nextUntil(/button, Patio de butacas de 18,00\s€ a 28,00\s€, 24 entradas disponibles, pressed/);
+      await sr.nextUntil(/button, Entresuelo de 26,00\s€ a 28,00\s€, 31 entradas disponibles, not pressed/);
+      await sr.nextUntil(/button, Palco Entresuelo de 15,00\s€ a 26,00\s€, Entradas agotadas, disabled/);
+      // El cursor del lector lleva el foco consigo: estamos en Palco y volvemos a Entresuelo
+      await sr.press('Shift+Tab');
+      await sr.expectSpoken(/button, Entresuelo .*disponibles, not pressed/);
+      await sr.press('Enter');
+      await expect(canvas.getByRole('button', { name: /^Entresuelo/ })).toHaveAttribute('aria-pressed', 'true');
+      await expect(canvas.getByRole('button', { name: /^Patio de butacas/ })).toHaveAttribute('aria-pressed', 'false');
+      await sr.expectSpoken(/button, Entresuelo .*disponibles, pressed/);
+      // Selección única: Patio de butacas deja de estar seleccionada
+      await sr.press('Shift+Tab');
+      await sr.expectSpoken(/button, Patio de butacas .*disponibles, not pressed/);
+    })),
 });
 
 /**
@@ -86,7 +103,8 @@ export const Grupo = meta.story({
  */
 export const Teclado = meta.story({
   render: () => <ZoneList />,
-  play: soloEnTests(async ({ canvas, userEvent, step }) => {
+  play: soloEnTests((ctx) =>
+    withScreenReader(ctx, async (sr, { canvas, userEvent, step }) => {
     const patio = () => canvas.getByRole('button', { name: /^Patio de butacas/ });
     const entresuelo = () => canvas.getByRole('button', { name: /^Entresuelo/ });
     const palco = () => canvas.getByRole('button', { name: /^Palco Entresuelo/ });
@@ -94,6 +112,8 @@ export const Teclado = meta.story({
     await step('Tab: la primera zona recibe el foco', async () => {
       await userEvent.tab();
       await expect(patio()).toHaveFocus();
+      // Rango de precios, entradas disponibles y si está seleccionada
+      await sr.expectSpoken(/button, Patio de butacas de .*disponibles, (not )?pressed/);
     });
 
     await step('Tab: pasa a la siguiente zona', async () => {
@@ -117,6 +137,7 @@ export const Teclado = meta.story({
       await userEvent.tab();
       await expect(palco()).toHaveFocus();
       await expect(palco()).toHaveAttribute('aria-disabled', 'true');
+      await sr.expectSpoken(/button, Palco Entresuelo .*Entradas agotadas, disabled, not pressed/);
     });
 
     await step('Espacio en la zona agotada: no la selecciona', async () => {
@@ -129,9 +150,11 @@ export const Teclado = meta.story({
       await userEvent.tab({ shift: true });
       await userEvent.tab({ shift: true });
       await expect(patio()).toHaveFocus();
+      // Tras Enter, la seleccionada es Entresuelo: Patio vuelve a oírse «not pressed»
+      await sr.expectSpoken(/button, Patio de butacas .*disponibles, not pressed/);
       await userEvent.keyboard(' ');
       await expect(patio()).toHaveAttribute('aria-pressed', 'true');
       await expect(entresuelo()).toHaveAttribute('aria-pressed', 'false');
     });
-  }),
+  })),
 });

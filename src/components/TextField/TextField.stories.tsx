@@ -5,6 +5,7 @@ import { expect } from 'storybook/test';
 import { TextField } from './TextField';
 import { Button } from '../Button/Button';
 import './TextField.stories.css';
+import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
   component: TextField,
@@ -92,13 +93,23 @@ function PromoForm() {
 export const CodigoPromocional = meta.story({
   name: 'Código promocional',
   render: () => <PromoForm />,
-  play: async ({ canvas, userEvent }) => {
-    const input = canvas.getByRole('textbox', { name: 'Código' });
-    await userEvent.type(input, 'XXXX{Enter}');
-    await expect(input).toBeInvalid();
-    await userEvent.clear(input);
-    await userEvent.type(input, 'teatro2026{Enter}');
-    await expect(input).not.toBeInvalid();
-    await expect(canvas.getByRole('status')).toHaveTextContent('Código promocional aplicado.');
-  },
+  // Pulsa teclas: como el resto de historias de teclado, solo se ejecuta en los tests o desde la pestaña Lector de pantalla
+  play: soloEnTests((ctx) =>
+    withScreenReader(ctx, async (sr) => {
+      const input = ctx.canvas.getByRole('textbox', { name: 'Código' });
+      // Etiqueta y ayuda (aria-describedby)
+      await sr.press('Tab');
+      await sr.expectSpoken('textbox, Código, Lo encontrarás en el email de tu promoción., placeholder Introduce tu código');
+      await sr.type('XXXX');
+      await sr.press('Enter');
+      await expect(input).toBeInvalid();
+      // Con error: «invalid» y el mensaje como descripción
+      await sr.expectSpoken('textbox, Código, XXXX, El código no es válido. Revísalo e inténtalo de nuevo., invalid');
+      for (let i = 0; i < 'XXXX'.length; i++) await sr.press('Backspace');
+      await sr.type('teatro2026');
+      await sr.press('Enter');
+      await expect(input).not.toBeInvalid();
+      await expect(ctx.canvas.getByRole('status')).toHaveTextContent('Código promocional aplicado.');
+      await sr.waitForSpoken('polite: Código promocional aplicado.');
+    })),
 });

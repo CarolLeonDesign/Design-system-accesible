@@ -3,6 +3,7 @@ import preview from '../../../.storybook/preview';
 import { expect, fn } from 'storybook/test';
 import { TimerAdvice } from './TimerAdvice';
 import '../Notification/Notification.stories.css';
+import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
   component: TimerAdvice,
@@ -53,9 +54,21 @@ function LiveTimer() {
 /** Cuenta atrás real: al bajar de 1 minuto se anuncia con `role="alert"`. «10 min» suma 10 minutos. */
 export const Interactivo = meta.story({
   render: () => <LiveTimer />,
-  play: async ({ canvas, userEvent }) => {
-    await expect(canvas.getByRole('timer')).toHaveTextContent('1 minuto');
-    await userEvent.click(canvas.getByRole('button', { name: 'Añadir 10 min al tiempo de compra' }));
-    await expect(canvas.getByRole('timer')).toHaveTextContent('11 minutos');
-  },
+  play: (ctx) =>
+    withScreenReader(ctx, async (sr) => {
+      const { canvas, userEvent } = ctx;
+      await expect(canvas.getByRole('timer')).toHaveTextContent('1 minuto');
+      // El tiempo se lee en palabras y no se anuncia cada segundo
+      await sr.expectSpoken('timer');
+      await sr.next();
+      await sr.expectSpoken('Tiempo para completar la compra,');
+      await sr.next();
+      await sr.expectSpoken(/^1 minuto \d+ segundos?$/);
+      await sr.nextUntil('button, Añadir 10 min al tiempo de compra');
+      // Al bajar de 1 minuto se anuncia el aviso (role="alert") sin mover el foco
+      await sr.waitForSpoken('assertive: Queda 1 minuto para completar la compra. Puedes añadir 10 minutos.', 4000);
+      await sr.expectNeverSpoken(/(polite|assertive): Tiempo para completar/);
+      await userEvent.click(canvas.getByRole('button', { name: 'Añadir 10 min al tiempo de compra' }));
+      await expect(canvas.getByRole('timer')).toHaveTextContent('11 minutos');
+    }),
 });

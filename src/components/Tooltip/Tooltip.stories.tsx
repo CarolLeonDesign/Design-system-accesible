@@ -1,6 +1,7 @@
 import preview from '../../../.storybook/preview';
 import { expect } from 'storybook/test';
 import { Tooltip } from './Tooltip';
+import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
   component: Tooltip,
@@ -11,10 +12,13 @@ const meta = preview.meta({
 
 /** Butaca normal disponible: zona, fila, asiento y precio exacto. */
 export const Normal = meta.story({
-  play: async ({ canvasElement }) => {
-    // Oculto a los lectores: la información ya está en el nombre accesible de la butaca
-    await expect(canvasElement.querySelector('.tooltip')).toHaveAttribute('aria-hidden', 'true');
-  },
+  play: (ctx) =>
+    withScreenReader(ctx, async (sr) => {
+      // Oculto a los lectores: la información ya está en el nombre accesible de la butaca
+      await expect(ctx.canvasElement.querySelector('.tooltip')).toHaveAttribute('aria-hidden', 'true');
+      await sr.next();
+      await sr.expectNeverSpoken('Patio de butacas');
+    }),
 });
 
 /** Butaca de baja visibilidad. */

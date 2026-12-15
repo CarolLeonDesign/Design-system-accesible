@@ -2,6 +2,7 @@ import { definePreview } from '@storybook/react-vite'
 import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
 import addonPseudoStates from 'storybook-addon-pseudo-states';
+import addonScreenReader from './addons/screen-reader/preview';
 import { addons } from 'storybook/preview-api';
 import { STORY_CHANGED, UPDATE_GLOBALS } from 'storybook/internal/core-events';
 import '@fontsource/roboto/400.css';
@@ -23,7 +24,7 @@ const channel = addons.getChannel();
 channel.on(STORY_CHANGED, () => channel.emit(UPDATE_GLOBALS, { globals: { pseudo: false } }));
 
 export default definePreview({
-  addons: [addonA11y(), addonDocs(), addonPseudoStates()],
+  addons: [addonA11y(), addonDocs(), addonPseudoStates(), addonScreenReader()],
   /**
    * Los `play` hacen clic o pulsan teclas, y el foco se quedaba en el componente: la historia
    * y la página Docs se abrían con el anillo de foco visible. Al terminar, se quita el foco

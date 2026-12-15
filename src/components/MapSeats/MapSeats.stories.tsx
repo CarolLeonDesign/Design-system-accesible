@@ -8,6 +8,7 @@ import { MapZones, type ZoneId } from '../MapZones/MapZones';
 import { Button } from '../Button/Button';
 import { Notification } from '../Notification/Notification';
 import './MapSeats.stories.css';
+import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
   component: MapSeats,
@@ -73,20 +74,27 @@ export const Zona3Teclado = meta.story({
 /** Teclado: una sola parada de Tab, flechas para moverse y Espacio para seleccionar; se anuncia el total. */
 export const Teclado = meta.story({
   args: { zone: '2', state: 'Default' },
-  play: soloEnTests(async ({ canvas, userEvent, args }) => {
+  play: soloEnTests((ctx) =>
+    withScreenReader(ctx, async (sr, { canvas, userEvent, args }) => {
+    await sr.expectSpoken('group, Plano de butacas: Palco Entresuelo, Usa las flechas para moverte por las butacas y Espacio o Enter para seleccionarlas.');
     await userEvent.tab();
     const first = canvas.getByRole('button', { name: 'Palco Entresuelo, Fila 2, Asiento 12, Tarifa A, 15 euros' });
     await expect(first).toHaveFocus();
+    await sr.expectSpoken('button, Palco Entresuelo, Fila 2, Asiento 12, Tarifa A, 15 euros, not pressed');
     await userEvent.keyboard('{ArrowRight}');
     const second = canvas.getByRole('button', { name: 'Palco Entresuelo, Fila 1, Asiento 11, Tarifa C, 26 euros' });
     await expect(second).toHaveFocus();
+    await sr.expectSpoken('button, Palco Entresuelo, Fila 1, Asiento 11, Tarifa C, 26 euros, not pressed');
     await userEvent.keyboard(' ');
     await expect(second).toHaveAttribute('aria-pressed', 'true');
     await expect(canvas.getByRole('status')).toHaveTextContent('Asiento 11, Fila 1 añadido. Total: 1 entrada');
+    // Se anuncia el total (role="status") y la butaca pasa a «pressed»
+    await sr.waitForSpoken('polite: Asiento 11, Fila 1 añadido. Total: 1 entrada');
     await expect(args.onSelectionChange).toHaveBeenCalledTimes(1);
     await userEvent.keyboard('{ArrowDown}');
     await expect(canvas.getByRole('button', { name: /Fila 1, Asiento 9/ })).toHaveFocus();
-  }),
+    await sr.expectSpoken('Fila 1, Asiento 9');
+  })),
 });
 
 /** Butaca no disponible: recibe el foco, se anuncia «no disponible» y no se puede seleccionar. */

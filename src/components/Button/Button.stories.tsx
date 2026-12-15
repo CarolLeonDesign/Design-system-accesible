@@ -4,6 +4,7 @@ import { expect, fn } from 'storybook/test';
 import { Button } from './Button';
 import { iconNames } from '../Icon/icons';
 import './Button.stories.css';
+import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
   component: Button,
@@ -63,10 +64,14 @@ export const Tipos = meta.story({
 export const SoloIcono = meta.story({
   name: 'Solo icono',
   args: { variant: 'Secondary', type: 'Icon', icon: 'Fullscreen', 'aria-label': 'Ampliar mapa de butacas' },
-  play: async ({ canvas }) => {
-    const button = canvas.getByRole('button', { name: 'Ampliar mapa de butacas' });
-    await expect(button.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
-  },
+  play: (ctx) =>
+    withScreenReader(ctx, async (sr, { canvas }) => {
+      const button = canvas.getByRole('button', { name: 'Ampliar mapa de butacas' });
+      await expect(button.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+      // El lector dice el rol y el aria-label; el SVG no se anuncia
+      await sr.expectSpoken('button, Ampliar mapa de butacas');
+      await sr.expectNeverSpoken(/image|graphic/);
+    }),
 });
 
 /** Propiedad `Background=On dark`: Secondary y Ghost sobre `Surface/Dark`. */
@@ -115,10 +120,14 @@ export const Focus = meta.story({
 /** Estado `Disable`: no dispara la acción. */
 export const Disable = meta.story({
   render: () => variants('On light', true),
-  play: async ({ canvas, args }) => {
-    for (const button of canvas.getAllByRole('button')) await expect(button).toBeDisabled();
-    await expect(args.onClick).not.toHaveBeenCalled();
-  },
+  play: (ctx) =>
+    withScreenReader(ctx, async (sr, { canvas, args }) => {
+      for (const button of canvas.getAllByRole('button')) await expect(button).toBeDisabled();
+      await expect(args.onClick).not.toHaveBeenCalled();
+      // Cada botón se anuncia «disabled»
+      await sr.nextUntil(/^button, .*, disabled$/);
+      await sr.expectNeverSpoken(/^button, (?!.*disabled).*$/);
+    }),
 });
 
 /** Hover sobre superficie oscura (On dark). */
@@ -156,12 +165,14 @@ export const DisableOnDark = meta.story({
  * y tanto Enter como Espacio lo activan.
  */
 export const Teclado = meta.story({
-  play: soloEnTests(async ({ canvas, userEvent, args, step }) => {
+  play: soloEnTests((ctx) =>
+    withScreenReader(ctx, async (sr, { canvas, userEvent, args, step }) => {
     const button = canvas.getByRole('button', { name: 'Seleccionar butacas' });
 
     await step('Tab: el botón recibe el foco', async () => {
       await userEvent.tab();
       await expect(button).toHaveFocus();
+      await sr.expectSpoken('button, Seleccionar butacas');
     });
 
     await step('Enter: activa el botón', async () => {
@@ -177,7 +188,7 @@ export const Teclado = meta.story({
     await step('Tras activarlo, el foco se queda en el botón', async () => {
       await expect(button).toHaveFocus();
     });
-  }),
+  })),
 });
 
 /**

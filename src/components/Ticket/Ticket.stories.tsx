@@ -5,6 +5,7 @@ import { expect, fn } from 'storybook/test';
 import { Ticket, type TicketProps } from './Ticket';
 import { formatPrice } from '../../utils/format';
 import './Ticket.stories.css';
+import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
   component: Ticket,
@@ -96,9 +97,16 @@ function TicketList() {
 export const ListaInteractiva = meta.story({
   name: 'Lista interactiva',
   render: () => <TicketList />,
-  play: soloEnTests(async ({ canvas, userEvent }) => {
+  play: soloEnTests((ctx) =>
+    withScreenReader(ctx, async (sr, { canvas, userEvent }) => {
+    await sr.expectSpoken('heading, Tus entradas (2), level 2');
+    await sr.nextUntil('list, Entradas seleccionadas');
+    await sr.nextUntil('image, Tarifa D');
     await userEvent.click(canvas.getByRole('button', { name: 'Eliminar entrada: Patio de butacas, fila 10, asiento 21' }));
     await expect(canvas.getByRole('status')).toHaveTextContent('Entrada eliminada. Total: 28,00');
     await expect(canvas.getAllByRole('listitem')).toHaveLength(1);
-  }),
+    // Se anuncia el nuevo total y el foco pasa a la entrada siguiente
+    await sr.waitForSpoken('polite: Entrada eliminada. Total: 28,00');
+    await sr.waitForSpoken('button, Eliminar entrada: Patio de butacas, fila 10, asiento 22');
+  })),
 });

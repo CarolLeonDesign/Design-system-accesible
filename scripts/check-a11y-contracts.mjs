@@ -4,6 +4,8 @@
  *  - tiene <Nombre>.a11y.ts, <Nombre>.stories.tsx y <Nombre>.mdx;
  *  - el contrato cita una página de la ARIA APG (o explica por qué no hay patrón);
  *  - cada fila de teclado apunta a una historia que existe y tiene `play`;
+ *  - esas historias comprueban también lo que anuncia el lector de pantalla (`withScreenReader`),
+ *    y si el componente no tiene teclado, al menos una historia lo hace;
  *  - las desviaciones están aprobadas;
  *  - la ficha MDX pinta el contrato con <A11yContractDoc>.
  *
@@ -36,14 +38,17 @@ const pending = new Set([
 
 const exists = (p) => access(p).then(() => true, () => false);
 
-/** Historias exportadas y si tienen `play`, leyendo el archivo de historias como texto. */
+/**
+ * Historias exportadas, si tienen `play` y si ese `play` comprueba el lector de pantalla,
+ * leyendo el archivo de historias como texto.
+ */
 function parseStories(source) {
   const re = /^export const (\w+)\s*=\s*meta\.story\(/gm;
   const marks = [...source.matchAll(re)].map((m) => ({ name: m[1], index: m.index }));
   return new Map(
     marks.map((m, i) => {
       const body = source.slice(m.index, marks[i + 1]?.index ?? source.length);
-      return [m.name, /\bplay\s*:/.test(body)];
+      return [m.name, { play: /\bplay\s*:/.test(body), screenReader: /\bwithScreenReader\(/.test(body) }];
     }),
   );
 }
@@ -80,10 +85,19 @@ async function checkComponent(name) {
   if (contract.manualChecks.length === 0) errors.push('manualChecks vacío');
 
   const stories = parseStories(await readFile(file('.stories.tsx'), 'utf8'));
+  const withoutReader = new Set();
   for (const k of contract.keyboard) {
     const label = `tecla ${k.keys.map((key) => (key === ' ' ? 'Espacio' : key)).join(' / ')}`;
-    if (!stories.has(k.story)) errors.push(`${label}: no existe la historia "${k.story}"`);
-    else if (!stories.get(k.story)) errors.push(`${label}: la historia "${k.story}" no tiene play`);
+    const story = stories.get(k.story);
+    if (!story) errors.push(`${label}: no existe la historia "${k.story}"`);
+    else if (!story.play) errors.push(`${label}: la historia "${k.story}" no tiene play`);
+    else if (!story.screenReader) withoutReader.add(k.story);
+  }
+  for (const story of withoutReader) {
+    errors.push(`la historia de teclado "${story}" no comprueba lo que anuncia el lector (withScreenReader)`);
+  }
+  if (![...stories.values()].some((story) => story.screenReader)) {
+    errors.push('ninguna historia comprueba lo que anuncia el lector de pantalla (withScreenReader)');
   }
   if (apg.pattern && contract.keyboard.length === 0) errors.push(`patrón ${apg.pattern} sin teclado en el contrato`);
 

@@ -5,6 +5,7 @@ import { expect, fn } from 'storybook/test';
 import { Notification } from './Notification';
 import { Button } from '../Button/Button';
 import './Notification.stories.css';
+import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
   component: Notification,
@@ -68,10 +69,18 @@ export const Apiladas = meta.story({
       <Notification type="Info">Puedes cambiar tus butacas hasta que confirmes la compra.</Notification>
     </div>
   ),
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('alert')).toBeVisible();
-    await expect(canvas.getAllByRole('status')).toHaveLength(2);
-  },
+  play: (ctx) =>
+    withScreenReader(ctx, async (sr, { canvas }) => {
+      await expect(canvas.getByRole('alert')).toBeVisible();
+      await expect(canvas.getAllByRole('status')).toHaveLength(2);
+      // Error es «alert» y el resto «status»; cada una con su prefijo para no depender del color
+      await sr.expectSpoken('alert');
+      await sr.nextUntil('Error:');
+      await sr.nextUntil('status');
+      await sr.nextUntil('Aviso:');
+      await sr.nextUntil('status');
+      await sr.nextUntil('Información:');
+    }),
 });
 
 function DismissDemo() {
@@ -101,11 +110,17 @@ function DismissDemo() {
 export const GestionDelFoco = meta.story({
   name: 'Gestión del foco al cerrar',
   render: () => <DismissDemo />,
-  play: soloEnTests(async ({ canvas, userEvent }) => {
+  play: soloEnTests((ctx) =>
+    withScreenReader(ctx, async (sr, { canvas, userEvent }) => {
+    await sr.expectSpoken('status');
+    await sr.nextUntil('Aviso:');
     await userEvent.tab();
     await expect(canvas.getByRole('button', { name: 'Cerrar aviso de butacas no contiguas' })).toHaveFocus();
+    await sr.expectSpoken('button, Cerrar aviso de butacas no contiguas');
     await userEvent.keyboard('{Enter}');
     await expect(canvas.queryByRole('status')).not.toBeInTheDocument();
     await expect(canvas.getByRole('button', { name: 'Continuar' })).toHaveFocus();
-  }),
+    // El foco no se pierde: el lector anuncia «Continuar»
+    await sr.waitForSpoken('button, Continuar');
+  })),
 });
