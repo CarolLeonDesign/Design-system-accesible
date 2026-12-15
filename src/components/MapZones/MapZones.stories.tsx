@@ -2,6 +2,7 @@ import preview from '../../../.storybook/preview';
 import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { MapZones } from './MapZones';
+import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
   component: MapZones,
@@ -38,10 +39,19 @@ export const Teclado = meta.story({
 export const ZonaAgotada = meta.story({
   name: 'Zona agotada',
   args: { soldOut: ['2'] },
-  play: async ({ canvas, userEvent, args }) => {
-    const zone = canvas.getByRole('button', { name: 'Palco Entresuelo, butacas agotadas' });
-    await expect(zone).toHaveAttribute('aria-disabled', 'true');
-    await userEvent.click(zone);
-    await expect(args.onSelect).not.toHaveBeenCalled();
-  },
+  play: (ctx) =>
+    withScreenReader(ctx, async (sr) => {
+      const { canvas, userEvent, args } = ctx;
+      const zone = canvas.getByRole('button', { name: 'Palco Entresuelo, butacas agotadas' });
+      await expect(zone).toHaveAttribute('aria-disabled', 'true');
+      await userEvent.click(zone);
+      await expect(args.onSelect).not.toHaveBeenCalled();
+      // El lector presenta el plano y dice que la zona está agotada y deshabilitada
+      await sr.expectSpoken('group, Plano del teatro: elige una zona');
+      await sr.nextUntil('button, Entresuelo');
+      await sr.nextUntil('button, Patio de butacas');
+      await sr.nextUntil('button, Palco Entresuelo, butacas agotadas, disabled');
+      await sr.next();
+      await sr.expectSpoken('image, Ubicación del escenario');
+    }),
 });

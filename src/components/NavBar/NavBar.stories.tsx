@@ -2,6 +2,7 @@ import preview from '../../../.storybook/preview';
 import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { NavBar } from './NavBar';
+import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
   component: NavBar,
@@ -34,20 +35,24 @@ export const ConEntradas = meta.story({
 export const OrdenDeFoco = meta.story({
   name: 'Orden de foco',
   args: { withTickets: 'Yes', ticketCount: 1 },
-  play: soloEnTests(async ({ canvas, userEvent }) => {
+  play: soloEnTests((ctx) =>
+    withScreenReader(ctx, async (sr, { canvas, userEvent }) => {
+    // Cada parada, con lo que anuncia el lector: rol, nombre y estado
     const order = [
-      canvas.getByRole('link', { name: 'Saltar al contenido principal' }),
-      canvas.getByRole('button', { name: 'Abrir menú' }),
-      canvas.getByRole('link', { name: 'Teatro Lara. Ir a inicio' }),
-      canvas.getByRole('button', { name: 'Tarjeta regalo' }),
-      canvas.getByRole('button', { name: 'Ayuda' }),
-      canvas.getByRole('button', { name: 'Carrito, 1 entrada' }),
-    ];
-    for (const el of order) {
+      [canvas.getByRole('link', { name: 'Saltar al contenido principal' }), 'link, Saltar al contenido principal'],
+      [canvas.getByRole('button', { name: 'Abrir menú' }), 'button, Abrir menú, not expanded'],
+      [canvas.getByRole('link', { name: 'Teatro Lara. Ir a inicio' }), 'link, Teatro Lara. Ir a inicio'],
+      [canvas.getByRole('button', { name: 'Tarjeta regalo' }), 'button, Tarjeta regalo'],
+      [canvas.getByRole('button', { name: 'Ayuda' }), 'button, Ayuda'],
+      [canvas.getByRole('button', { name: 'Carrito, 1 entrada' }), 'button, Carrito, 1 entrada'],
+    ] as const;
+    await sr.expectSpoken('banner');
+    for (const [el, spoken] of order) {
       await userEvent.tab();
       await expect(el).toHaveFocus();
+      await sr.expectSpoken(spoken);
     }
-  }),
+  })),
 });
 
 /** Hover de los botones Ghost · On dark. */

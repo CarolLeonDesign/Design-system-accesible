@@ -1,0 +1,83 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { A11yNote } from '../blocks/blocks';
+
+<Meta title="Fundamentos/Lector de pantalla" />
+
+# 🔊 Lector de pantalla
+
+Además de las pruebas de teclado, de ARIA y de axe (pestaña **Accessibility**), las historias comprueban **lo que anunciaría un lector de pantalla**: el orden de lectura, el rol, el nombre y el estado de cada elemento, y los avisos de las regiones vivas (`role="status"`, `role="alert"`). No hay historias aparte: la comprobación va en las historias de teclado e interacción de cada componente (por ejemplo, SmallTab › Teclado o TextField › Código promocional).
+
+## Cómo se lee la pestaña «Lector de pantalla»
+
+Abre cualquier historia de un componente y elige la pestaña **Lector de pantalla** del panel inferior, junto a Interactions y Accessibility.
+
+- **Prueba de la historia**: cada paso de la prueba con las frases que provoca, y si pasa o falla. Los pasos llevan el nombre de los pasos de la historia («Tab: entra en la pestaña activa», «Enter: activa la pestaña enfocada»…). Las pruebas de teclado no se ejecutan al abrir la historia, para que se vea en su estado por defecto: **Ejecutar la prueba** la lanza una vez para ver lo que se anuncia.
+- **Recorrido completo**: en todas las historias, el lienzo leído de principio a fin, como quien lo escucha con las flechas del lector. Se hace solo al abrir la historia; **Volver a recorrer** lo repite.
+
+Las frases siguen el formato del lector virtual: **rol, nombre, estado**. Por ejemplo, `tab, Precios, selected, 1 control, position 1, set size 2` o `button, Ampliar mapa de butacas`. Los avisos de las regiones vivas llevan delante `polite:` (`role="status"`) o `assertive:` (`role="alert"`).
+
+## Qué comprueba y qué no
+
+Usamos el **lector de pantalla virtual de Guidepup** (`@guidepup/virtual-screen-reader`). Calcula lo que se anunciaría a partir del DOM y de las especificaciones de W3C (cálculo del nombre accesible, roles y estados de ARIA). Corre en el navegador de Storybook y en los tests de Vitest, en cualquier sistema operativo.
+
+**Comprueba:**
+
+- El orden en que se lee el contenido.
+- El rol, el nombre accesible, la descripción (`aria-describedby`) y los estados (`pressed`, `selected`, `expanded`, `invalid`, `disabled`).
+- Lo que se anuncia al moverse con Tab y con las flechas, y al activar con Enter o Espacio.
+- Los avisos de las regiones vivas sin mover el foco.
+- Que lo decorativo (`aria-hidden`) no se anuncia.
+
+**No comprueba:**
+
+- La forma de hablar de cada lector: VoiceOver, NVDA, JAWS y TalkBack tienen su propia verbosidad e idioma. El lector virtual dice los roles en inglés («button», «selected»); los nombres salen en español, tal y como están en el componente.
+- Las diferencias entre navegadores y lectores, ni sus fallos conocidos.
+- Los tiempos reales de las regiones vivas (si un aviso se pisa con otro).
+
+<A11yNote title="No sustituye a probar con un lector real">
+  Antes de dar un componente por terminado, pruébalo con al menos **VoiceOver + Safari** (macOS / iOS) y **NVDA + Firefox o Chrome** (Windows). Los criterios de aceptación de cada componente, en «Lectores de pantalla», dicen qué hay que oír.
+</A11yNote>
+
+## Cómo se escribe una prueba
+
+La comprobación usa `withScreenReader` (`src/test/screenReader.ts`) dentro del `play` de una historia que ya existe. El lector escucha todo lo que pasa en el lienzo, también lo que hace `userEvent`, así que basta con añadir lo que se tiene que oír junto a las comprobaciones de teclado:
+
+```tsx
+import { soloEnTests } from '../../../.storybook/play';
+import { withScreenReader } from '../../test/screenReader';
+
+export const Teclado = meta.story({
+  play: soloEnTests((ctx) =>
+    withScreenReader(ctx, async (sr, { canvas, userEvent, step }) => {
+      await step('Tab: entra en la pestaña activa', async () => {
+        await userEvent.tab();
+        await expect(canvas.getByRole('tab', { name: 'Precios' })).toHaveFocus();
+        await sr.expectSpoken('tab, Precios, selected, 1 control, position 1, set size 2');
+      });
+    })),
+});
+```
+
+Usa el `step` que recibe la función: así cada paso sale con su nombre en la pestaña.
+
+- `sr.expectSpoken('texto')`: desde la comprobación anterior se ha anunciado el texto (también admite una expresión regular).
+- `sr.waitForSpoken('polite: …')`: igual, pero espera hasta 2 segundos (regiones vivas o un foco que se mueve más tarde).
+- `sr.expectNeverSpoken('texto')`: algo no se ha anunciado en toda la prueba (iconos decorativos, tooltips ocultos).
+- `sr.next()`, `sr.previous()`, `sr.nextUntil('texto')`: mover el cursor del lector, como las flechas de VoiceOver o NVDA, para leer lo que no recibe el foco (títulos, listas, textos).
+- `sr.press('Tab')`, `sr.type('texto')`: pulsar teclas y escribir desde el lector, si se prefiere a `userEvent`.
+
+El lector virtual solo habla cuando cambia el foco o una región viva. Si una tecla cambia un estado sin mover el foco (Enter o Espacio sobre una pestaña o un botón), el nuevo estado se comprueba al volver a ese elemento o al pasar al siguiente.
+
+Cuando falla, el mensaje dice qué se esperaba y lo último que anunció el lector.
+
+## Por qué este enfoque
+
+Comparamos las opciones del mercado antes de elegir:
+
+- **Lector virtual (Guidepup)**: rápido, corre en CI y en Storybook, gratuito. Fidelidad media. **Es el que usamos.**
+- **VoiceOver y NVDA reales automatizados** (`@guidepup/playwright`): la máxima fidelidad, pero necesita máquinas macOS o Windows, es lento y falla de forma intermitente en CI. Queda como posible paso futuro.
+- **Instantáneas del árbol de accesibilidad** (ARIA snapshots de Playwright o Vitest): estables, pero no dicen qué se oye ni comprueban las regiones vivas.
+- **Servicios de pago** (BrowserStack, Assistiv Labs): lectores reales en la nube, para pruebas manuales o automatizadas.
+- **axe** (pestaña Accessibility): reglas, no voz. Lo seguimos usando.
+
+Los grandes sistemas de diseño (GOV.UK, Spectrum, Polaris, Primer, Fluent) combinan axe y Testing Library en CI con pruebas **manuales** con lectores reales. El lector virtual añade una capa intermedia que sí se automatiza.

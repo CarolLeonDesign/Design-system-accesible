@@ -2,6 +2,7 @@ import preview from '../../../.storybook/preview';
 import { expect } from 'storybook/test';
 import { SeatsTypes, type SeatsTypesType } from './SeatsTypes';
 import './SeatsTypes.stories.css';
+import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
   component: SeatsTypes,
@@ -46,8 +47,15 @@ export const Leyenda = meta.story({
       ))}
     </ul>
   ),
-  play: async ({ canvas }) => {
-    await expect(canvas.getAllByRole('listitem')).toHaveLength(7);
-    await expect(canvas.queryAllByRole('img')).toHaveLength(0);
-  },
+  play: (ctx) =>
+    withScreenReader(ctx, async (sr) => {
+      await expect(ctx.canvas.getAllByRole('listitem')).toHaveLength(7);
+      await expect(ctx.canvas.queryAllByRole('img')).toHaveLength(0);
+      // El lector lee el texto de cada tipo y no anuncia los iconos
+      await sr.expectSpoken('list, Leyenda del plano');
+      for (const item of ['Tarifa A, 15 €', 'Tarifa B, 18 €', 'Tarifa C, 26 €', 'Tarifa D, 28 €', 'No disponible', 'Seleccionada', 'Baja visibilidad']) {
+        await sr.nextUntil(item);
+      }
+      await sr.expectNeverSpoken('image');
+    }),
 });

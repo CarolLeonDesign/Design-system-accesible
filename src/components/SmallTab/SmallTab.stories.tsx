@@ -3,6 +3,7 @@ import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { SmallTab } from './SmallTab';
 import '../TicketSelector/TicketSelector.stories.css';
+import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
   component: SmallTab,
@@ -47,7 +48,8 @@ export const Focus = meta.story({
  * Tab llega solo a la pestaña activa; las flechas, Inicio y Fin mueven el foco, y Enter o Espacio activan.
  */
 export const Teclado = meta.story({
-  play: soloEnTests(async ({ canvas, userEvent, args, step }) => {
+  play: soloEnTests((ctx) =>
+    withScreenReader(ctx, async (sr, { canvas, userEvent, args, step }) => {
     const precios = () => canvas.getByRole('tab', { name: 'Precios' });
     const entradas = () => canvas.getByRole('tab', { name: 'Tus entradas (2)' });
 
@@ -56,6 +58,7 @@ export const Teclado = meta.story({
       await expect(precios()).toHaveFocus();
       await expect(precios()).toHaveAttribute('tabindex', '0');
       await expect(entradas()).toHaveAttribute('tabindex', '-1');
+      await sr.expectSpoken('tab, Precios, selected, 1 control, position 1, set size 2');
     });
 
     await step('→: mueve el foco sin cambiar de panel', async () => {
@@ -64,6 +67,8 @@ export const Teclado = meta.story({
       await expect(precios()).toHaveAttribute('aria-selected', 'true');
       await expect(canvas.getByRole('tabpanel', { name: 'Precios' })).toBeVisible();
       await expect(args.onChange).not.toHaveBeenCalled();
+      // Activación manual: el foco se mueve, pero la pestaña sigue sin seleccionar
+      await sr.expectSpoken('tab, Tus entradas (2), not selected, 1 control, position 2, set size 2');
     });
 
     await step('→ desde la última: vuelve a la primera', async () => {
@@ -100,6 +105,8 @@ export const Teclado = meta.story({
     await step('Inicio: foco en la primera pestaña', async () => {
       await userEvent.keyboard('{Home}');
       await expect(precios()).toHaveFocus();
+      // Tras Enter, la seleccionada es «Tus entradas»: al volver a «Precios» se oye «not selected»
+      await sr.expectSpoken('tab, Precios, not selected');
       await expect(entradas()).toHaveAttribute('aria-selected', 'true');
     });
 
@@ -112,6 +119,8 @@ export const Teclado = meta.story({
     await step('Fin: foco en la última pestaña', async () => {
       await userEvent.keyboard('{End}');
       await expect(entradas()).toHaveFocus();
+      // Tras Espacio, la seleccionada vuelve a ser «Precios»
+      await sr.expectSpoken('tab, Tus entradas (2), not selected');
       await expect(precios()).toHaveAttribute('aria-selected', 'true');
     });
 
@@ -119,5 +128,5 @@ export const Teclado = meta.story({
       await userEvent.tab();
       await expect(canvas.getByRole('tabpanel', { name: 'Precios' })).toHaveFocus();
     });
-  }),
+  })),
 });

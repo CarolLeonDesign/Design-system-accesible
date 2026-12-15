@@ -6,6 +6,7 @@ import { DateHourSelector } from './DateHourSelector';
 import { AvailabilityLegend } from '../Availability/Availability';
 import { useRovingFocus } from '../../a11y/useRovingFocus';
 import './DateHourSelector.stories.css';
+import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
   component: DateHourSelector,
@@ -119,7 +120,8 @@ export const Teclado = meta.story({
       <button type="button">Continuar</button>
     </>
   ),
-  play: soloEnTests(async ({ canvas, userEvent, step }) => {
+  play: soloEnTests((ctx) =>
+    withScreenReader(ctx, async (sr, { canvas, userEvent, step }) => {
     const card = (name: RegExp) => canvas.getByRole('button', { name });
 
     await step('Tab: entra en la tarjeta seleccionada', async () => {
@@ -127,6 +129,7 @@ export const Teclado = meta.story({
       await expect(card(/sábado 24/)).toHaveFocus();
       await expect(card(/sábado 24/)).toHaveAttribute('tabindex', '0');
       await expect(card(/viernes 23/)).toHaveAttribute('tabindex', '-1');
+      await sr.expectSpoken('sábado 24 de octubre de 2026, pressed');
     });
 
     await step('→: siguiente función, sin seleccionarla', async () => {
@@ -134,6 +137,7 @@ export const Teclado = meta.story({
       await expect(card(/domingo 25/)).toHaveFocus();
       await expect(card(/domingo 25/)).toHaveAttribute('aria-pressed', 'false');
       await expect(card(/sábado 24/)).toHaveAttribute('aria-pressed', 'true');
+      await sr.expectSpoken('domingo 25 de octubre de 2026, disponibilidad moderada, not pressed');
     });
 
     await step('Espacio: selecciona la función y deselecciona la anterior', async () => {
@@ -145,6 +149,8 @@ export const Teclado = meta.story({
     await step('←: función anterior', async () => {
       await userEvent.keyboard('{ArrowLeft}');
       await expect(card(/sábado 24/)).toHaveFocus();
+      // Tras Espacio, la seleccionada es el domingo: el sábado ya se oye «not pressed»
+      await sr.expectSpoken('sábado 24 de octubre de 2026, not pressed');
     });
 
     await step('↓ y ↑: igual que → y ←', async () => {
@@ -184,5 +190,5 @@ export const Teclado = meta.story({
       await userEvent.tab({ shift: true });
       await expect(card(/viernes 30/)).toHaveFocus();
     });
-  }),
+  })),
 });
