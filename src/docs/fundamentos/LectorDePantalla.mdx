@@ -70,6 +70,28 @@ El lector virtual solo habla cuando cambia el foco o una región viva. Si una te
 
 Cuando falla, el mensaje dice qué se esperaba y lo último que anunció el lector.
 
+## Notas aclaratorias
+
+Si un componente no anuncia nada a propósito, o se anuncia de una forma que puede parecer un fallo, explícalo en la pestaña con `parameters.screenReader.note`. En el `meta`, sale en todas sus historias:
+
+```tsx
+const meta = preview.meta({
+  component: Tooltip,
+  parameters: {
+    screenReader: {
+      note: {
+        title: 'Oculto a los lectores de pantalla, a propósito',
+        body: `El Tooltip lleva \`aria-hidden="true"\`…
+
+Segundo párrafo, tras una línea en blanco.`,
+      },
+    },
+  },
+});
+```
+
+Los párrafos se separan con una línea en blanco y el texto entre comillas invertidas sale como código.
+
 ## Por qué este enfoque
 
 Comparamos las opciones del mercado antes de elegir:

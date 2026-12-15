@@ -2,9 +2,9 @@
 import React, { useEffect, useSyncExternalStore } from 'react';
 import { AddonPanel, Button } from 'storybook/internal/components';
 import { FORCE_REMOUNT, STORY_FINISHED } from 'storybook/internal/core-events';
-import { addons, types, useStorybookState } from 'storybook/manager-api';
+import { addons, types, useParameter, useStorybookState } from 'storybook/manager-api';
 import { styled } from 'storybook/theming';
-import { ADDON_ID, EVENTS, PANEL_ID, type ScreenReaderLog } from './constants';
+import { ADDON_ID, EVENTS, PANEL_ID, type ScreenReaderLog, type ScreenReaderParameters } from './constants';
 
 /**
  * Pestaña «Lector de pantalla»: muestra lo que anuncia el lector de pantalla virtual en la
@@ -125,6 +125,29 @@ const Status = styled.span<{ failed?: boolean }>(({ theme, failed }) => ({
   color: failed ? theme.color.negativeText : theme.color.positiveText,
 }));
 
+const Note = styled.aside(({ theme }) => ({
+  display: 'grid',
+  gap: 6,
+  maxWidth: 720,
+  padding: '10px 14px',
+  borderRadius: theme.appBorderRadius,
+  borderLeft: `4px solid ${theme.color.secondary}`,
+  background: theme.background.hoverable,
+  '& p': { margin: 0 },
+  '& code': { fontFamily: theme.typography.fonts.mono, fontSize: theme.typography.size.s1 },
+}));
+
+const NoteTitle = styled.h2(({ theme }) => ({
+  margin: 0,
+  fontSize: theme.typography.size.s2,
+  fontWeight: theme.typography.weight.bold,
+}));
+
+/** Un párrafo de la nota, con el texto entre `comillas invertidas` como código. */
+function NoteParagraph({ text }: { text: string }) {
+  return <p>{text.split(/`([^`]+)`/).map((part, i) => (i % 2 ? <code key={i}>{part}</code> : part))}</p>;
+}
+
 function LogList({ log }: { log: ScreenReaderLog }) {
   if (log.steps.length === 0) return <Silence>El lector no ha anunciado nada.</Silence>;
   return (
@@ -152,6 +175,7 @@ function Panel({ active }: { active: boolean }) {
   const { storyId } = useStorybookState();
   useSyncExternalStore(subscribe, () => version);
   const entry = logs.get(storyId) ?? {};
+  const { note } = useParameter<ScreenReaderParameters>('screenReader', {});
 
   // Al abrir la pestaña en una historia ya pintada, se recorre sola
   useEffect(() => {
@@ -165,6 +189,15 @@ function Panel({ active }: { active: boolean }) {
         del DOM y de las especificaciones de W3C: los roles y estados salen en inglés («button», «selected») y la
         forma de hablar no es la de VoiceOver ni la de NVDA. No sustituye a probar con un lector real.
       </Intro>
+
+      {note && (
+        <Note aria-labelledby="sr-note">
+          <NoteTitle id="sr-note">{note.title}</NoteTitle>
+          {note.body.split(/\n\s*\n/).map((paragraph, i) => (
+            <NoteParagraph key={i} text={paragraph.trim()} />
+          ))}
+        </Note>
+      )}
 
       <Section aria-labelledby="sr-test">
         <Heading id="sr-test">
