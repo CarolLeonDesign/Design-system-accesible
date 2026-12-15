@@ -14,27 +14,11 @@
 import { readdir, readFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { pendingA11y as pending } from './a11y-pending.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const componentsDir = path.join(root, 'src/components');
 
-/**
- * Componentes que aún no se han adaptado al estándar. Se van quitando a medida que se auditan
- * con /figma-to-code. No añadas componentes nuevos aquí.
- */
-const pending = new Set([
-  'Availability',
-  'Icon',
-  'MapSeats',
-  'MapZones',
-  'NavBar',
-  'Notification',
-  'SeatsTypes',
-  'TextField',
-  'Ticket',
-  'TimerAdvice',
-  'Tooltip',
-]);
 
 const exists = (p) => access(p).then(() => true, () => false);
 

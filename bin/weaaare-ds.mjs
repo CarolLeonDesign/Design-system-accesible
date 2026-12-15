@@ -14,8 +14,10 @@
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const pkgDir = path.resolve(import.meta.dirname, '..');
+// fileURLToPath y no import.meta.dirname: funciona también en Node < 20.11
+const pkgDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(readFileSync(path.join(pkgDir, 'package.json'), 'utf8'));
 const docsDir = path.join(pkgDir, 'lib/docs');
 const BEGIN = /<!-- BEGIN:weaaare-ds-agent-rules[^>]*-->/;
@@ -48,8 +50,20 @@ if (!existsSync(blockFile)) {
   console.error(`No está ${path.relative(process.cwd(), blockFile)}: el paquete está incompleto. Reinstálalo.`);
   process.exit(1);
 }
-const block = readFileSync(blockFile, 'utf8').trim();
 const target = path.resolve(option('--file') ?? 'AGENTS.md');
+// El bloque viene con la ruta de un proyecto normal (node_modules/<paquete>/lib/docs). Se cambia por
+// la ruta real desde la carpeta del archivo, que en un monorepo puede ser otra (apps/web/node_modules/…).
+// Si existe la ruta habitual se usa esa (con pnpm, import.meta.url apunta al almacén .pnpm).
+const usual = `node_modules/${pkg.name}/lib/docs`;
+// Si no, la del node_modules desde el que se ejecuta (`cd apps/web && npx weaaare-ds agents-md --file ../../AGENTS.md`).
+const fromCwd = path.join(process.cwd(), usual);
+const docsFromTarget = existsSync(path.join(path.dirname(target), usual))
+  ? usual
+  : path
+      .relative(path.dirname(target), existsSync(fromCwd) ? fromCwd : docsDir)
+      .split(path.sep)
+      .join('/');
+const block = readFileSync(blockFile, 'utf8').trim().replaceAll(`node_modules/${pkg.name}/lib/docs`, docsFromTarget);
 const name = path.relative(process.cwd(), target);
 const current = existsSync(target) ? readFileSync(target, 'utf8') : '';
 

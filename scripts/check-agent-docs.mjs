@@ -13,6 +13,7 @@
 import { readdir, readFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { exportedComponents } from './agent-docs/exports.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const docsDir = path.join(root, 'lib/docs');
@@ -33,12 +34,7 @@ if (!(await exists(docsDir))) {
 }
 
 // Componentes publicados (las carpetas que exporta src/index.ts)
-const indexSource = await readFile(path.join(root, 'src/index.ts'), 'utf8');
-const folders = new Set(
-  [...indexSource.matchAll(/^export \{([^}]+)\} from '\.\/components\/([^/']+)\//gm)]
-    .filter(([, names]) => names.split(',').some((n) => /^[A-Z]/.test(n.trim())))
-    .map((m) => m[2]),
-);
+const folders = new Set((await exportedComponents(root)).keys());
 
 // tokens.ts no importa nada: Node lo lee directamente (type stripping)
 const { tokens, textStyles, effectStyles } = await import(pathToFileURL(path.join(root, 'src/tokens/tokens.ts')).href);

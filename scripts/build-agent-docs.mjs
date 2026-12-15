@@ -32,6 +32,8 @@ import remarkGfm from 'remark-gfm';
 import remarkStringify from 'remark-stringify';
 import { mdxToMarkdownTree, parseMarkdown, phrasingText } from './agent-docs/mdx.mjs';
 import { parseStories } from './agent-docs/stories.mjs';
+import { exportedComponents } from './agent-docs/exports.mjs';
+import { pendingA11y } from './a11y-pending.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
@@ -66,26 +68,9 @@ try {
   const effectByName = new Map(effectStyles.map((e) => [e.name, e]));
   const tokenCssVar = (name) => tokenByName.get(name)?.cssVar ?? effectByName.get(name)?.cssVar;
 
-  // ---------- qué publica el paquete (src/index.ts) ----------
-  const indexSource = await readFile(path.join(root, 'src/index.ts'), 'utf8');
-  /** carpeta → [{ name, file }] de los componentes exportados */
-  const exported = new Map();
-  for (const [, names, spec] of indexSource.matchAll(/^export \{([^}]+)\} from '\.\/components\/([^']+)';/gm)) {
-    const folder = spec.split('/')[0];
-    const file = path.join(componentsDir, `${spec}.tsx`);
-    for (const name of names.split(',').map((n) => n.trim()).filter(Boolean)) {
-      if (!/^[A-Z]/.test(name)) continue; // iconNames, utilidades…
-      if (!exported.has(folder)) exported.set(folder, []);
-      exported.get(folder).push({ name, file });
-    }
-  }
+  // ---------- qué publica el paquete (src/index.ts): carpeta → [{ name, file }] ----------
+  const exported = await exportedComponents(root);
   const libraryComponents = new Set([...exported.values()].flat().map((c) => c.name));
-
-  // Componentes aún sin auditar con /figma-to-code (lista de scripts/check-a11y-contracts.mjs)
-  const checkSource = await readFile(path.join(root, 'scripts/check-a11y-contracts.mjs'), 'utf8');
-  const pendingA11y = new Set(
-    [...(checkSource.match(/const pending = new Set\(\[([\s\S]*?)\]\)/)?.[1] ?? '').matchAll(/'(\w+)'/g)].map((m) => m[1]),
-  );
 
   // ---------- utilidades que usa el transformador de MDX ----------
   const turndown = new TurndownService({ headingStyle: 'atx', codeBlockStyle: 'fenced', bulletListMarker: '-', emDelimiter: '_' });
@@ -237,8 +222,15 @@ try {
   const stringify = (children, outFile) => {
     (function fixLinks(nodes) {
       for (const node of nodes) {
+        // Enlace a una historia (`?path=/story/componentes-button--primary`) → la ficha del componente
+        if (node.type === 'link' && node.url.startsWith('?path=/story/')) {
+          const id = normalize(node.url.replace('?path=/story/', '').split('--')[0]);
+          const target = linkTargets.get(id);
+          if (!target) throw new Error(`${rel(outFile)}: enlace a una historia de un componente que no existe: ${node.url}`);
+          node.url = path.relative(path.dirname(outFile), target);
+        }
         if (node.type === 'link' && node.url.startsWith('?path=/docs/')) {
-          const id = normalize(node.url.replace('?path=/docs/', '').replace(/--docs$/, ''));
+          const id = normalize(node.url.replace('?path=/docs/', '').replace(/--docs(#.*)?$/, ''));
           const target = linkTargets.get(id);
           if (!target) throw new Error(`${rel(outFile)}: enlace a una página que no existe: ${node.url}`);
           node.url = path.relative(path.dirname(outFile), target);
