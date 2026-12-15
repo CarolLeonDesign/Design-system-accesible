@@ -42,6 +42,13 @@ No hay excepciones: los comentarios `stylelint-disable` se ignoran. Se permiten 
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
 
+## Documentación para agentes (va en el paquete)
+
+- Las fichas de Storybook (MDX), los contratos `*.a11y.ts`, el JSDoc de las props y las historias son también la documentación que leen los agentes de los proyectos que instalan la librería. No se escribe documentación aparte para agentes.
+- `npm run build:lib` la genera con `scripts/build-agent-docs.mjs` en `lib/docs/` (`llms.txt`, una ficha `.md` por componente, fundamentos, tokens, `components.json`) y genera la skill `skills/weaaare-design-system/SKILL.md`. Nada de eso se edita a mano ni se versiona en git; solo las plantillas de `scripts/agent-docs/`.
+- Los proyectos que usan la librería añaden el índice a su `AGENTS.md` con `npx weaaare-ds agents-md`.
+- `npm run check:agent-docs` comprueba lo generado (también en CI y antes de publicar). Si añades a un MDX un bloque que el generador no sabe convertir, el build falla: añade su transformador en `scripts/agent-docs/mdx.mjs`.
+
 ## Storybook
 
 For every change to how the UI looks (you create, change, or delete a component, story, style, theme, or design token), follow these steps in order. First invoke the Storybook skills of steps 1 and 2, before you edit any file. Then follow each skill at its step.

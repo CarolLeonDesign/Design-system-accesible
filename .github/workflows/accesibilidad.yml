@@ -1,5 +1,6 @@
 # Comprobaciones de cada pull request: nada llega a main sin su contrato APG,
-# sin pasar el lint (con la regla de tokens) y el build, o con historias que fallan (play + axe).
+# sin pasar el lint (con la regla de tokens) y el build, con historias que fallan (play + axe)
+# o con una ficha MDX que no se puede convertir en la documentación para agentes del paquete.
 name: Accesibilidad y calidad
 
 on:
@@ -37,6 +38,9 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Documentación para agentes (la que va en el paquete)
+        run: npm run build:lib && npm run check:agent-docs
 
       - name: Navegador para los tests
         run: npx playwright install --with-deps chromium

@@ -40,6 +40,10 @@ import { Button } from '@carolleondesign/design-system';
 
 `styles.css` trae los tokens, la fuente Roboto y los estilos de todos los componentes; `tokens.css` trae solo las variables CSS. Los pasos completos, y cómo se publica una versión nueva, están en el `README.md` del repositorio.
 
+## Documentación para agentes de IA
+
+El paquete incluye esta misma documentación en Markdown, de su misma versión, para que los agentes de IA del proyecto que lo instala la lean sin Storybook: el índice está en `node_modules/@carolleondesign/design-system/lib/docs/llms.txt`. Con `npx weaaare-ds agents-md` se añade al `AGENTS.md` del proyecto. Se genera de estas páginas al construir la librería, así que lo que se escribe aquí es lo que leen los agentes.
+
 ## Cómo se actualizan los tokens
 
 1. Se exportan de Figma las variables y los estilos a `tokens/figma-variables.json`.
