@@ -1,0 +1,156 @@
+// El manager de Storybook compila JSX con React.createElement: hace falta React en el ámbito.
+import React, { useEffect, useSyncExternalStore } from 'react';
+import { AddonPanel } from 'storybook/internal/components';
+import { STORY_FINISHED } from 'storybook/internal/core-events';
+import { addons, types, useStorybookApi } from 'storybook/manager-api';
+import { styled } from 'storybook/theming';
+import { ADDON_ID, EVENTS, PANEL_ID, type TokensResponse, type UsedToken } from './constants';
+
+/**
+ * Pestaña «Tokens»: los tokens de Figma que usa el componente de la historia abierta, sacados de su CSS.
+ * Es interfaz de Storybook, no del sistema de diseño: usa su tema, no tokens.
+ */
+
+const data = new Map<string, TokensResponse>();
+const listeners = new Set<() => void>();
+let version = 0;
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
+
+/** `./src/components/Button/Button.stories.tsx` → `Button` */
+const componentOf = (importPath?: string) => importPath?.match(/\/components\/([^/]+)\//)?.[1];
+
+const request = (component: string) => addons.getChannel().emit(EVENTS.REQUEST, { component });
+
+const Wrapper = styled.div(({ theme }) => ({
+  padding: 16,
+  display: 'grid',
+  gap: 16,
+  fontSize: theme.typography.size.s2,
+  color: theme.color.defaultText,
+}));
+const Intro = styled.p(({ theme }) => ({ margin: 0, color: theme.textMutedColor, maxWidth: 720 }));
+const Section = styled.section({ display: 'grid', gap: 8 });
+const Heading = styled.h2(({ theme }) => ({
+  margin: 0,
+  fontSize: theme.typography.size.s2,
+  fontWeight: theme.typography.weight.bold,
+  color: theme.color.defaultText,
+}));
+const Count = styled.span(({ theme }) => ({ color: theme.textMutedColor, fontWeight: theme.typography.weight.regular }));
+const List = styled.ul(({ theme }) => ({
+  margin: 0,
+  padding: 0,
+  listStyle: 'none',
+  border: `1px solid ${theme.appBorderColor}`,
+  borderRadius: theme.appBorderRadius,
+}));
+const Row = styled.li(({ theme }) => ({
+  display: 'grid',
+  gridTemplateColumns: '20px 1fr',
+  gap: 12,
+  alignItems: 'start',
+  padding: '6px 12px',
+  '& + &': { borderTop: `1px solid ${theme.appBorderColor}` },
+}));
+const Swatch = styled.span<{ color?: string }>(({ theme, color }) => ({
+  width: 20,
+  height: 20,
+  borderRadius: 4,
+  border: `1px solid ${theme.appBorderColor}`,
+  background: color ?? 'transparent',
+}));
+const Mono = styled.code(({ theme }) => ({ fontFamily: theme.typography.fonts.mono, fontSize: theme.typography.size.s1 }));
+const Muted = styled.span(({ theme }) => ({ color: theme.textMutedColor, fontSize: theme.typography.size.s1 }));
+const Name = styled.span({ fontWeight: 600 });
+const Text = styled.span({ display: 'grid', gap: 2, minWidth: 0, overflowWrap: 'anywhere' });
+
+function Row_({ item }: { item: UsedToken }) {
+  return (
+    <Row>
+      {item.kind === 'color' ? <Swatch aria-hidden="true" color={item.value} /> : <span aria-hidden="true" />}
+      <Text>
+        <Name>{item.name.split('/').join(' / ')}</Name>
+        <Mono>{item.cssVar}</Mono>
+        <Muted>
+          {item.value}
+          {item.alias ? ` · ${item.alias.split('/').join(' / ')}` : ''}
+        </Muted>
+      </Text>
+    </Row>
+  );
+}
+
+function Panel({ active }: { active: boolean }) {
+  const api = useStorybookApi();
+  useSyncExternalStore(subscribe, () => version);
+  const component = componentOf(api.getCurrentStoryData()?.importPath);
+  const response = component ? data.get(component) : undefined;
+
+  // El preview puede no estar listo al abrir la pestaña: se vuelve a pedir hasta que responde
+  const loaded = Boolean(response);
+  useEffect(() => {
+    if (!active || !component || loaded) return;
+    request(component);
+    const retry = setInterval(() => request(component), 500);
+    return () => clearInterval(retry);
+  }, [active, component, loaded]);
+
+  const total = response?.groups.reduce((n, g) => n + g.items.length, 0) ?? 0;
+
+  return (
+    <Wrapper>
+      <Intro>
+        Los tokens de Figma que usa el CSS de <strong>{component}</strong>, con su variable CSS y su valor final. Se
+        leen del código, así que siempre están al día. Si el componente incluye otros componentes (por ejemplo un
+        Button), los tokens de estos se ven en su propia página.
+      </Intro>
+      {!response ? (
+        <Muted>Cargando…</Muted>
+      ) : total === 0 ? (
+        <Muted>Este componente no usa tokens.</Muted>
+      ) : (
+        response.groups.map((group) => (
+          <Section key={group.title} aria-label={group.title}>
+            <Heading>
+              {group.title} <Count>· {group.items.length}</Count>
+            </Heading>
+            <List>
+              {group.items.map((item) => (
+                <Row_ key={item.cssVar} item={item} />
+              ))}
+            </List>
+          </Section>
+        ))
+      )}
+    </Wrapper>
+  );
+}
+
+addons.register(ADDON_ID, (api) => {
+  const channel = addons.getChannel();
+  channel.on(EVENTS.RESPONSE, (response: TokensResponse) => {
+    data.set(response.component, response);
+    version++;
+    listeners.forEach((listener) => listener());
+  });
+  // Si la pestaña se abrió antes de que el preview estuviera listo, se vuelve a pedir al terminar la historia
+  channel.on(STORY_FINISHED, () => {
+    const component = componentOf(api.getCurrentStoryData()?.importPath);
+    if (component && !data.has(component) && api.getSelectedPanel() === PANEL_ID) request(component);
+  });
+
+  addons.add(PANEL_ID, {
+    type: types.PANEL,
+    title: 'Tokens',
+    // Solo en las historias de componentes: Fundamentos no tiene tokens propios que listar
+    match: ({ viewMode, storyId }) => viewMode === 'story' && Boolean(storyId?.startsWith('componentes-')),
+    render: ({ active }) => (
+      <AddonPanel active={Boolean(active)}>
+        <Panel active={Boolean(active)} />
+      </AddonPanel>
+    ),
+  });
+});
