@@ -50,14 +50,50 @@ const modifierLabel = (modifier: string) => {
 
 type Usage = { cssVar: string; section: string; state: string };
 
-/** Modificadores y estado de un selector, p. ej. `.button--secondary.button--on-dark:hover:not(:disabled)`. */
-function describeSelector(selector: string): { section: string; state: string } {
+/** `focus-ring` → «Focus ring». */
+const elementLabel = (element: string) => {
+  const text = element.replace(/-/g, ' ');
+  return text.charAt(0).toUpperCase() + text.slice(1);
+};
+
+/** Una clase BEM: `button--primary` (bloque + modificador), `map-seats__seat--rate-b` (elemento + modificador). */
+const parseClass = (name: string) => {
+  const match = name.match(/^[a-z0-9-]+?(?:__([a-z0-9]+(?:-[a-z0-9]+)*))?(?:--([a-z0-9-]+))?$/);
+  return { element: match?.[1], modifier: match?.[2] };
+};
+
+/** Elementos que tienen modificadores en el CSS (`__seat--rate-b`): su regla base también es una variante. */
+function elementsWithModifiers(css: string): Set<string> {
+  const found = new Set<string>();
+  for (const [, element] of css.matchAll(/\.[a-z0-9-]+?__([a-z0-9]+(?:-[a-z0-9]+)*)--[a-z0-9-]+/g)) found.add(element);
+  return found;
+}
+
+/**
+ * Sección y estado de un selector, p. ej. `.button--secondary.button--on-dark:hover:not(:disabled)`.
+ * Los modificadores de un elemento llevan el nombre del elemento («Seat · Rate B»), y la regla base de un
+ * elemento con modificadores se llama como el elemento («Seat»): no es «Común» porque es una variante más.
+ */
+function describeSelector(selector: string, withModifiers: Set<string>): { section: string; state: string } {
   const clean = selector.replace(/:not\([^)]*\)/g, '');
-  const modifiers = [...clean.matchAll(/\.[\w-]*?--([\w-]+)/g)].map((m) => modifierLabel(m[1]));
+  const labels: string[] = [];
+  for (const [, name] of clean.matchAll(/\.([\w-]+)/g)) {
+    const { element, modifier } = parseClass(name);
+    if (!modifier) continue;
+    labels.push(element ? `${elementLabel(element)} · ${modifierLabel(modifier)}` : modifierLabel(modifier));
+  }
+  // El elemento al que se aplica la regla es el de la última parte del selector
+  const target = clean.trim().split(/[\s>+~]+/).pop() ?? '';
+  const targetElement = target.match(/\.[a-z0-9-]+?__([a-z0-9]+(?:-[a-z0-9]+)*)(?![a-z0-9-])/)?.[1];
   const pseudo = clean.match(/:(hover|active|focus-visible|focus-within|focus|disabled)\b/);
   const attribute = clean.match(/\[([\w-]+)(?:="?([^"\]]*)"?)?\]/);
+  const section = labels.length
+    ? [...new Set(labels)].join(' · ')
+    : targetElement && withModifiers.has(targetElement)
+      ? elementLabel(targetElement)
+      : COMMON;
   return {
-    section: modifiers.length ? [...new Set(modifiers)].join(' · ') : COMMON,
+    section,
     state: pseudo ? pseudoLabel[pseudo[1]] : attribute ? (attribute[2] ? `${attribute[1]}=${attribute[2]}` : attribute[1]) : DEFAULT_STATE,
   };
 }
@@ -74,11 +110,13 @@ function usagesOf(component: string): Usage[] {
       }
       continue;
     }
-    for (const [, selectors, body] of stripComments(code).matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const css = stripComments(code);
+    const withModifiers = elementsWithModifiers(css);
+    for (const [, selectors, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
       const vars = [...body.matchAll(/var\(\s*(--[a-z0-9-]+)/g)].map((m) => m[1]);
       if (!vars.length) continue;
       for (const selector of selectors.split(',')) {
-        const { section, state } = describeSelector(selector);
+        const { section, state } = describeSelector(selector, withModifiers);
         for (const cssVar of vars) usages.push({ cssVar, section, state });
       }
     }
