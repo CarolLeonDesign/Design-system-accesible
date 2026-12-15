@@ -41,7 +41,7 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
-      # prepublishOnly ejecuta a11y:check, lint y build:lib antes de subir el paquete.
+      # prepublishOnly ejecuta a11y:check, lint, build:lib (con la documentación para agentes) y check:agent-docs antes de subir el paquete.
       - name: Publicar
         run: npm publish
         env:

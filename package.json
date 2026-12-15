@@ -12,7 +12,9 @@
     "registry": "https://npm.pkg.github.com"
   },
   "files": [
-    "lib"
+    "lib",
+    "skills",
+    "bin"
   ],
   "sideEffects": [
     "**/*.css"
@@ -20,6 +22,9 @@
   "main": "./lib/index.js",
   "module": "./lib/index.js",
   "types": "./lib/index.d.ts",
+  "bin": {
+    "weaaare-ds": "./bin/weaaare-ds.mjs"
+  },
   "exports": {
     ".": {
       "types": "./lib/index.d.ts",
@@ -27,6 +32,8 @@
     },
     "./styles.css": "./lib/style.css",
     "./tokens.css": "./lib/tokens.css",
+    "./llms.txt": "./lib/docs/llms.txt",
+    "./docs/*": "./lib/docs/*",
     "./package.json": "./package.json"
   },
   "scripts": {
@@ -40,8 +47,10 @@
     "a11y:check": "node scripts/check-a11y-contracts.mjs",
     "lint:tokens": "node scripts/check-tokens.mjs",
     "prepare": "simple-git-hooks",
-    "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/clean-lib-types.mjs",
-    "prepublishOnly": "npm run a11y:check && npm run lint && npm run build:lib"
+    "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/clean-lib-types.mjs && node scripts/build-agent-docs.mjs",
+    "prepublishOnly": "npm run a11y:check && npm run lint && npm run build:lib && npm run check:agent-docs",
+    "build:agent-docs": "node scripts/build-agent-docs.mjs",
+    "check:agent-docs": "node scripts/check-agent-docs.mjs"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -51,6 +60,7 @@
     "@chromatic-com/storybook": "latest",
     "@fontsource/roboto": "^5.3.1",
     "@guidepup/virtual-screen-reader": "^0.33.0",
+    "@joplin/turndown-plugin-gfm": "^1.0.71",
     "@storybook/addon-a11y": "^11.0.3",
     "@storybook/addon-docs": "^11.0.3",
     "@storybook/addon-vitest": "^11.0.3",
@@ -67,12 +77,18 @@
     "react": "^19.3.1",
     "react-docgen": "^8.0.2",
     "react-dom": "^19.3.1",
+    "remark-gfm": "^4.0.1",
+    "remark-mdx": "^3.1.1",
+    "remark-parse": "^11.0.0",
+    "remark-stringify": "^11.0.0",
     "simple-git-hooks": "2.14.0",
     "storybook": "^11.0.3",
     "storybook-addon-pseudo-states": "^11.0.3",
     "stylelint": "17.16.0",
     "stylelint-declaration-strict-value": "1.13.0",
+    "turndown": "^7.2.5",
     "typescript": "~7.0.2",
+    "unified": "^11.0.5",
     "vite": "^8.4.0",
     "vitest": "latest"
   },
