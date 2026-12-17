@@ -11,7 +11,7 @@ export default defineMain({
     "@storybook/addon-vitest",
     "@storybook/addon-a11y",
     "@storybook/addon-docs",
-    // Fuerza :hover, :active y :focus-visible para documentar los estados de Figma sin una prop State
+    // Fuerza :hover, :active y :focus-visible en las historias (parameters.pseudo). Su selector de la barra se oculta en manager.ts
     "storybook-addon-pseudo-states"
   ],
   "framework": "@storybook/react-vite",
