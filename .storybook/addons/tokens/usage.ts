@@ -1,4 +1,4 @@
-import { tokensOfComponent as fromSources, type TokenSection } from '../../../src/docs/token-usage';
+import { tokensOfVariant as fromSources, type ElementClasses, type TokenSection } from '../../../src/docs/token-usage';
 
 /**
  * CSS y TSX publicados de cada componente. La lógica está en src/docs/token-usage.ts, que comparte
@@ -9,4 +9,5 @@ const sources = import.meta.glob<string>(
   { query: '?raw', import: 'default', eager: true },
 );
 
-export const tokensOfComponent = (component: string): TokenSection[] => fromSources(component, sources);
+export const tokensOfVariant = (component: string, elements: ElementClasses[]): TokenSection[] =>
+  fromSources(component, sources, elements);
