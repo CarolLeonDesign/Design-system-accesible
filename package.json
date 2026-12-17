@@ -1,6 +1,6 @@
 {
   "name": "@carolleondesign/design-system",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Sistema de diseño accesible weAAAre: componentes React y tokens de Figma.",
   "license": "UNLICENSED",
   "type": "module",
