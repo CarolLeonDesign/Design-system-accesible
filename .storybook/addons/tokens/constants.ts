@@ -10,10 +10,11 @@ export const ADDON_ID = 'weaaare/tokens';
 export const PANEL_ID = `${ADDON_ID}/panel`;
 
 export const EVENTS = {
-  /** manager → preview: pide los tokens que usa un componente. */
+  /** manager → preview: pide los tokens de la variante que muestra una historia. */
   REQUEST: `${ADDON_ID}/request`,
-  /** preview → manager: los tokens del componente pedido. */
+  /** preview → manager: los tokens de la variante, al pedirlos y cada vez que la historia se vuelve a pintar. */
   RESPONSE: `${ADDON_ID}/response`,
 } as const;
 
-export type TokensResponse = { component: string; sections: TokenSection[] };
+export type TokensRequest = { component: string; storyId: string };
+export type TokensResponse = TokensRequest & { sections: TokenSection[] };

@@ -120,27 +120,87 @@ function describeSelector(selector: string, withModifiers: Set<string>): { secti
   };
 }
 
-/** Cada `var(--token)` de los archivos del componente, con la sección y el estado de su regla. */
-function usagesOf(component: string, sources: ComponentSources): Usage[] {
-  const usages: Usage[] = [];
+/** Una regla de CSS (un selector de una lista) con lo que hace falta para saber a qué elementos se aplica. */
+type Rule = {
+  /** Clases de la última parte del selector: el elemento al que se aplica. */
+  target: string[];
+  /** Clases del resto del selector (ancestros). */
+  context: string[];
+  specificity: number;
+  /** Posición en el CSS: a igual especificidad gana la última. */
+  order: number;
+  section: string;
+  state: string;
+  declarations: { property: string; vars: string[] }[];
+};
+
+/** Elemento del DOM de una historia: sus clases y las de sus ancestros. */
+export type ElementClasses = { own: string[]; ancestors: string[] };
+
+const classesOf = (selector: string) => [...selector.matchAll(/\.([\w-]+)/g)].map((m) => m[1]);
+
+/** Especificidad aproximada: clases + atributos + pseudoclases (sin contar `:not`, pero sí su argumento). */
+const specificityOf = (selector: string) =>
+  (selector.match(/\.[\w-]+/g)?.length ?? 0) +
+  (selector.match(/\[/g)?.length ?? 0) +
+  (selector.match(/(?<!:):(?!not\b)[\w-]+/g)?.length ?? 0);
+
+/** Las reglas de los CSS del componente, con su selector desglosado. También las que no usan tokens: pueden anular a otra. */
+function rulesOf(component: string, sources: ComponentSources): Rule[] {
+  const rules: Rule[] = [];
   for (const [path, code] of Object.entries(sources)) {
     const match = path.match(/components\/([^/]+)\/([^/]+)$/);
-    if (!match || match[1] !== component) continue;
-    if (match[2].endsWith('.tsx')) {
-      for (const [, cssVar] of code.matchAll(/var\(\s*(--[a-z0-9-]+)/g)) {
-        usages.push({ cssVar, section: COMMON, state: DEFAULT_STATE });
-      }
-      continue;
-    }
+    if (!match || match[1] !== component || !match[2].endsWith('.css')) continue;
     const css = stripComments(code);
     const withModifiers = elementsWithModifiers(css);
     for (const [, selectors, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-      const vars = [...body.matchAll(/var\(\s*(--[a-z0-9-]+)/g)].map((m) => m[1]);
-      if (!vars.length) continue;
+      const declarations = body
+        .split(';')
+        .map((declaration) => {
+          const i = declaration.indexOf(':');
+          const value = declaration.slice(i + 1);
+          return { property: declaration.slice(0, i).trim(), vars: [...value.matchAll(/var\(\s*(--[a-z0-9-]+)/g)].map((m) => m[1]) };
+        })
+        .filter((d) => d.property);
       for (const selector of selectors.split(',')) {
         const { section, state } = describeSelector(selector, withModifiers);
-        for (const cssVar of vars) usages.push({ cssVar, section, state });
+        const clean = selector.replace(/:not\([^)]*\)/g, '').trim();
+        const parts = clean.split(/[\s>+~]+/);
+        const target = classesOf(parts.pop() ?? '');
+        rules.push({
+          target,
+          context: classesOf(parts.join(' ')),
+          specificity: specificityOf(selector),
+          order: rules.length,
+          section,
+          state,
+          declarations,
+        });
       }
+    }
+  }
+  return rules;
+}
+
+/** Los `var(--token)` en línea del TSX del componente: no dependen de ninguna regla ni variante. */
+function inlineUsagesOf(component: string, sources: ComponentSources): Usage[] {
+  const usages: Usage[] = [];
+  for (const [path, code] of Object.entries(sources)) {
+    const match = path.match(/components\/([^/]+)\/([^/]+)$/);
+    if (!match || match[1] !== component || !match[2].endsWith('.tsx')) continue;
+    for (const [, cssVar] of code.matchAll(/var\(\s*(--[a-z0-9-]+)/g)) {
+      usages.push({ cssVar, section: COMMON, state: DEFAULT_STATE });
+    }
+  }
+  return usages;
+}
+
+/** Cada `var(--token)` de los archivos del componente, con la sección y el estado de su regla. */
+function usagesOf(component: string, sources: ComponentSources): Usage[] {
+  const usages = inlineUsagesOf(component, sources);
+  for (const rule of rulesOf(component, sources)) {
+    for (const { vars } of rule.declarations) {
+      for (const cssVar of vars) usages.push({ cssVar, section: rule.section, state: rule.state });
     }
   }
   return usages;
@@ -188,10 +248,11 @@ const stateRank = (state: string) => {
   return i === -1 ? STATE_ORDER.length : i;
 };
 
-export function tokensOfComponent(component: string, sources: ComponentSources): TokenSection[] {
+/** Agrupa los usos por sección, clase de token y variable, juntando los estados de cada token. */
+function sectionsOf(usages: Usage[]): TokenSection[] {
   // sección → grupo → variable → token con sus estados
   const sections = new Map<string, Map<string, Map<string, UsedToken>>>();
-  for (const { cssVar, section, state } of usagesOf(component, sources)) {
+  for (const { cssVar, section, state } of usages) {
     const found = resolve(cssVar);
     if (!found) continue;
     if (!sections.has(section)) sections.set(section, new Map());
@@ -216,4 +277,57 @@ export function tokensOfComponent(component: string, sources: ComponentSources):
     }));
     return { title, groups: result };
   });
+}
+
+/** Todos los tokens del componente, por variante y por estado. */
+export const tokensOfComponent = (component: string, sources: ComponentSources): TokenSection[] =>
+  sectionsOf(usagesOf(component, sources));
+
+/** `notification--info` → «Info»; las clases de elemento (`map-seats__seat--rate-b`) no cuentan. */
+const BLOCK_MODIFIER = /^([a-z0-9-]+?)--([a-z0-9-]+)$/;
+
+/**
+ * Los tokens de la variante que se está mostrando: solo los de las reglas que de verdad se aplican a los
+ * elementos de la historia (`elements`, sacados de su DOM), sean comunes o propios de la variante. Si dos reglas
+ * dan valor a la misma propiedad, solo cuenta la que gana en la cascada: «Secondary · On dark» no incluye los
+ * tokens de On light. Devuelve una sola sección, titulada con los modificadores de la variante.
+ */
+export function tokensOfVariant(component: string, sources: ComponentSources, elements: ElementClasses[]): TokenSection[] {
+  const rules = rulesOf(component, sources);
+  const usages = inlineUsagesOf(component, sources);
+
+  for (const element of elements) {
+    const own = new Set(element.own);
+    const reachable = new Set([...element.own, ...element.ancestors]);
+    // propiedad + estado → la regla que gana en este elemento
+    const winners = new Map<string, Rule>();
+    for (const rule of rules) {
+      if (!rule.target.every((c) => own.has(c)) || !rule.context.every((c) => reachable.has(c))) continue;
+      for (const { property } of rule.declarations) {
+        const key = `${property}|${rule.state}`;
+        const current = winners.get(key);
+        if (!current || rule.specificity > current.specificity || (rule.specificity === current.specificity && rule.order > current.order)) {
+          winners.set(key, rule);
+        }
+      }
+    }
+    for (const [key, rule] of winners) {
+      const property = key.slice(0, key.indexOf('|'));
+      for (const cssVar of rule.declarations.find((d) => d.property === property)?.vars ?? []) {
+        usages.push({ cssVar, section: '', state: rule.state });
+      }
+    }
+  }
+
+  // Título: los modificadores del bloque que lleva la historia («Secondary · On dark · Size L»)
+  const blocks = new Set(rules.flatMap((r) => [...r.target, ...r.context]).map((c) => c.split(/__|--/)[0]));
+  const modifiers = elements
+    .flatMap((e) => e.own)
+    .map((c) => c.match(BLOCK_MODIFIER))
+    .filter((m): m is RegExpMatchArray => Boolean(m) && blocks.has(m![1]))
+    .map((m) => modifierLabel(m[2]));
+  const title = [...new Set(modifiers)].join(' · ') || 'Por defecto';
+
+  const [section] = sectionsOf(usages.map((u) => ({ ...u, section: title })));
+  return section ? [section] : [];
 }
