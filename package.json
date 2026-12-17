@@ -42,6 +42,7 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
+    "build:web": "npm run lint:tokens && npm run build-storybook && npm run build:agent-docs && node scripts/agent-docs-web.mjs",
     "tokens": "node scripts/build-tokens.mjs",
     "a11y:check": "node scripts/check-a11y-contracts.mjs",
     "lint:tokens": "node scripts/check-tokens.mjs",

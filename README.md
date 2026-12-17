@@ -71,6 +71,8 @@ El bloque le dice al agente que una tarea de interfaz no está terminada hasta q
 
 Todo esto se genera en cada build a partir de las mismas fichas que se ven en Storybook (`npm run build:lib`, con `scripts/build-agent-docs.mjs`): las reglas de `check` salen de los tipos de las props, los contratos de accesibilidad, los tokens y la etiqueta `@alias` del JSDoc de cada componente. Se comprueba con `npm run check:agent-docs`, que también falla si un ejemplo de la documentación usa un valor de prop que ya no existe. Cuánto ayuda a un agente se mide con la evaluación de [`evals/agent-docs/`](evals/agent-docs/).
 
+La misma documentación se publica con el Storybook de Vercel, para los agentes que no tienen el paquete instalado: el índice está en `/llms.txt` y las fichas en `/docs/` (por ejemplo, `/docs/components/Button.md`). Es la de la última versión; quien tiene el paquete debe leer la suya, en `node_modules`.
+
 ## Desarrollo
 
 | Script | Qué hace |
@@ -81,6 +83,7 @@ Todo esto se genera en cada build a partir de las mismas fichas que se ven en St
 | `npm run a11y:check` | Contratos de accesibilidad (APG) |
 | `npm run build:lib` | Genera la librería en `lib/`, con la documentación para agentes y el CLI `weaaare-ds` (`npm run build` genera la app demo en `dist/`) |
 | `npm run check:agent-docs` | Comprueba la documentación para agentes generada |
+| `npm run build:web` | Build de Vercel: Storybook con `/llms.txt` y la documentación para agentes en `/docs/` |
 
 ## Publicar una versión
 

@@ -49,6 +49,7 @@ No hay excepciones: los comentarios `stylelint-disable` se ignoran. Se permiten 
 - Las reglas para quien usa la librería salen del apartado «Cómo se usa en un proyecto» de `src/docs/Introduccion.mdx`. Los otros nombres con que se busca un componente (`Input` → `TextField`) van en una etiqueta `@alias` de su JSDoc.
 - `npx weaaare-ds check` (código en `scripts/cli/check.mjs`) revisa el código de los proyectos que usan la librería con las reglas de `rules.json`. No escribas reglas a mano: salen de los tipos, los contratos a11y y los tokens.
 - Los proyectos que usan la librería añaden el índice a su `AGENTS.md` con `npx weaaare-ds agents-md`.
+- El build de Vercel (`npm run build:web`) publica también la documentación en el Storybook: `/llms.txt` y `/docs/` (`scripts/agent-docs-web.mjs`).
 - `npm run check:agent-docs` comprueba lo generado (también en CI y antes de publicar), incluidos los valores de props de todos los ejemplos. Si añades a un MDX un bloque que el generador no sabe convertir, el build falla: añade su transformador en `scripts/agent-docs/mdx.mjs`.
 
 ## Storybook
