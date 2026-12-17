@@ -32,6 +32,8 @@ const SHAPES: Record<ZoneId, { d: string; transform: string; label: { x: number;
  * Plano general del teatro para elegir zona. Cada zona es un botón con su nombre;
  * las agotadas siguen recibiendo el foco y se anuncian como «butacas agotadas» con `aria-disabled`.
  * La zona de impares (sombreada) no se puede comprar y está oculta a los lectores.
+ *
+ * @alias ZoneMap, Plano del teatro
  */
 export function MapZones({ soldOut = [], onSelect, className }: MapZonesProps) {
   const activate = (zone: ZoneId) => {

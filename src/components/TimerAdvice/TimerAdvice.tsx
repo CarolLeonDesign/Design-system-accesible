@@ -35,6 +35,8 @@ const MILESTONES = [
  * Aviso del tiempo que queda para completar la compra, con un botón para ampliarlo (WCAG 2.2.1).
  * El contenedor es `role="timer"`, que no anuncia cada segundo; los hitos se anuncian en regiones vivas aparte
  * y nunca se mueve el foco.
+ *
+ * @alias Timer, Countdown, Temporizador, Cuenta atrás
  */
 export function TimerAdvice({ timeLeft, onExtend, className, ...rest }: TimerAdviceProps) {
   const { visible, spoken } = formatTime(timeLeft);

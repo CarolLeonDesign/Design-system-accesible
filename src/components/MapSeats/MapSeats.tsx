@@ -79,6 +79,8 @@ function neighbour(seats: Seat[], from: Seat, key: string): Seat | undefined {
  * Plano de butacas de una zona. Cada butaca es un botón con `aria-pressed` y un nombre completo
  * (zona, fila, asiento, tarifa y precio). El plano es una sola parada de tabulación: las flechas
  * recorren las butacas y Espacio o Enter seleccionan. Los cambios se anuncian en `role="status"`.
+ *
+ * @alias SeatMap, Plano de butacas
  */
 export function MapSeats({ zone = '1', state = 'Default', ...rest }: MapSeatsProps) {
   // Cambiar de zona o de ocupación reinicia el plano

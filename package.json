@@ -13,7 +13,6 @@
   },
   "files": [
     "lib",
-    "skills",
     "bin"
   ],
   "sideEffects": [
@@ -47,9 +46,10 @@
     "a11y:check": "node scripts/check-a11y-contracts.mjs",
     "lint:tokens": "node scripts/check-tokens.mjs",
     "prepare": "simple-git-hooks",
-    "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/clean-lib-types.mjs && node scripts/build-agent-docs.mjs",
+    "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/clean-lib-types.mjs && npm run build:cli && node scripts/build-agent-docs.mjs",
     "prepublishOnly": "npm run a11y:check && npm run lint && npm run build:lib && npm run check:agent-docs",
     "build:agent-docs": "node scripts/build-agent-docs.mjs",
+    "build:cli": "rolldown scripts/cli/check.mjs --file lib/cli/check.mjs --format esm --platform node",
     "check:agent-docs": "node scripts/check-agent-docs.mjs"
   },
   "peerDependencies": {

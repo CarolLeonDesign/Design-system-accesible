@@ -24,6 +24,8 @@ export interface TicketSelectorProps extends Omit<ButtonHTMLAttributes<HTMLButto
 /**
  * Tarjeta seleccionable con una zona del teatro, su rango de precios y las entradas disponibles.
  * Es un botón con `aria-pressed`; el grupo va en una lista `<ul aria-label="Zonas entradas">`.
+ *
+ * @alias ZoneSelector, Selector de zona
  */
 export function TicketSelector({
   zone,

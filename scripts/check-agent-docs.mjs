@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 /**
  * Comprueba la documentación para agentes que genera scripts/build-agent-docs.mjs antes de publicarla:
- *  - cada componente exportado en src/index.ts tiene su ficha, y la skill y el índice los listan todos;
+ *  - cada componente exportado en src/index.ts tiene su ficha, y el índice y el bloque de AGENTS.md los listan todos;
  *  - ningún .md tiene JSX sin convertir, `[object Object]` ni `undefined` fuera de los bloques de código;
  *  - los enlaces relativos llevan a archivos que existen;
  *  - cada `--token` citado existe en src/tokens/tokens.ts;
  *  - la versión de todos los archivos es la de package.json;
- *  - el índice (llms.txt), la skill y el bloque de AGENTS.md caben en su presupuesto de tamaño.
+ *  - los ejemplos de código usan valores de props que existen (con las reglas de `npx weaaare-ds check`),
+ *    para que la ficha no enseñe un valor que el componente ya no acepta;
+ *  - el índice (llms.txt) cabe en su presupuesto y el bloque de AGENTS.md tiene menos de 60 líneas
+ *    y la orden de comprobar con `npx weaaare-ds check`.
  *
  * Uso: npm run check:agent-docs   (después de npm run build:lib)
  */
@@ -14,16 +17,18 @@ import { readdir, readFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { exportedComponents } from './agent-docs/exports.mjs';
+import { check } from './cli/check.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const docsDir = path.join(root, 'lib/docs');
-const skillFile = path.join(root, 'skills/weaaare-design-system/SKILL.md');
 const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
 const exists = (p) => access(p).then(() => true, () => false);
 const rel = (p) => path.relative(root, p);
 
 /** Tamaño máximo en bytes: son índices que el agente carga enteros, no documentación. */
-const BUDGET = { 'llms.txt': 8_000, 'SKILL.md': 6_000, 'agents-block.md': 6_000 };
+const BUDGET = { 'llms.txt': 8_000, 'agents-block.md': 6_000 };
+/** El bloque de AGENTS.md se lee en cada tarea: es un índice que cabe en una pantalla. */
+const BLOCK_MAX_LINES = 60;
 
 const errors = [];
 const fail = (file, message) => errors.push(`${rel(file)}: ${message}`);
@@ -39,17 +44,16 @@ const folders = new Set((await exportedComponents(root)).keys());
 // tokens.ts no importa nada: Node lo lee directamente (type stripping)
 const { tokens, textStyles, effectStyles } = await import(pathToFileURL(path.join(root, 'src/tokens/tokens.ts')).href);
 const knownVars = new Set([...tokens, ...effectStyles].map((t) => t.cssVar));
-// Los estilos de texto son tres variables por estilo (`--text-s-bold-fontsize`…)
+// Los estilos de texto son tres variables por estilo (`--text-s-bold-fontsize`…); `--text-s-bold` no existe
 for (const style of textStyles) {
   const prefix = `--${style.name.toLowerCase().replace(/[\s/]+/g, '-')}`;
-  knownVars.add(prefix);
   for (const part of ['fontsize', 'lineheight', 'fontweight']) knownVars.add(`${prefix}-${part}`);
 }
 
-const files = [
-  ...(await readdir(docsDir, { recursive: true })).map((f) => path.join(docsDir, f)),
-  skillFile,
-].filter((f) => /\.(md|txt)$/.test(f));
+const files = (await readdir(docsDir, { recursive: true })).map((f) => path.join(docsDir, f)).filter((f) => /\.(md|txt)$/.test(f));
+const rules = JSON.parse(await readFile(path.join(docsDir, 'rules.json'), 'utf8').catch(() => '{}'));
+if (rules.version !== pkg.version) fail(path.join(docsDir, 'rules.json'), `versión ${rules.version} y package.json dice ${pkg.version}`);
+const snippets = [];
 
 for (const folder of folders) {
   if (!(await exists(path.join(docsDir, 'components', `${folder}.md`)))) fail(path.join(docsDir, 'components'), `falta ${folder}.md`);
@@ -72,11 +76,11 @@ for (const file of files) {
   if (/\bundefined\b/.test(text)) fail(file, 'contiene «undefined»');
 
   // Versión
-  if (name.endsWith('.md') && name !== 'SKILL.md' && name !== 'agents-block.md') {
+  if (name.endsWith('.md') && name !== 'agents-block.md') {
     const version = md.match(/^version: "([^"]+)"$/m)?.[1];
     if (version !== pkg.version) fail(file, `versión ${version} y package.json dice ${pkg.version}`);
   }
-  if ((name === 'SKILL.md' || name === 'agents-block.md' || name === 'llms.txt') && !md.includes(pkg.version)) {
+  if ((name === 'agents-block.md' || name === 'llms.txt') && !md.includes(pkg.version)) {
     fail(file, `no dice la versión ${pkg.version}`);
   }
 
@@ -100,28 +104,41 @@ for (const file of files) {
     if (!knownVars.has(cssVar) && !/^--(token|docs|swatch|check|help|file)$/.test(cssVar)) fail(file, `token que no existe: ${cssVar}`);
   }
 
+  // Ejemplos de código: se comprueban después, todos juntos
+  for (const m of md.matchAll(/```(?:tsx|jsx)\n([\s\S]*?)```/g)) {
+    snippets.push({ file: `${file}#L${md.slice(0, m.index).split('\n').length}.tsx`, text: m[1] });
+  }
+
   if (BUDGET[name] && Buffer.byteLength(md) > BUDGET[name]) fail(file, `${Buffer.byteLength(md)} bytes; el máximo es ${BUDGET[name]}`);
 }
 
-// La skill y el bloque de AGENTS.md listan exactamente los componentes publicados
-for (const file of [skillFile, path.join(docsDir, 'agents-block.md'), path.join(docsDir, 'llms.txt')]) {
-  if (!(await exists(file))) continue;
-  const md = await readFile(file, 'utf8');
-  const listed = new Set([...md.matchAll(/components\/(\w+)\.md/g)].map((m) => m[1]));
+// El índice y el bloque de AGENTS.md listan exactamente los componentes publicados
+const blockFile = path.join(docsDir, 'agents-block.md');
+const lists = {
+  [path.join(docsDir, 'llms.txt')]: (md) => [...md.matchAll(/components\/(\w+)\.md/g)].map((m) => m[1]),
+  [blockFile]: (md) => [...md.slice(md.indexOf('## Componentes')).matchAll(/^- \*\*(\w+)/gm)].map((m) => m[1]),
+};
+for (const [file, listedIn] of Object.entries(lists)) {
+  const md = await readFile(file, 'utf8').catch(() => '');
+  const listed = new Set(listedIn(md));
   for (const folder of folders) if (!listed.has(folder)) fail(file, `no lista ${folder}`);
   for (const folder of listed) if (!folders.has(folder)) fail(file, `lista ${folder}, que no se publica`);
 }
 
-const block = await readFile(path.join(docsDir, 'agents-block.md'), 'utf8').catch(() => '');
+const block = await readFile(blockFile, 'utf8').catch(() => '');
 if (!/^<!-- BEGIN:weaaare-ds-agent-rules v[\d.]+[^>]*-->[\s\S]*<!-- END:weaaare-ds-agent-rules -->\s*$/.test(block)) {
-  fail(path.join(docsDir, 'agents-block.md'), 'no tiene los marcadores BEGIN/END');
+  fail(blockFile, 'no tiene los marcadores BEGIN/END');
 }
-if (!(await readFile(skillFile, 'utf8').catch(() => '')).match(/^---\nname: [a-z0-9-]+\ndescription: .+\n---/)) {
-  fail(skillFile, 'el frontmatter no sigue el formato de Agent Skills (name + description)');
-}
+const blockLines = block.trimEnd().split('\n').length;
+if (blockLines >= BLOCK_MAX_LINES) fail(blockFile, `${blockLines} líneas; tiene que caber en menos de ${BLOCK_MAX_LINES}`);
+if (!block.includes('no está terminada hasta que `npx weaaare-ds check` pase')) fail(blockFile, 'falta la orden de comprobar con `npx weaaare-ds check`');
+
+// Valores de props en los ejemplos (los do's y don'ts también: los valores tienen que existir)
+const { problems } = check({ cwd: root, rules, sources: snippets });
+for (const p of problems.filter((x) => x.kind === 'prop' || x.kind === 'import')) fail(path.join(root, p.file), `línea ${p.line} del ejemplo: ${p.message}`);
 
 if (errors.length) {
   console.error(`Documentación para agentes: ${errors.length} problema(s)\n${errors.map((e) => `  - ${e}`).join('\n')}`);
   process.exit(1);
 }
-console.log(`Documentación para agentes: OK (${files.length} archivos, ${folders.size} componentes, versión ${pkg.version}).`);
+console.log(`Documentación para agentes: OK (${files.length} archivos, ${snippets.length} ejemplos, ${folders.size} componentes, versión ${pkg.version}).`);

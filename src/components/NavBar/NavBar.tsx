@@ -26,6 +26,8 @@ export interface NavBarProps extends HTMLAttributes<HTMLElement> {
  * Barra de navegación superior: saltar al contenido, menú, logo (enlace a inicio), Tarjeta regalo, Ayuda y carrito.
  * Es un `<header>` (banner) con un `<nav aria-label="Principal">`. El número de entradas forma parte
  * del nombre accesible del carrito; los cambios los anuncia quien lo usa en un `role="status"`.
+ *
+ * @alias Header, Navbar, Navigation, AppBar, Cabecera
  */
 export function NavBar({
   withTickets = 'No',

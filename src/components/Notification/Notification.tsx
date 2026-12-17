@@ -31,6 +31,8 @@ const PREFIX: Record<NotificationType, string> = {
  * Mensaje del sistema que no interrumpe el flujo. Error usa `role="alert"` (interrumpe al lector);
  * Info, Warning y Success usan `role="status"` (se anuncian al terminar la lectura actual).
  * Al aparecer no mueve el foco.
+ *
+ * @alias Alert, Toast, Banner, Snackbar, Callout, Aviso
  */
 export function Notification({
   type = 'Info',

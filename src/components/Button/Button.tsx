@@ -33,6 +33,8 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
  *
  * El estado (`State` en Figma: Hover, Focus, Active, Disable) no es una prop:
  * lo da el propio navegador con `:hover`, `:focus-visible`, `:active` y `disabled`.
+ *
+ * @alias Botón, CTA
  */
 export function Button({
   variant = 'Primary',
