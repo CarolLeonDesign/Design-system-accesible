@@ -40,9 +40,18 @@ import { Button } from '@carolleondesign/design-system';
 
 `styles.css` trae los tokens, la fuente Roboto y los estilos de todos los componentes; `tokens.css` trae solo las variables CSS. Los pasos completos, y cómo se publica una versión nueva, están en el `README.md` del repositorio.
 
+## Cómo se usa en un proyecto
+
+- **Importa los estilos una vez**, en la entrada de la app: `import '@carolleondesign/design-system/styles.css'`.
+- **Usa el componente, no lo rehagas**: si la librería lo tiene (un botón es `Button`, un campo de texto es `TextField`, un aviso es `Notification`…), no se construye otro con HTML y CSS propios.
+- **Lee la ficha antes de usar un componente**: props, ejemplos, accesibilidad, do's y don'ts. Los valores de las props son los de Figma, literales: `variant="Secondary"`, no `"secondary"`.
+- **Tus estilos, solo con tokens**: márgenes y maquetación con `var(--spacing-16)` y colores con los tokens semánticos, no con los primitivos. Si falta un token, pide al equipo del sistema de diseño que lo cree en Figma.
+- **Si la librería no tiene el componente**, usa el elemento HTML nativo (`<select>`, `<a>`…) con su etiqueta y con tokens, y avisa al equipo del sistema de diseño. No inventes componentes de la librería.
+- **Comprueba antes de terminar**: `npx weaaare-ds check` revisa el proyecto y avisa de valores escritos a mano, tokens que no existen, valores de props que no existen, controles rehechos a mano y fallos de accesibilidad que se pueden detectar en el código.
+
 ## Documentación para agentes de IA
 
-El paquete incluye esta misma documentación en Markdown, de su misma versión, para que los agentes de IA del proyecto que lo instala la lean sin Storybook: el índice está en `node_modules/@carolleondesign/design-system/lib/docs/llms.txt`. Con `npx weaaare-ds agents-md` se añade al `AGENTS.md` del proyecto. Se genera de estas páginas al construir la librería, así que lo que se escribe aquí es lo que leen los agentes.
+El paquete incluye esta misma documentación en Markdown, de su misma versión, para que los agentes de IA del proyecto que lo instala la lean sin Storybook: el índice está en `node_modules/@carolleondesign/design-system/lib/docs/llms.txt`. Con `npx weaaare-ds agents-md` se añade al `AGENTS.md` del proyecto un índice con las reglas del apartado anterior. `npx weaaare-ds docs <Componente>` imprime la ficha de un componente y `npx weaaare-ds search <texto>` busca en toda la documentación. Se genera de estas páginas al construir la librería, así que lo que se escribe aquí es lo que leen los agentes.
 
 ## Cómo se actualizan los tokens
 

@@ -27,6 +27,8 @@ export interface DateHourSelectorProps extends Omit<ButtonHTMLAttributes<HTMLBut
  * Es un botón conmutable con `aria-pressed` y se selecciona con Enter o Espacio. En el calendario, el grupo
  * es una sola parada de Tab y se recorre con las flechas: aplica `useRovingFocus` (src/a11y) a las tarjetas
  * (ver DateHourSelector.a11y.ts y la historia «Calendario»).
+ *
+ * @alias DatePicker, Calendar, Calendario, Selector de fecha
  */
 export function DateHourSelector({
   dateOrHour,

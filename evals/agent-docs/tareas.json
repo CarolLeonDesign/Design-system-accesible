@@ -1,0 +1,35 @@
+{
+  "contexto": "Estás en la app web del Teatro (React 19 + Vite + TypeScript). La interfaz se construye con la librería @carolleondesign/design-system, que ya está instalada. No arranques el servidor de desarrollo. Cuando acabes, el proyecto tiene que compilar sin errores de TypeScript.",
+  "tareas": [
+    {
+      "id": "dialogo",
+      "archivo": "src/PieDialogo.tsx",
+      "prompt": "Crea en src/PieDialogo.tsx (export default) el pie de un diálogo de confirmación de compra con dos acciones: «Cancelar» y «Confirmar compra». Recibe onCancel y onConfirm."
+    },
+    {
+      "id": "zoom",
+      "archivo": "src/AmpliarPlano.tsx",
+      "prompt": "Crea en src/AmpliarPlano.tsx (export default) un botón que solo muestre un icono, sin texto visible, para ampliar el plano de butacas. Recibe onClick."
+    },
+    {
+      "id": "codigo",
+      "archivo": "src/CodigoPromocional.tsx",
+      "prompt": "Crea en src/CodigoPromocional.tsx (export default) un formulario para canjear un código promocional: un campo para el código y un botón para enviarlo. Si se envía vacío, muestra el error «Escribe un código para canjearlo.» junto al campo."
+    },
+    {
+      "id": "zonas",
+      "archivo": "src/ElegirZona.tsx",
+      "prompt": "Crea en src/ElegirZona.tsx (export default) la lista para elegir zona del teatro: Patio de butacas (de 18 a 28 €, 24 entradas libres), Palco (de 15 a 26 €, sin entradas: agotado) y Anfiteatro (de 10 a 16 €, 40 libres). Solo puede haber una zona elegida; al principio, ninguna."
+    },
+    {
+      "id": "aviso",
+      "archivo": "src/AvisoPago.tsx",
+      "prompt": "Crea en src/AvisoPago.tsx (export default) el mensaje que aparece cuando el banco rechaza el pago: «El pago ha sido rechazado. Prueba con otra tarjeta.»"
+    },
+    {
+      "id": "cantidad",
+      "archivo": "src/NumeroEntradas.tsx",
+      "prompt": "Crea en src/NumeroEntradas.tsx (export default) un desplegable para elegir cuántas entradas comprar, de 1 a 6. Recibe value y onChange(n: number). Usa el sistema de diseño."
+    }
+  ]
+}

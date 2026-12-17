@@ -21,7 +21,11 @@ export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElemen
   ref?: Ref<HTMLInputElement>;
 }
 
-/** Campo de texto de una línea con etiqueta visible, ayuda opcional y error accesible. */
+/**
+ * Campo de texto de una línea con etiqueta visible, ayuda opcional y error accesible.
+ *
+ * @alias Input, TextInput, Campo de texto, FormField
+ */
 export function TextField({
   label,
   helpText,

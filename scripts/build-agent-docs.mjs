@@ -12,8 +12,8 @@
  *
  * Salida (se publica con el paquete, con su misma versión):
  *   lib/docs/llms.txt, index.md, components/*.md, foundations/*.md, tokens.md, tokens.json,
- *   components.json, agents-block.md (lo usa `npx weaaare-ds agents-md`)
- *   skills/weaaare-design-system/SKILL.md
+ *   components.json, rules.json (lo usa `npx weaaare-ds check`),
+ *   agents-block.md (lo usa `npx weaaare-ds agents-md`)
  *
  * Uso: node scripts/build-agent-docs.mjs   (lo llama `npm run build:lib`)
  */
@@ -38,7 +38,6 @@ import { pendingA11y } from './a11y-pending.mjs';
 const root = path.resolve(import.meta.dirname, '..');
 const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
 const outDir = path.join(root, 'lib/docs');
-const skillDir = path.join(root, 'skills/weaaare-design-system');
 /** Ruta de la documentación en el proyecto que instala el paquete. */
 const docsRoot = `node_modules/${pkg.name}/lib/docs`;
 const componentsDir = path.join(root, 'src/components');
@@ -273,10 +272,8 @@ try {
   linkTargets.set('introduccion', path.join(outDir, 'index.md'));
 
   await rm(outDir, { recursive: true, force: true });
-  await rm(skillDir, { recursive: true, force: true });
   await mkdir(path.join(outDir, 'components'), { recursive: true });
   await mkdir(path.join(outDir, 'foundations'), { recursive: true });
-  await mkdir(skillDir, { recursive: true });
 
   const docgenCache = new Map();
   const sourceCache = new Map();
@@ -301,10 +298,20 @@ try {
         if (declared) p.tsType = { name: declared.trim(), raw: declared.trim() };
       }
     }
+    // `@alias Input, Campo de texto`: otros nombres con los que se busca el componente
+    const alias = doc.description?.match(/^@alias\s+(.+)$/m);
+    doc.aliases = alias ? alias[1].split(',').map((a) => a.trim()).filter(Boolean) : [];
+    if (doc.description) doc.description = doc.description.replace(/\s*^@alias\s+.+$/m, '').trim();
     doc.extendsFrom = source.match(new RegExp(`interface ${name}Props\\s+extends\\s+([^{]+)\\{`))?.[1]?.trim();
     return doc;
   }
 
+  /** Elemento HTML que pinta el componente, según de qué atributos extienden sus props (`ButtonHTMLAttributes<HTMLButtonElement>` → button). */
+  const htmlElementOf = (extendsFrom) => {
+    const m = extendsFrom?.match(/HTML(\w+)Element/);
+    if (!m) return undefined;
+    return { Anchor: 'a', LI: 'li', UList: 'ul', Paragraph: 'p' }[m[1]] ?? m[1].toLowerCase();
+  };
   const typeText = (t) => (t ? (t.raw ?? (t.elements ? `${t.name}<${t.elements.map(typeText).join(', ')}>` : t.name)) : '');
   const literalValues = (t) =>
     t?.name === 'union' && t.elements.every((e) => e.name === 'literal') ? t.elements.map((e) => e.value.replace(/^'|'$/g, '')) : null;
@@ -427,6 +434,7 @@ try {
     const head = frontmatter({
       component: folder,
       exports: comps.map((c) => c.name),
+      alias: main.doc?.aliases?.length ? main.doc.aliases : undefined,
       package: pkg.name,
       version: pkg.version,
       docs: status.docs,
@@ -444,6 +452,8 @@ try {
       exports: comps.map((c) => c.name),
       import: `import { ${comps.map((c) => c.name).join(', ')} } from '${pkg.name}';`,
       doc: `components/${folder}.md`,
+      aliases: main.doc?.aliases ?? [],
+      element: comps.map((c) => ({ name: c.name, element: htmlElementOf(c.doc?.extendsFrom) })),
       summary: firstSentence(main.doc?.description ?? ''),
       status,
       keyProps: Object.fromEntries(keyProps),
@@ -481,9 +491,8 @@ try {
     const end = children.findIndex((n, i) => i > start && n.type === 'heading' && n.depth <= children[start].depth);
     return children.slice(start + 1, end === -1 ? undefined : end).filter((n) => n.type === 'list');
   }
-  const rulesMd = ['Figma es la fuente de verdad', 'Principios']
-    .map((heading) => stringify(section(intro.children, heading), indexFile).trim())
-    .join('\n');
+  // Al proyecto que usa la librería le sirven las reglas de uso, no las de quien la mantiene
+  const rulesMd = stringify(section(intro.children, 'Cómo se usa en un proyecto'), indexFile).trim();
 
   // ---------- 4. tokens ----------
   await writeFile(path.join(outDir, 'tokens.json'), `${JSON.stringify({ package: pkg.name, version: pkg.version, figmaSource, tokens, textStyles, effectStyles }, null, 2)}\n`);
@@ -510,36 +519,78 @@ try {
   for (const e of effectStyles) tokenLines.push(`| ${e.name} | \`var(${e.cssVar})\` | \`${e.css.replace(/\|/g, '\\|')}\` |`);
   await writeFile(path.join(outDir, 'tokens.md'), `${tokenLines.join('\n')}\n`);
 
-  // ---------- 5. manifiesto, índice, skill y bloque de AGENTS.md ----------
-  await writeFile(path.join(outDir, 'components.json'), `${JSON.stringify({ package: pkg.name, version: pkg.version, components: manifest }, null, 2)}\n`);
+  /**
+   * Reglas de `npx weaaare-ds check`, sacadas de las mismas fuentes que la documentación:
+   * valores de las props (tipos), alias (JSDoc), elemento nativo de cada componente (tipos),
+   * atributos obligatorios según una prop (contratos a11y: «Solo icono (Type=Icon)» + aria-label) y tokens.
+   */
+  async function checkRules(manifest) {
+    const { icons } = await loadModule(path.join(componentsDir, 'Icon/icons.ts'));
+    const camel = (s) => s.trim().toLowerCase().replace(/\s+(\w)/g, (_, c) => c.toUpperCase());
+    const components = {};
+    const natives = {};
+    const aliases = {};
+    const requires = [];
+    for (const c of manifest) {
+      for (const a of c.aliases) aliases[a] = c.exports[0];
+      for (const [name, props] of Object.entries(c.props)) {
+        const values = {};
+        for (const [prop, p] of Object.entries(props)) {
+          const type = (p.type ?? '').trim();
+          if (/^'[^']*'(\s*\|\s*'[^']*')*$/.test(type)) values[prop] = [...type.matchAll(/'([^']*)'/g)].map((m) => m[1]);
+          else if (type === 'IconName') values[prop] = Object.keys(icons);
+        }
+        const element = c.element.find((e) => e.name === name)?.element;
+        components[name] = { doc: c.doc, element, values, required: Object.entries(props).filter(([, p]) => p.required).map(([n]) => n) };
+        if (['button', 'input', 'select', 'textarea'].includes(element)) (natives[element] ??= []).push(name);
+      }
+      const own = c.element.find((e) => e.name === c.name)?.element;
+      for (const r of c.a11y?.roles ?? []) {
+        const when = r.part.match(/\((\w[\w ]*)=([^)]+)\)/);
+        const label = (r.attrs ?? []).some((a) => a === 'aria-label' || a === 'aria-labelledby');
+        if (!when || !label || r.element !== own) continue;
+        requires.push({ component: c.name, when: { [camel(when[1])]: when[2].trim() }, anyOf: ['aria-label', 'aria-labelledby'], why: r.notes ?? r.part, doc: c.doc });
+      }
+    }
+    const cssVars = [...tokens, ...effectStyles].map((t) => t.cssVar);
+    for (const style of textStyles) {
+      const prefix = `--${style.name.toLowerCase().replace(/[\s/]+/g, '-')}`;
+      cssVars.push(...['fontsize', 'lineheight', 'fontweight'].map((part) => `${prefix}-${part}`));
+    }
+    return {
+      package: pkg.name,
+      version: pkg.version,
+      styles: `${pkg.name}/styles.css`,
+      components,
+      aliases,
+      natives,
+      requires,
+      tokens: cssVars,
+      primitives: tokens.filter((t) => /primitiv/i.test(t.collection)).map((t) => t.cssVar),
+    };
+  }
 
-  /** Índice compacto (lo comparten la skill y el bloque de AGENTS.md: no pueden contradecirse). */
+  // ---------- 5. manifiesto, reglas de `check`, índice y bloque de AGENTS.md ----------
+  await writeFile(path.join(outDir, 'components.json'), `${JSON.stringify({ package: pkg.name, version: pkg.version, components: manifest }, null, 2)}\n`);
+  await writeFile(path.join(outDir, 'rules.json'), `${JSON.stringify(await checkRules(manifest), null, 2)}\n`);
+
   const componentIndex = manifest
     .map((c) => {
       const props = Object.entries(c.keyProps).map(([k, v]) => `${k}: ${v.join(' | ')}`).join('; ');
-      return `- **${c.exports.join(', ')}** (\`${c.doc}\`): ${c.summary}${props ? ` _${props}_` : ''}`;
+      const aka = c.aliases.length ? ` (también: ${c.aliases.join(', ')})` : '';
+      return `- **${c.exports.join(', ')}**${aka}: ${c.summary}${props ? ` _${props}_` : ''}`;
     })
     .join('\n');
-  const foundationIndex = foundations.map((f) => `${f.name} (\`foundations/${path.basename(f.out)}\`)`).join(' · ');
-  const index = [
-    '## Reglas del sistema',
-    '',
-    rulesMd,
-    '',
-    `Rutas relativas a \`${docsRoot}/\`. Instalación y estilos: \`index.md\` · Tokens: \`tokens.md\` (\`tokens.json\`) · Props, historias y accesibilidad en JSON: \`components.json\`.`,
-    '',
-    '## Componentes',
-    '',
-    componentIndex,
-    '',
-    '## Fundamentos',
-    '',
-    foundationIndex,
-  ].join('\n');
+  const foundationIndex = foundations.map((f) => `\`foundations/${path.basename(f.out)}\``).join(' · ');
 
   const fill = (template) =>
-    template.replaceAll('{{version}}', pkg.version).replaceAll('{{docsRoot}}', docsRoot).replaceAll('{{index}}', index);
-  await writeFile(path.join(skillDir, 'SKILL.md'), fill(await readFile(path.join(root, 'scripts/agent-docs/SKILL.template.md'), 'utf8')));
+    template
+      .replaceAll('{{package}}', pkg.name)
+      .replaceAll('{{version}}', pkg.version)
+      .replaceAll('{{docsRoot}}', docsRoot)
+      .replaceAll('{{rules}}', rulesMd)
+      .replaceAll('{{components}}', componentIndex)
+      .replaceAll('{{foundations}}', foundationIndex);
   await writeFile(path.join(outDir, 'agents-block.md'), fill(await readFile(path.join(root, 'scripts/agent-docs/agents-block.template.md'), 'utf8')));
 
   const llms = [
@@ -552,10 +603,11 @@ try {
     '- [Introducción, instalación y reglas](index.md)',
     '- [Tokens](tokens.md): todas las variables CSS (máquina: [tokens.json](tokens.json))',
     '- [Manifiesto de componentes](components.json): props, historias, contrato de accesibilidad y tokens en JSON',
+    '- `npx weaaare-ds check`: comprueba el código del proyecto con estas reglas ([rules.json](rules.json))',
     '',
     '## Componentes',
     '',
-    ...manifest.map((c) => `- [${c.exports.join(', ')}](${c.doc}): ${c.summary}`),
+    ...manifest.map((c) => `- [${c.exports.join(', ')}](${c.doc}): ${c.summary}${c.aliases.length ? ` También: ${c.aliases.join(', ')}.` : ''}`),
     '',
     '## Fundamentos',
     '',
@@ -564,7 +616,7 @@ try {
   ].join('\n');
   await writeFile(path.join(outDir, 'llms.txt'), llms);
 
-  console.log(`build-agent-docs: ${manifest.length} componentes, ${foundations.length} fundamentos → ${rel(outDir)} y ${rel(skillDir)}`);
+  console.log(`build-agent-docs: ${manifest.length} componentes, ${foundations.length} fundamentos → ${rel(outDir)}`);
 } finally {
   await vite.close();
 }

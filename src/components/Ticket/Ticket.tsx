@@ -24,6 +24,8 @@ export interface TicketProps extends Omit<LiHTMLAttributes<HTMLLIElement>, 'chil
 /**
  * Resumen de una entrada seleccionada. Es un `<li>`: va siempre dentro de una lista
  * `<ul aria-label="Entradas seleccionadas">`.
+ *
+ * @alias Entrada, TicketCard, CartItem
  */
 export function Ticket({
   zone,

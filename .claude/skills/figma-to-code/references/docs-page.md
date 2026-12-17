@@ -5,6 +5,7 @@ Es la versión en Storybook de la ficha *Documentation <Nombre>* de Figma: mismo
 - `<Meta of={Stories} />`: la ficha sustituye a autodocs; no pongas `tags: ['autodocs']` en las historias.
 - Solo bloques del sistema y tokens. Nada de estilos en línea con valores en crudo.
 - Esta ficha también es la documentación que llevan los agentes de los proyectos que instalan el paquete: `scripts/build-agent-docs.mjs` la convierte en `lib/docs/components/<Nombre>.md`. Escribe las reglas en texto («debe», «no uses») y no solo en los ejemplos. Si usas un bloque nuevo, comprueba con `npm run build:lib && npm run check:agent-docs` que se convierte bien.
+- En el JSDoc del componente añade `@alias` con los otros nombres con que se suele buscar (`@alias Input, Campo de texto`): `npx weaaare-ds docs Input` lleva a la ficha y `npx weaaare-ds check` sugiere el componente si alguien importa ese nombre.
 - Español de España, «la persona usuaria», ejemplos del flujo de compra de Teatro Lara (ver `figma-component/references/writing-guide.md`).
 
 ## Estructura

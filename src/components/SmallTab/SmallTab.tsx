@@ -28,6 +28,8 @@ export interface SmallTabProps {
  * Pestañas compactas para alternar entre dos vistas del mismo panel sin cambiar de página.
  * Patrón de pestañas de ARIA con activación manual: Tab entra en la pestaña activa, las flechas,
  * Inicio y Fin mueven el foco entre pestañas, y Enter o Espacio activan la pestaña enfocada.
+ *
+ * @alias Tabs, Pestañas, SegmentedControl
  */
 export function SmallTab({ items, defaultSelected = 0, selected, onChange, className, ...rest }: SmallTabProps) {
   const [internal, setInternal] = useState(defaultSelected);
