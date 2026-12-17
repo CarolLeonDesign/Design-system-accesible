@@ -16,8 +16,14 @@ import { effectStyles, textStyles, tokens } from '../tokens/tokens.ts';
 export type UsedToken = {
   /** Nombre en Figma (`Button/Primary/bg`) */
   name: string;
+  /** Identificador del token. En un estilo de texto es el prefijo común (`--text-s-bold`), que no existe como variable. */
   cssVar: string;
-  /** Valor final resuelto. Vacío en los estilos de texto, que tienen tres variables. */
+  /**
+   * Las variables CSS que se escriben de verdad: una por token, y tres por estilo de texto
+   * (`--text-s-bold-fontsize`, `--text-s-bold-lineheight`, `--text-s-bold-fontweight`).
+   */
+  cssVars: string[];
+  /** Valor final resuelto. En los estilos de texto, el resumen de Figma: «Bold 16/24». */
   value: string;
   /** Variable de Figma a la que apunta, si es un alias. */
   alias: string | null;
@@ -156,6 +162,7 @@ function resolve(cssVar: string): { group: string; token: Omit<UsedToken, 'state
       token: {
         name: text.name,
         cssVar: textPart[1],
+        cssVars: ['fontsize', 'lineheight', 'fontweight'].map((part) => `${textPart[1]}-${part}`),
         value: `${text.figma.fontStyle} ${text.figma.fontSize}/${text.figma.lineHeight}`,
         alias: null,
         kind: 'other',
@@ -170,6 +177,7 @@ function resolve(cssVar: string): { group: string; token: Omit<UsedToken, 'state
         // Variables sueltas (`8`, `LG`) se muestran con su colección: «Spacing / 8»
         name: token.name.includes('/') ? token.name : `${token.collection}/${token.name}`,
         cssVar,
+        cssVars: [cssVar],
         value: token.value,
         alias: token.alias,
         kind: token.type === 'COLOR' ? 'color' : token.type === 'FLOAT' ? 'size' : 'other',
@@ -178,7 +186,7 @@ function resolve(cssVar: string): { group: string; token: Omit<UsedToken, 'state
   }
   const effect = effectByVar.get(cssVar);
   if (effect) {
-    return { group: 'Efectos', token: { name: effect.name, cssVar, value: effect.css, alias: null, kind: 'other' } };
+    return { group: 'Efectos', token: { name: effect.name, cssVar, cssVars: [cssVar], value: effect.css, alias: null, kind: 'other' } };
   }
   return undefined;
 }

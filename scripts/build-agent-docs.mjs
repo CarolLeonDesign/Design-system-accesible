@@ -316,8 +316,6 @@ try {
   const literalValues = (t) =>
     t?.name === 'union' && t.elements.every((e) => e.name === 'literal') ? t.elements.map((e) => e.value.replace(/^'|'$/g, '')) : null;
 
-  const textPrefixes = new Set(textStyles.map((st) => `--${st.name.toLowerCase().replace(/[\s/]+/g, '-')}`));
-
   function propsTable(doc) {
     const props = Object.entries(doc?.props ?? {});
     if (!props.length) return 'No tiene props propias.\n';
@@ -346,7 +344,7 @@ try {
       for (const g of s.groups) {
         for (const t of g.items) {
           // Un estilo de texto son tres variables (no hay una para el estilo entero)
-          const cssVars = textPrefixes.has(t.cssVar) ? ['fontsize', 'lineheight', 'fontweight'].map((p) => `\`var(${t.cssVar}-${p})\``).join(', ') : `\`var(${t.cssVar})\``;
+          const cssVars = t.cssVars.map((v) => `\`var(${v})\``).join(', ');
           lines.push(`| ${t.name} | ${cssVars} | ${String(t.value || '—').replace(/\|/g, '\\|')} | ${t.states.join(', ')} |`);
         }
       }

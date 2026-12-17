@@ -82,6 +82,37 @@ const Mono = styled.code(({ theme }) => ({ fontFamily: theme.typography.fonts.mo
 const Muted = styled.span(({ theme }) => ({ color: theme.textMutedColor, fontSize: theme.typography.size.s1 }));
 const Name = styled.span({ fontWeight: 600 });
 const Text = styled.span({ display: 'grid', gap: 2, minWidth: 0, overflowWrap: 'anywhere' });
+const Note = styled.div(({ theme }) => ({
+  display: 'grid',
+  gap: 6,
+  maxWidth: 720,
+  padding: '8px 12px',
+  border: `1px solid ${theme.appBorderColor}`,
+  borderRadius: theme.appBorderRadius,
+  '& p': { margin: 0 },
+}));
+const Pre = styled.pre(({ theme }) => ({
+  margin: 0,
+  fontFamily: theme.typography.fonts.mono,
+  fontSize: theme.typography.size.s1,
+  whiteSpace: 'pre-wrap',
+}));
+
+/** Los estilos de texto no tienen una variable: tienen tres. Se explica una vez, si el componente usa alguno. */
+function TextStyleNote() {
+  return (
+    <Note role="note" aria-label="Estilos de texto">
+      <p>
+        Los estilos de texto de Figma, como «Text/S/Bold», no son una sola variable CSS sino tres:
+      </p>
+      <Pre>
+        {`font-size: var(--text-s-bold-fontsize);
+line-height: var(--text-s-bold-lineheight);
+font-weight: var(--text-s-bold-fontweight);`}
+      </Pre>
+    </Note>
+  );
+}
 
 function Row_({ item }: { item: UsedToken }) {
   return (
@@ -89,7 +120,9 @@ function Row_({ item }: { item: UsedToken }) {
       {item.kind === 'color' ? <Swatch aria-hidden="true" color={item.value} /> : <span aria-hidden="true" />}
       <Text>
         <Name>{item.name.split('/').join(' / ')}</Name>
-        <Mono>{item.cssVar}</Mono>
+        {item.cssVars.map((cssVar) => (
+          <Mono key={cssVar}>{cssVar}</Mono>
+        ))}
         <Muted>
           {item.value}
           {item.alias ? ` · ${item.alias.split('/').join(' / ')}` : ''}
@@ -123,6 +156,7 @@ function Panel({ active }: { active: boolean }) {
   }, [active, component, loaded]);
 
   const total = response?.sections.reduce((n, s) => n + s.groups.reduce((m, g) => m + g.items.length, 0), 0) ?? 0;
+  const usesTextStyles = response?.sections.some((s) => s.groups.some((g) => g.items.some((item) => item.cssVars.length > 1))) ?? false;
 
   return (
     <Wrapper>
@@ -131,6 +165,7 @@ function Panel({ active }: { active: boolean }) {
         leen del código, así que siempre están al día. Si el componente incluye otros componentes (por ejemplo un
         Button), los tokens de estos se ven en su propia página.
       </Intro>
+      {usesTextStyles && <TextStyleNote />}
       {!response ? (
         <Muted>Cargando…</Muted>
       ) : total === 0 ? (
