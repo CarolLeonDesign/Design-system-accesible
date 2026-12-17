@@ -36,7 +36,7 @@ for (const [key, list] of [...group((r) => `${r.etiqueta}|${r.modelo}|${r.varian
   if (base && etiqueta !== base) {
     const before = summary.get(`${base}|${modelo}|${variante}`);
     // Más de una ejecución de diferencia = bajada (con 18 ejecuciones, ~5,5 puntos)
-    if (before != null && ok / list.length < before - 1 / list.length) flag = ' ⚠ baja';
+    if (before != null && ok / list.length < before - 1 / list.length - 1e-9) flag = ' ⚠ baja';
   }
   console.log(`| ${etiqueta} | ${modelo} | ${variante} | ${pct(ok, list.length)}${flag} | ${pct(ok2, list.length)} | ${turns.toFixed(1)} | $${cost.toFixed(2)} |`);
 }
