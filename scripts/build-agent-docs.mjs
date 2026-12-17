@@ -316,6 +316,8 @@ try {
   const literalValues = (t) =>
     t?.name === 'union' && t.elements.every((e) => e.name === 'literal') ? t.elements.map((e) => e.value.replace(/^'|'$/g, '')) : null;
 
+  const textPrefixes = new Set(textStyles.map((st) => `--${st.name.toLowerCase().replace(/[\s/]+/g, '-')}`));
+
   function propsTable(doc) {
     const props = Object.entries(doc?.props ?? {});
     if (!props.length) return 'No tiene props propias.\n';
@@ -343,7 +345,9 @@ try {
       lines.push(`### ${s.title}`, '', '| Token (Figma) | Variable CSS | Valor | Estados |', '|---|---|---|---|');
       for (const g of s.groups) {
         for (const t of g.items) {
-          lines.push(`| ${t.name} | \`var(${t.cssVar})\` | ${String(t.value || '—').replace(/\|/g, '\\|')} | ${t.states.join(', ')} |`);
+          // Un estilo de texto son tres variables (no hay una para el estilo entero)
+          const cssVars = textPrefixes.has(t.cssVar) ? ['fontsize', 'lineheight', 'fontweight'].map((p) => `\`var(${t.cssVar}-${p})\``).join(', ') : `\`var(${t.cssVar})\``;
+          lines.push(`| ${t.name} | ${cssVars} | ${String(t.value || '—').replace(/\|/g, '\\|')} | ${t.states.join(', ')} |`);
         }
       }
       lines.push('');
@@ -510,10 +514,17 @@ try {
     for (const t of list) tokenLines.push(`| ${t.name} | \`var(${t.cssVar})\` | ${t.value} | ${t.alias ?? '—'} |`);
     tokenLines.push('');
   }
-  tokenLines.push('## Estilos de texto', '', '| Figma | Variables CSS | Valor |', '|---|---|---|');
+  tokenLines.push(
+    '## Estilos de texto',
+    '',
+    'Un estilo de texto no es una sola variable: no hay ninguna para el estilo entero (el nombre de Figma «Text/S Regular» no da una variable). Son tres, una por propiedad: `font-size: var(--text-s-regular-fontsize)`, `line-height: var(--text-s-regular-lineheight)` y `font-weight: var(--text-s-regular-fontweight)`.',
+    '',
+    '| Figma | font-size | line-height | font-weight | Valor |',
+    '|---|---|---|---|---|',
+  );
   for (const s of textStyles) {
     const prefix = `--${s.name.toLowerCase().replace(/[\s/]+/g, '-')}`;
-    tokenLines.push(`| ${s.name} | \`${prefix}-fontsize\`, \`-lineheight\`, \`-fontweight\` | ${s.figma.fontStyle} ${s.figma.fontSize}/${s.figma.lineHeight} |`);
+    tokenLines.push(`| ${s.name} | \`var(${prefix}-fontsize)\` | \`var(${prefix}-lineheight)\` | \`var(${prefix}-fontweight)\` | ${s.figma.fontStyle} ${s.figma.fontSize}/${s.figma.lineHeight} |`);
   }
   tokenLines.push('', '## Estilos de efecto', '', '| Figma | Variable CSS | Valor |', '|---|---|---|');
   for (const e of effectStyles) tokenLines.push(`| ${e.name} | \`var(${e.cssVar})\` | \`${e.css.replace(/\|/g, '\\|')}\` |`);

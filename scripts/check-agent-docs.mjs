@@ -44,10 +44,9 @@ const folders = new Set((await exportedComponents(root)).keys());
 // tokens.ts no importa nada: Node lo lee directamente (type stripping)
 const { tokens, textStyles, effectStyles } = await import(pathToFileURL(path.join(root, 'src/tokens/tokens.ts')).href);
 const knownVars = new Set([...tokens, ...effectStyles].map((t) => t.cssVar));
-// Los estilos de texto son tres variables por estilo (`--text-s-bold-fontsize`…)
+// Los estilos de texto son tres variables por estilo (`--text-s-bold-fontsize`…); `--text-s-bold` no existe
 for (const style of textStyles) {
   const prefix = `--${style.name.toLowerCase().replace(/[\s/]+/g, '-')}`;
-  knownVars.add(prefix);
   for (const part of ['fontsize', 'lineheight', 'fontweight']) knownVars.add(`${prefix}-${part}`);
 }
 

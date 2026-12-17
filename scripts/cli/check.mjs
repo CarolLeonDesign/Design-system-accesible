@@ -235,7 +235,10 @@ export function check({ cwd, args = [], rules, sources }) {
   for (const [file, line, token] of used) {
     if (primitives.has(token)) report('aviso', 'primitivo', file, line, `${token} es un token primitivo: usa el semántico que corresponda (npx weaaare-ds docs color-semantico).`);
     else if (!known.has(token) && !declared.has(token)) {
-      report('error', 'token', file, line, `el token ${token} no existe en ${rules.package}. Búscalo con: npx weaaare-ds tokens <filtro>`);
+      const textStyle = known.has(`${token}-fontsize`)
+        ? ` Es un estilo de texto: usa ${token}-fontsize, ${token}-lineheight y ${token}-fontweight.`
+        : ' Búscalo con: npx weaaare-ds tokens <filtro>';
+      report('error', 'token', file, line, `el token ${token} no existe en ${rules.package}.${textStyle}`);
     }
   }
   if (sources) return { files: files.length, problems };
