@@ -7,7 +7,7 @@ import { styled } from 'storybook/theming';
 import { ADDON_ID, EVENTS, PANEL_ID, type TokensResponse, type UsedToken } from './constants';
 
 /**
- * Pestaña «Tokens»: los tokens de Figma que usa el componente de la historia abierta, sacados de su CSS.
+ * Pestaña «Tokens»: los tokens de Figma de la variante que muestra la historia abierta, sacados de su CSS.
  * Es interfaz de Storybook, no del sistema de diseño: usa su tema, no tokens.
  */
 
@@ -22,7 +22,7 @@ const subscribe = (listener: () => void) => {
 /** `./src/components/Button/Button.stories.tsx` → `Button` */
 const componentOf = (importPath?: string) => importPath?.match(/\/components\/([^/]+)\//)?.[1];
 
-const request = (component: string) => addons.getChannel().emit(EVENTS.REQUEST, { component });
+const request = (component: string, storyId: string) => addons.getChannel().emit(EVENTS.REQUEST, { component, storyId });
 
 const Wrapper = styled.div(({ theme }) => ({
   padding: 16,
@@ -110,26 +110,29 @@ function Row_({ item }: { item: UsedToken }) {
 function Panel({ active }: { active: boolean }) {
   const api = useStorybookApi();
   useSyncExternalStore(subscribe, () => version);
-  const component = componentOf(api.getCurrentStoryData()?.importPath);
-  const response = component ? data.get(component) : undefined;
+  const story = api.getCurrentStoryData();
+  const storyId = story?.id;
+  const component = componentOf(story?.importPath);
+  const response = storyId ? data.get(storyId) : undefined;
 
   // El preview puede no estar listo al abrir la pestaña: se vuelve a pedir hasta que responde
   const loaded = Boolean(response);
   useEffect(() => {
-    if (!active || !component || loaded) return;
-    request(component);
-    const retry = setInterval(() => request(component), 500);
+    if (!active || !component || !storyId || loaded) return;
+    request(component, storyId);
+    const retry = setInterval(() => request(component, storyId), 500);
     return () => clearInterval(retry);
-  }, [active, component, loaded]);
+  }, [active, component, storyId, loaded]);
 
   const total = response?.sections.reduce((n, s) => n + s.groups.reduce((m, g) => m + g.items.length, 0), 0) ?? 0;
 
   return (
     <Wrapper>
       <Intro>
-        Los tokens de Figma que usa el CSS de <strong>{component}</strong>, por variante y por estado, con su variable CSS y su valor final. Se
-        leen del código, así que siempre están al día. Si el componente incluye otros componentes (por ejemplo un
-        Button), los tokens de estos se ven en su propia página.
+        Los tokens de Figma de la variante que muestra esta historia de <strong>{component}</strong>, comunes y propios, con su
+        variable CSS y su valor final. Cambian con los controles. Se leen del código, así que siempre están al día. Todos los
+        tokens del componente están en su página de documentación. Si incluye otros componentes (por ejemplo un Button), los
+        tokens de estos se ven en su propia página.
       </Intro>
       {!response ? (
         <Muted>Cargando…</Muted>
@@ -161,14 +164,15 @@ function Panel({ active }: { active: boolean }) {
 addons.register(ADDON_ID, (api) => {
   const channel = addons.getChannel();
   channel.on(EVENTS.RESPONSE, (response: TokensResponse) => {
-    data.set(response.component, response);
+    data.set(response.storyId, response);
     version++;
     listeners.forEach((listener) => listener());
   });
   // Si la pestaña se abrió antes de que el preview estuviera listo, se vuelve a pedir al terminar la historia
   channel.on(STORY_FINISHED, () => {
-    const component = componentOf(api.getCurrentStoryData()?.importPath);
-    if (component && !data.has(component) && api.getSelectedPanel() === PANEL_ID) request(component);
+    const story = api.getCurrentStoryData();
+    const component = componentOf(story?.importPath);
+    if (component && story && !data.has(story.id) && api.getSelectedPanel() === PANEL_ID) request(component, story.id);
   });
 
   addons.add(PANEL_ID, {
