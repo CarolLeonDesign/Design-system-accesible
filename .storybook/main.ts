@@ -11,6 +11,8 @@ export default defineMain({
     "@storybook/addon-vitest",
     "@storybook/addon-a11y",
     "@storybook/addon-docs",
+    // Pestaña «Design»: muestra el diseño de Figma junto a la historia
+    "@storybook/addon-designs",
     // Fuerza :hover, :active y :focus-visible en las historias (parameters.pseudo). Su selector de la barra se oculta en manager.ts
     "storybook-addon-pseudo-states"
   ],

@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../../.storybook/figma';
 import { expect } from 'storybook/test';
 import { Tooltip } from './Tooltip';
 import { withScreenReader } from '../../test/screenReader';
@@ -6,6 +7,7 @@ import { withScreenReader } from '../../test/screenReader';
 const meta = preview.meta({
   component: Tooltip,
   parameters: {
+    design: figmaDesign('356:57909'),
     layout: 'centered',
     // Nota de la pestaña «Lector de pantalla»: explica por qué el Tooltip no anuncia nada
     screenReader: {

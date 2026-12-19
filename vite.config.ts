@@ -9,6 +9,13 @@ import { playwright } from '@vitest/browser-playwright';
 export default defineConfig({
   plugins: [react()],
   test: {
+    // Cobertura que muestra el panel de tests de Storybook (addon-vitest)
+    coverage: {
+      provider: 'v8',
+      include: ['src/components/**/*.{ts,tsx}'],
+      exclude: ['**/*.stories.*', '**/*.test.*'],
+      reporter: ['text', 'html', 'json'],
+    },
     projects: [
       {
         extends: true,
