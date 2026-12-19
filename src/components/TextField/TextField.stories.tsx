@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../../.storybook/figma';
 import { soloEnTests } from '../../../.storybook/play';
 import { expect } from 'storybook/test';
 import { TextField } from './TextField';
@@ -8,6 +9,7 @@ import './TextField.stories.css';
 import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
+  parameters: { design: figmaDesign('225:10123') },
   component: TextField,
   args: {
     label: 'Código',

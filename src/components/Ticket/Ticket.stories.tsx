@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../../.storybook/figma';
 import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { Ticket, type TicketProps } from './Ticket';
@@ -8,6 +9,7 @@ import './Ticket.stories.css';
 import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
+  parameters: { design: figmaDesign('117:22504') },
   component: Ticket,
   // Ticket es un <li>: cada historia lo pinta dentro de su lista
   render: (args) => (

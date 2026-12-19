@@ -1,10 +1,12 @@
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../../.storybook/figma';
 import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { MapZones } from './MapZones';
 import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
+  parameters: { design: figmaDesign('116:10649') },
   component: MapZones,
   args: { onSelect: fn() },
 });

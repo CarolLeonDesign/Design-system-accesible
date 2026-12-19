@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../../.storybook/figma';
 import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { Notification } from './Notification';
@@ -8,6 +9,7 @@ import './Notification.stories.css';
 import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
+  parameters: { design: figmaDesign('116:22238') },
   component: Notification,
   decorators: [(Story) => <div className="notification-stories__frame"><Story /></div>],
   args: { onDismiss: fn() },

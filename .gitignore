@@ -26,6 +26,9 @@ dist-ssr
 *storybook.log
 storybook-static
 
+# Cobertura de tests (vitest --coverage)
+coverage
+
 # Librería publicada (npm run build:lib)
 lib
 *.tgz

@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../../.storybook/figma';
 import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { NavBar } from './NavBar';
@@ -6,7 +7,7 @@ import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
   component: NavBar,
-  parameters: { layout: 'fullscreen' },
+  parameters: { design: figmaDesign('110:3331'), layout: 'fullscreen' },
   args: { homeHref: '#', onMenu: fn(), onGiftCard: fn(), onHelp: fn(), onCart: fn() },
 });
 

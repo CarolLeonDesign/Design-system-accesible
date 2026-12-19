@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../../.storybook/figma';
 import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { DateHourSelector } from './DateHourSelector';
@@ -10,7 +11,7 @@ import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
   component: DateHourSelector,
-  parameters: { layout: 'centered' },
+  parameters: { design: figmaDesign('110:3908'), layout: 'centered' },
   args: {
     dateOrHour: '23',
     price: '15,00',

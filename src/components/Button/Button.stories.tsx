@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../../.storybook/figma';
 import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { Button } from './Button';
@@ -8,7 +9,7 @@ import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
   component: Button,
-  parameters: { layout: 'centered' },
+  parameters: { design: figmaDesign('105:683'), layout: 'centered' },
   args: { children: 'Seleccionar butacas', onClick: fn() },
   argTypes: {
     icon: { control: 'select', options: iconNames },
@@ -26,11 +27,13 @@ export const Primary = meta.story({
 
 /** Acciones secundarias o alternativas a la principal (Cancelar, Editar, Volver). */
 export const Secondary = meta.story({
+  parameters: { design: figmaDesign('105:1156') },
   args: { variant: 'Secondary', children: 'Cancelar' },
 });
 
 /** Acciones de baja jerarquía: utilidades, barras de herramientas, acciones repetidas en listas. */
 export const Ghost = meta.story({
+  parameters: { design: figmaDesign('105:1912') },
   args: { variant: 'Ghost', children: 'Personalizar' },
 });
 

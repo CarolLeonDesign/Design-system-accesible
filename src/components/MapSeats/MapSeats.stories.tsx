@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../../.storybook/figma';
 import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { useEffect, useRef, useState } from 'react';
@@ -11,6 +12,7 @@ import './MapSeats.stories.css';
 import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
+  parameters: { design: figmaDesign('116:18122') },
   component: MapSeats,
   args: { onSelectionChange: fn() },
 });

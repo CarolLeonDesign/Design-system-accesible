@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../../.storybook/figma';
 import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { TicketSelector } from './TicketSelector';
@@ -7,6 +8,7 @@ import './TicketSelector.stories.css';
 import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
+  parameters: { design: figmaDesign('112:6556') },
   component: TicketSelector,
   decorators: [(Story) => <div className="ticket-selector-stories__column"><Story /></div>],
   args: { zone: 'Patio de butacas', minPrice: 18, maxPrice: 28, available: 24, onClick: fn() },

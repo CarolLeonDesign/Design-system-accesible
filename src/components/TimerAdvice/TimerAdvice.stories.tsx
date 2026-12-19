@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../../.storybook/figma';
 import { expect, fn } from 'storybook/test';
 import { TimerAdvice } from './TimerAdvice';
 import '../Notification/Notification.stories.css';
 import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
+  parameters: { design: figmaDesign('116:22386') },
   component: TimerAdvice,
   decorators: [(Story) => <div className="notification-stories__frame"><Story /></div>],
   args: { onExtend: fn() },

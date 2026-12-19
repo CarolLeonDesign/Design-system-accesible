@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../../.storybook/figma';
 import { expect } from 'storybook/test';
 import { SeatsTypes, type SeatsTypesType } from './SeatsTypes';
 import './SeatsTypes.stories.css';
@@ -6,7 +7,7 @@ import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
   component: SeatsTypes,
-  parameters: { layout: 'centered' },
+  parameters: { design: figmaDesign('116:21404'), layout: 'centered' },
   tags: ['autodocs'],
 });
 

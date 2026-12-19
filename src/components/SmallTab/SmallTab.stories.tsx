@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../../.storybook/figma';
 import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { SmallTab } from './SmallTab';
@@ -6,6 +7,7 @@ import '../TicketSelector/TicketSelector.stories.css';
 import { withScreenReader } from '../../test/screenReader';
 
 const meta = preview.meta({
+  parameters: { design: figmaDesign('112:6168') },
   component: SmallTab,
   decorators: [(Story) => <div className="ticket-selector-stories__column"><Story /></div>],
   args: {
