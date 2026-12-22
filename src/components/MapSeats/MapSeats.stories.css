@@ -8,3 +8,4 @@
   line-height: var(--heading-m-lineheight);
   font-weight: var(--heading-m-fontweight);
 }
+.map-seats-stories__narrow { width: calc(var(--spacing-120) * 2); }

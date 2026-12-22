@@ -1,8 +1,10 @@
 /* MapSeats: Figma «MapSeats» (Zone × State) con «_MapSeats», «_MapEscenario» y «_MapPMR». */
-.map-seats { font-family: var(--font-family-roboto); }
+.map-seats { min-width: 0; max-width: 100%; font-family: var(--font-family-roboto); }
 
 .map-seats__canvas { position: relative; display: inline-block; max-width: 100%; }
-.map-seats__svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+/* El plano no encoge: cada butaca mide siempre 24px (WCAG 2.5.8) y, si no cabe, se desplaza */
+.map-seats__scroll { max-width: 100%; overflow-x: auto; }
+.map-seats__svg { display: block; overflow: visible; }
 
 /* ---------- Butaca (_MapSeats): área de 24px con un círculo de 16px ---------- */
 .map-seats__seat { --seat-fill: var(--seat-bg-available-price-1); cursor: pointer; outline: none; }
@@ -66,6 +68,7 @@
 
   position: absolute;
   z-index: 1;
+  width: max-content;
   transform: translate(var(--tooltip-x), var(--tooltip-y));
 }
 .map-seats__tooltip--below { --tooltip-y: var(--spacing-8); }

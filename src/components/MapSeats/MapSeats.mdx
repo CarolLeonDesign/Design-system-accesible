@@ -1,12 +1,13 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as MapSeatsStories from './MapSeats.stories';
+import contract from './MapSeats.a11y';
 import {
   EstadosButaca, IndependenciaColor, Leyenda, SemanticaEntresuelo, SemanticaPMR,
   TecladoEntrada, TecladoFlechas, TecladoSeleccion, TecladoTooltip, ControlesPlano, doExamples, dontExamples,
   PasoMapZones, PasoMapSeats, TransicionFoco, ZonaAgotadaEnMapZones, ZonaAgotadaAccesoDirecto, ZonaNoDisponible,
   ResumenConEntradas, ResumenNoContiguas,
 } from './MapSeats.docs';
-import { TokenTable, DocTable, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+import { TokenTable, DocTable, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
 import { A11yNote } from '../../docs/blocks/blocks';
 
 <Meta of={MapSeatsStories} />
@@ -136,7 +137,7 @@ El componente se organiza en dos niveles: el átomo Seat (cada butaca) y el orga
 
 ### Semántica y lectores de pantalla
 
-- **Rol y estado:** cada butaca es un botón con `aria-pressed="true|false"`.
+- **Rol y estado:** el plano es una cuadrícula (`role="grid"`) con una fila (`row`) por cada fila de butacas. Cada butaca es un botón dentro de una celda (`gridcell`), con `aria-pressed="true|false"` si se puede elegir.
 - **Nombre accesible completo:** describe ubicación, categoría, precio y estado sin ambigüedad:
   - Butaca libre: «Entresuelo, Fila 2, Asiento 12, Tarifa C, 26 euros» · `aria-pressed="false"`.
   - Butaca seleccionada: «Entresuelo, Fila 1, Asiento 12, Tarifa D, 28 euros» · `aria-pressed="true"`.
@@ -147,33 +148,19 @@ El componente se organiza en dos niveles: el átomo Seat (cada butaca) y el orga
 <SemanticaEntresuelo />
 <SemanticaPMR />
 
-<A11yNote title="Patrón: botones con foco itinerante (pendiente de confirmar)">
-  La documentación de Figma menciona a la vez un `<fieldset>` por fila y el patrón `role="grid"`. Son dos patrones distintos y no se pueden combinar. El código usa botones con `aria-pressed` y foco itinerante (una sola parada de Tab, flechas para moverse), que cumple todo el comportamiento de teclado descrito sin los requisitos de un grid.
-</A11yNote>
-
 ### Navegación por teclado
 
-**Único punto de entrada y salida:**
+<A11yContractDoc contract={contract} />
 
-- Todo el mapa de butacas actúa como una única parada en el orden de tabulación de la página.
-- Al pulsar Tab desde el elemento anterior, el foco entra en la primera butaca del plano (esquina superior izquierda).
-- Al volver a pulsar Tab, el foco abandona el mapa y pasa al siguiente control interactivo de la página (botón «+» para ampliar el plano).
+Cómo se ve en el plano:
 
 <TecladoEntrada />
 
-**Desplazamiento con flechas (↑ ↓ ← →):**
-
-- **Izquierda / derecha:** mueven el foco asiento a asiento dentro de la misma fila, saltando los pasillos centrales para continuar en el bloque contiguo. Inicio y Fin van al primer y último asiento de la fila.
-- **Arriba / abajo:** cambian de fila manteniendo la posición de columna más cercana, incluso entre bloques separados por pasillos horizontales.
-- **Plano ampliado:** al mover el foco, el plano se desplaza para mantener la butaca enfocada visible (WCAG 2.4.11), sin animación si `prefers-reduced-motion` está activo.
-
 <TecladoFlechas />
-
-**Selección y deselección:** Espacio o Enter alternan la butaca entre disponible y Selected, manteniendo el foco en ella.
 
 <TecladoSeleccion />
 
-**Tooltip:** aparece cada vez que el foco entra en una butaca. Es **descartable** (Esc lo cierra sin mover el ratón), **navegable** (se puede pasar el puntero por encima sin que desaparezca) y **persistente** (se mantiene hasta que se quita el ratón o el foco, o se pulsa Esc).
+**Tooltip:** aparece cada vez que el foco entra en una butaca. Debe ser **descartable** (Esc lo cierra sin mover el ratón), **navegable** (se puede pasar el puntero por encima sin que desaparezca) y **persistente** (se mantiene hasta que se quita el ratón o el foco, o se pulsa Esc).
 
 <TecladoTooltip />
 
@@ -184,8 +171,11 @@ Pruébalo con el teclado:
 
 ### Otros
 
-- **Con puntero (2.5.7):** arrastrar para mover el plano y pellizcar para hacer zoom son atajos opcionales. Los botones Ampliar, Reducir y Restablecer permiten hacer lo mismo con un solo clic, y en la vista restablecida la zona completa es visible y seleccionable.
-- **Reflujo (1.4.10):** el plano es contenido bidimensional y está exento del reflujo a 320px. El resto de la página (resumen, leyenda y botones) sí debe adaptarse.
+- **Pantallas estrechas (1.4.10 y 2.5.8):** el plano es contenido bidimensional y está exento del reflujo a 320px, pero las butacas no deben encoger: miden siempre 24 × 24px y el plano se desplaza en horizontal. El resto de la página (resumen, leyenda y botones) sí debe adaptarse.
+
+<Canvas of={MapSeatsStories.PantallaEstrecha} />
+
+- **Controles del plano (pendiente):** Figma pide botones Ampliar, Reducir y Restablecer. Todavía no existen en código: no los des por hechos.
 
 <ControlesPlano />
 
@@ -267,19 +257,25 @@ Pruébalo:
     { title: 'Estructura, variantes y contraste visual', items: [
       ['Renderizado de zonas y estados del plano', 'En cualquiera de sus 3 distribuciones (Patio de butacas, Palco entresuelo y Entresuelo) y estados de ocupación (Default, SoldOut, Various), debe mostrar la disposición exacta de filas, pasillos y la referencia de Escenario.'],
       ['Diferenciación por color y forma', 'Toda butaca libre se diferencia no solo por su color de tarifa, sino también por su letra centrada (A, B, C, D), por el icono «✓» o dejando vacío su interior.'],
-      ['Área interactiva y separación', 'Cada butaca cuenta con un área clicable mínima de 24 × 24px CSS; el plano tiene controles de ampliación (+/−) y pantalla completa.'],
+      ['Área interactiva y separación', 'Cada butaca cuenta con un área clicable mínima de 24 × 24px CSS, también a 320px: el plano se desplaza en lugar de encogerse. Los controles de ampliación (+/−) y pantalla completa de Figma están pendientes.'],
     ] },
     { title: 'Navegación por teclado', items: [
-      ['Punto único de entrada y salida con Tab', 'El mapa es una única parada de tabulación: Tab entra en la primera butaca (esquina superior izquierda) y el siguiente Tab sale al botón «+».'],
-      ['Desplazamiento con flechas por todo el plano', '← → mueven asiento a asiento dentro de la fila saltando pasillos; ↑ ↓ cambian de fila manteniendo la columna más cercana.'],
+      ['Punto único de entrada y salida con Tab', 'El mapa es una única parada de tabulación: Tab entra en la primera butaca (esquina superior izquierda; en el Entresuelo, la primera de la fila 1) y el siguiente Tab sale al siguiente control.'],
+      ['Desplazamiento con flechas por todo el plano', 'Las flechas siguen lo que se ve: ← → mueven asiento a asiento saltando pasillos y ↑ ↓ van a la butaca más cercana de arriba o abajo. Inicio y Fin van a los extremos de la fila; con Ctrl, a los del plano.'],
       ['Foco', 'La butaca activa muestra el doble anillo sin desplazar ni tapar las adyacentes, y aparece el tooltip (descartable con Esc, navegable y persistente).'],
       ['Selección y deselección', 'Espacio o Enter selecciona una butaca disponible y, al repetir, la deselecciona, manteniendo el foco en ella.'],
     ] },
     { title: 'Lectores de pantalla e información contextual', items: [
-      ['Nombre accesible de cada butaca', 'Butaca libre: «Entresuelo, Fila 2, Asiento 12, Tarifa C, 26 euros, botón de activación, no pulsado». Butaca no disponible: «Entresuelo, Fila 1, Asiento 5, No disponible, botón, atenuado».'],
+      ['Nombre accesible de cada butaca', 'Butaca libre: «Entresuelo, Fila 2, Asiento 12, Tarifa C, 26 euros, botón de activación, no pulsado». Butaca no disponible: «Entresuelo, Fila 1, Asiento 5, No disponible, botón, atenuado», sin «pulsado».'],
       ['Tooltip', 'Se muestra al pasar el ratón o enfocar, oculto al lector con aria-hidden="true" (la información ya está en el nombre de la butaca).'],
       ['Elemento escenario', 'Se anuncia como «Ubicación del escenario»; la flecha decorativa lleva aria-hidden="true".'],
       ['Anuncio dinámico al seleccionar', 'Una región role="status" confirma el cambio («Asiento 8, Fila 5 añadido. Total: 1 entrada») sin mover el foco fuera del mapa.'],
+    ] },
+    { title: 'Comprobaciones manuales con lector de pantalla', items: [
+      ['VoiceOver + Safari', 'Al tabular al plano anuncia la cuadrícula «Plano de butacas: {zona}» y la butaca, y las flechas mueven el foco.'],
+      ['NVDA + Firefox y Chrome', 'Al tabular al plano cambia solo a modo foco y las flechas mueven entre butacas.'],
+      ['Selección', 'La butaca libre se anuncia «no pulsado»; al pulsar Espacio, «pulsado» y el total. La no disponible no dice «pulsado».'],
+      ['Zoom y pantalla estrecha', 'Al 200 % y a 320px las butacas no encogen, el plano se desplaza y la butaca con foco queda a la vista.'],
     ] },
     { title: 'Integración con MapZones, Ticket y Notification', items: [
       ['Transición desde MapZones', 'Al elegir una zona se carga su plano y el foco va a «Volver a zonas»; al volver, regresa a la zona elegida.'],

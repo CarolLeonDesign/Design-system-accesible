@@ -12,7 +12,8 @@ Antes de elegir un patrón, mira esta tabla y el `.a11y.ts` de los componentes p
 | Notification | Propuesta | Alert: `role="alert"` para errores, `role="status"` para el resto; no roba el foco | — |
 | Tooltip | Propuesta | Tooltip: Escape lo cierra; el disparador lo referencia con `aria-describedby` | — |
 | NavBar | Propuesta | Landmarks + Disclosure: `header`, `nav` con nombre, `aria-current="page"` | — |
-| MapSeats · MapZones | Propuesta | Grid, o alternativa en lista. Teclado completo (2.1.1) y alternativa textual (1.1.1) | — |
+| MapSeats | Decidido | **Grid** de disposición en SVG (`grid`, `row`, `gridcell`) con un botón conmutable por celda; las flechas siguen lo que se ve; una sola parada de Tab; las butacas no bajan de 24px (el plano se desplaza) | `MapSeats.a11y.ts` |
+| MapZones | Propuesta | Button por zona. Teclado completo (2.1.1) y alternativa textual (1.1.1) | — |
 | TimerAdvice | Propuesta | Sin patrón. WCAG 2.2.1 (tiempo ajustable), `role="timer"`/`status`, anuncios solo en hitos | — |
 | TextField | Propuesta | Sin patrón (nativo): `<label>`, `aria-describedby`, `aria-invalid`, `autocomplete` | — |
 | Ticket · Availability · SeatsTypes | Propuesta | Sin patrón: estructura (listas, encabezados) + Button para las acciones | — |

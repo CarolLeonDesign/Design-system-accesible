@@ -119,6 +119,8 @@ export function keyLabel(key: string): string {
     ArrowDown: '↓',
     Home: 'Inicio',
     End: 'Fin',
+    'Control+Home': 'Ctrl + Inicio',
+    'Control+End': 'Ctrl + Fin',
     PageUp: 'Re Pág',
     PageDown: 'Av Pág',
     Delete: 'Supr',
