@@ -11,6 +11,10 @@
 
 .map-zones__shape { fill: var(--zone-fill); }
 
+/* El anillo mantiene su grosor aunque el plano se reduzca */
+.map-zones__focus,
+.map-zones__shape { vector-effect: non-scaling-stroke; }
+
 /* Foco: anillo de 4px Strong por fuera y 2px blanco pegado a la zona */
 .map-zones__focus { display: none; fill: none; stroke: var(--borders-and-dividers-strong); stroke-width: calc(var(--border-width-thick) * 3); }
 .map-zones__zone:focus-visible .map-zones__focus { display: inline; }
@@ -47,4 +51,8 @@
 @media (forced-colors: active) {
   .map-zones__zone { forced-color-adjust: none; }
   .map-zones__focus { stroke: Highlight; }
+  /* El nombre del palco va sobre el fondo de la página, no sobre la zona */
+  .map-zones__label--outside { fill: CanvasText; }
+  .map-zones__zone--disabled .map-zones__label--outside { fill: GrayText; }
+  .map-zones__leader { stroke: CanvasText; }
 }

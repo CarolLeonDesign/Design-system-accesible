@@ -13,7 +13,7 @@ Antes de elegir un patrón, mira esta tabla y el `.a11y.ts` de los componentes p
 | Tooltip | Decidido | **Sin patrón**: tarjeta visual con `aria-hidden="true"`, sin `role="tooltip"` ni `aria-describedby`; la información va en el nombre accesible de quien lo abre, que también gestiona Escape, hover y persistencia | `Tooltip.a11y.ts` |
 | NavBar | Decidido | Landmarks + Disclosure: `header` y `nav` «Principal»; botón «Menú» (nombre fijo) con `aria-expanded`, sin `role="menu"` ni flechas; Escape en la barra cierra y devuelve el foco; el carrito se anuncia en `role="status"` | `NavBar.a11y.ts` |
 | MapSeats | Decidido | **Sin patrón**: botones conmutables en `role="group"` con teclado propio (flechas que siguen lo que se ve, una sola parada de Tab). **No** Grid, por su orden de lectura. Las butacas no bajan de 24px (el plano se desplaza) | `MapSeats.a11y.ts` |
-| MapZones | Propuesta | Button por zona. Teclado completo (2.1.1) y alternativa textual (1.1.1) | — |
+| MapZones | Decidido | Button por zona. Teclado completo (2.1.1), alternativa textual (1.1.1) y «Butacas agotadas» visible (1.4.1) | — |
 | TimerAdvice | Propuesta | Sin patrón. WCAG 2.2.1 (tiempo ajustable), `role="timer"`/`status`, anuncios solo en hitos | — |
 | TextField | Propuesta | Sin patrón (nativo): `<label>`, `aria-describedby`, `aria-invalid`, `autocomplete` | — |
 | Ticket · Availability · SeatsTypes | Propuesta | Sin patrón: estructura (listas, encabezados) + Button para las acciones | — |

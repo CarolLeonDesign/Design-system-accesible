@@ -1,19 +1,57 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as MapZonesStories from './MapZones.stories';
-import { TokenTable } from '../../docs/blocks/component-blocks';
+import contract from './MapZones.a11y';
+import { TokenTable, DocTable, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
+import { MapZones } from './MapZones';
 
 <Meta of={MapZonesStories} />
 
 # MapZones
 
-Plano general esquemático del teatro: el primer nivel del flujo de selección de localidades. Muestra el Escenario y las tres zonas que se pueden comprar (Patio de butacas, Palco Entresuelo y Entresuelo) y la zona de impares, siempre no disponible, con trama rayada. Al elegir una zona se carga su [MapSeats](?path=/docs/componentes-mapseats--docs).
+Plano general esquemático del teatro: el primer nivel del flujo de selección de localidades. Muestra el Escenario, las tres zonas que se pueden comprar (Patio de butacas, Palco Entresuelo y Entresuelo) y la zona de impares, siempre no disponible, con trama rayada. Al elegir una zona se carga su [MapSeats](?path=/docs/componentes-mapseats--docs).
 
 Figma no tiene una página de documentación propia para MapZones: sus reglas están en la de MapSeats («Composición y grupos de zonas»).
 
 <Canvas of={MapZonesStories.Default} />
 <Controls of={MapZonesStories.Default} />
 
-## Estados de cada zona
+## Anatomía
+
+1. **Contenedor:** el plano, un grupo llamado «Plano del teatro: elige una zona».
+2. **Zonas (_MapZone1, _MapZone2 y _MapZone3):** Patio de butacas, Palco Entresuelo y Entresuelo. Cada una es un botón con su nombre; el del palco va fuera de la forma, unido por una línea.
+3. **Texto «Butacas agotadas»:** bajo el nombre de la zona sin localidades.
+4. **Zona de impares (_MapZone4):** con trama rayada, siempre no disponible.
+5. **Escenario (_MapEscenario):** referencia de orientación.
+
+## Variantes y estados
+
+MapZones no tiene propiedades de variante en Figma. En código, `soldOut` indica qué zonas están agotadas y `onSelect` recibe la zona elegida.
+
+<Canvas of={MapZonesStories.Hover} />
+<Canvas of={MapZonesStories.Focus} />
+
+### Zonas agotadas
+
+La zona cambia a gris y muestra el texto «Butacas agotadas»: la información no depende solo del color.
+
+<Canvas of={MapZonesStories.ZonaAgotada} />
+<Canvas of={MapZonesStories.TodasAgotadas} />
+
+## Espaciado y dimensiones
+
+El plano mide 628 × 472 px en el diseño. En pantallas más estrechas se reduce en proporción, sin desplazamiento horizontal; a 320 px los nombres se ven a unos 10 u 11 px y el anillo de foco mantiene su grosor.
+
+<DocTable
+  caption="Medidas de MapZones"
+  columns={['Elemento', 'Valor', 'Token']}
+  rows={[
+    ['Nombre y «Butacas agotadas»', 'Heading S', <><code>--heading-s-fontsize</code> · <code>--heading-s-fontweight</code></>],
+    ['Anillo de foco', '4px exterior + 2px blanco', <><code>--border-width-thick</code> · <code>--border-width-medium</code></>],
+    ['Borde del escenario', '2px discontinuo', <><code>--border-width-medium</code> · <code>--spacing-8</code></>],
+  ]}
+/>
+
+## Tokens y propiedades
 
 <TokenTable
   caption="Tokens por estado"
@@ -28,17 +66,50 @@ Figma no tiene una página de documentación propia para MapZones: sus reglas es
   ]}
 />
 
-El foco es un anillo de 4px Borders and dividers / Strong por fuera y 2px blanco pegado a la forma, porque las zonas no son rectangulares.
+El nombre del palco, al ir fuera de la forma, usa Text/Primary.
 
-<Canvas of={MapZonesStories.Hover} />
-<Canvas of={MapZonesStories.Focus} />
+## Guías de accesibilidad
 
-## Accesibilidad
+<A11yContractDoc contract={contract} />
 
-- Cada zona es un botón con su nombre («Patio de butacas»). El grupo se llama «Plano del teatro: elige una zona» y el escenario se anuncia como «Ubicación del escenario».
-- Orden de foco: Entresuelo → Patio de butacas → Palco Entresuelo; Enter o Espacio la eligen.
-- **Zona agotada:** `aria-disabled="true"` y nombre explícito («Palco Entresuelo, butacas agotadas»). Recibe el foco para explicar por qué está desactivada, pero clic, Enter y Espacio no hacen nada.
-- **Palco de impares:** siempre no disponible; no recibe el foco y está oculto a los lectores.
-- Al volver desde MapSeats, el foco regresa a la zona elegida (ver la historia «Flujo con MapZones» de MapSeats).
+<Canvas of={MapZonesStories.Teclado} />
+<Canvas of={MapZonesStories.TecladoAgotada} />
 
-<Canvas of={MapZonesStories.ZonaAgotada} />
+**Al usar el plano:**
+
+- Al elegir una zona, mueve el foco a «Volver a zonas»; al volver, devuélvelo a la zona elegida (ver la historia «Flujo con MapZones» de MapSeats).
+- No añadas la zona de impares a `soldOut`: ya está marcada como no disponible y oculta a los lectores.
+
+## Do's y Don'ts
+
+<DosAndDonts
+  intro={{ do: 'Guía de recomendaciones para el uso del componente MapZones:', dont: 'Evita estos errores comunes cuando usas el componente MapZones:' }}
+  dos={[
+    { text: <><strong>Marca las zonas completas con <code>soldOut</code>:</strong> se ve «Butacas agotadas» y se anuncia «butacas agotadas».</>, example: <MapZones soldOut={['2']} /> },
+  ]}
+  donts={[
+    { text: <><strong>No quites las zonas agotadas del plano:</strong> la persona no sabría que existen ni por qué no puede elegirlas.</> },
+  ]}
+/>
+
+## 📋 Criterios de aceptación (QA)
+
+<Acceptance
+  groups={[
+    { title: 'Estructura y estados', items: [
+      ['Renderizado', 'El plano muestra las tres zonas, la de impares y el escenario.'],
+      ['Zona agotada', 'Se ve en gris con el texto «Butacas agotadas» y no se puede elegir.'],
+    ] },
+    { title: 'Teclado', items: [
+      ['Orden de foco', 'Entresuelo → Patio de butacas → Palco Entresuelo. La zona de impares no recibe el foco.'],
+      ['Selección', 'Enter y Espacio eligen la zona; en una agotada no hacen nada.'],
+    ] },
+    { title: 'Lectores de pantalla', items: [
+      ['Nombres', '«Plano del teatro: elige una zona», cada zona como botón y «Ubicación del escenario».'],
+      ['Zona agotada', '«Palco Entresuelo, butacas agotadas», atenuado.'],
+    ] },
+    { title: 'Reflujo', items: [
+      ['320px y zoom al 200 %', 'El plano cabe sin desplazamiento horizontal.'],
+    ] },
+  ]}
+/>
