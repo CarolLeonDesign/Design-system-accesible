@@ -1,0 +1,98 @@
+import type { A11yContract } from '../../a11y/contract';
+
+/** Contrato de accesibilidad de NavBar. Ver la skill /figma-to-code. */
+export default {
+  component: 'NavBar',
+  approval: { approvedBy: 'Carol', date: '2026-12-22' },
+  figma: 'https://www.figma.com/design/PRuMLMUFA37ZjOFAmy5YD4/Proyecto---Curso-weAAAre?node-id=110-3331',
+  apg: {
+    pattern: 'Disclosure',
+    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/',
+    examples: [
+      'https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/',
+      'https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/',
+      'https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/',
+      'https://www.w3.org/WAI/ARIA/apg/patterns/button/',
+    ],
+    consultedOn: '2026-12-22',
+  },
+  nativeElement: '<header> (banner) con <nav aria-label="Principal">. El botón de menú es un <button> (componente Button) que muestra u oculta el menú; el logo y el enlace de salto son <a href>. No se usa role="menu".',
+  roles: [
+    { part: 'Contenedor', element: 'header', notes: 'Rol banner nativo. Solo lo es si no está dentro de main, article, aside, nav o section.' },
+    { part: 'Contenedor', element: 'nav', attrs: ['aria-label="Principal"'], notes: 'El nombre no repite la palabra «navegación».' },
+    { part: 'Enlace de salto', element: 'a', attrs: ['href="#contenido-principal"'], notes: 'Primer elemento enfocable; visible al recibir el foco.' },
+    { part: 'Botón menú', element: 'button', attrs: ['aria-label="Menú"', 'aria-expanded', 'aria-controls (solo abierto)'], notes: 'El nombre no cambia al abrir: el estado lo da aria-expanded.' },
+    { part: 'Logotipo', element: 'a', attrs: ['alt="Teatro Lara. Ir a inicio"'], notes: 'El nombre del enlace es el alt de la imagen.' },
+    { part: 'Accesos secundarios', element: 'button', notes: 'Button con texto visible: «Tarjeta regalo» y «Ayuda». Siguen el contrato de Button.' },
+    { part: 'Divisor vertical', element: 'span', attrs: ['aria-hidden="true"'], notes: 'Decorativo.' },
+    { part: 'Botón carrito', element: 'button', attrs: ['aria-label="Carrito, vacío" o «Carrito, N entradas»'] },
+    { part: 'Contador (_Number)', element: 'span', attrs: ['aria-hidden="true"'], notes: 'El número ya está en el nombre del carrito.' },
+    { part: 'Aviso del carrito', element: 'p', role: 'status', notes: 'Oculto a la vista. Anuncia la nueva cantidad cuando cambia, sin mover el foco.' },
+  ],
+  states: [
+    { attr: 'aria-expanded', rule: '"true" con el menú abierto (menuExpanded), "false" cerrado.' },
+    { attr: 'aria-controls', rule: 'menuId, solo con el menú abierto (la APG lo marca como opcional).' },
+  ],
+  keyboard: [
+    { keys: ['Tab', 'Shift+Tab'], action: 'Recorre en orden: enlace de salto, menú, logo, Tarjeta regalo, Ayuda y carrito, y sale de la barra.', story: 'OrdenDeFoco' },
+    { keys: ['Enter'], action: 'En el enlace de salto, lleva el foco al contenido principal.', story: 'SaltarAlContenido' },
+    { keys: ['Enter', ' '], action: 'En el botón de menú, lo abre y lo cierra: cambia aria-expanded.', story: 'Teclado' },
+    { keys: ['Escape'], action: 'Con el menú abierto y el foco en la barra, lo cierra y devuelve el foco al botón de menú.', story: 'Teclado' },
+  ],
+  focus: [
+    'Cada control tiene su parada de Tab: no hay foco itinerante ni flechas (son opcionales en la APG).',
+    'Al abrir el menú el foco se queda en el botón.',
+    'El foco dentro del menú (y Escape desde él) es responsabilidad del menú, que aún no es un componente.',
+  ],
+  wcag: [
+    { id: '1.3.1', name: 'Información y relaciones', level: 'A', how: 'header y nav nativos con nombre.' },
+    { id: '2.4.1', name: 'Evitar bloques', level: 'A', how: 'Enlace «Saltar al contenido principal» y regiones.' },
+    { id: '2.1.1', name: 'Teclado', level: 'A', how: 'Todo son enlaces y botones nativos.' },
+    { id: '4.1.2', name: 'Nombre, función y valor', level: 'A', how: 'Nombres en todos los controles y aria-expanded en el menú.' },
+    { id: '4.1.3', name: 'Mensajes de estado', level: 'AA', how: 'role="status" con la cantidad del carrito.' },
+    { id: '1.4.10', name: 'Reflujo', level: 'AA', how: 'A 320px los grupos pasan a dos líneas, sin desplazamiento horizontal ni solapes.' },
+    { id: '1.4.3', name: 'Contraste (mínimo)', level: 'AA', how: 'Text/Inverse sobre Surface/Dark 21:1 y sobre Surface/Accent ≈ 4,9:1.' },
+    { id: '1.4.11', name: 'Contraste sin texto', level: 'AA', how: 'Sobre Surface/Dark, el anillo interior blanco 21:1 y la insignia ≈ 4,2:1.' },
+    { id: '2.4.7', name: 'Foco visible', level: 'AA', how: '«Focus style» con :focus-visible y outline del sistema en alto contraste.' },
+    { id: '2.5.8', name: 'Tamaño del objetivo (mínimo)', level: 'AA', how: 'Botones de 48px; logo de 180 × 34px.' },
+    { id: '3.2.3', name: 'Navegación coherente', level: 'AA', how: 'Mismo orden en todas las pantallas.' },
+  ],
+  deviations: [
+    {
+      apg: 'Ficha de Figma: el botón de menú se llama «Abrir menú».',
+      decision: 'Se llama «Menú».',
+      reason: 'Con el menú abierto se oiría «Abrir menú, expandido»: el estado ya lo da aria-expanded.',
+      approvedBy: 'Carol',
+      date: '2026-12-22',
+    },
+    {
+      apg: 'Ficha de Figma: Escape cierra el menú y devuelve el foco al botón.',
+      decision: 'La barra lo gestiona con el foco en ella; desde dentro del menú le toca al menú.',
+      reason: 'El menú principal todavía no es un componente.',
+      approvedBy: 'Carol',
+      date: '2026-12-22',
+    },
+    {
+      apg: 'Ficha de Figma: en pantallas estrechas «Tarjeta regalo» y «Ayuda» pasan al menú o a botones de icono.',
+      decision: 'Los grupos pasan a una segunda línea.',
+      reason: 'Sin componente de menú no hay dónde moverlos; a 320px no hay desplazamiento horizontal ni solapes.',
+      approvedBy: 'Carol',
+      date: '2026-12-22',
+    },
+    {
+      apg: 'Ficha de Figma (criterios QA): el logo se anuncia «Ir a la cartelera».',
+      decision: 'Se anuncia «Teatro Lara. Ir a inicio», como en sus guías de accesibilidad.',
+      reason: 'La ficha se contradice entre los dos apartados.',
+      approvedBy: 'Carol',
+      date: '2026-12-22',
+    },
+  ],
+  manualChecks: [
+    'VoiceOver + Safari: en el rotor de regiones aparecen «banner» y «Principal, navegación».',
+    'Enter en «Saltar al contenido principal»: el siguiente Tab cae dentro del contenido (el destino necesita tabindex="-1").',
+    'Menú: se anuncia «Menú, botón, contraído» y, al abrirlo, «expandido».',
+    'Al añadir una entrada se oye la nueva cantidad una sola vez y el foco no se mueve.',
+    'A 320px y con zoom al 200 %: nada se solapa ni se corta.',
+    'Alto contraste (forced-colors): se ve el foco en todos los controles, incluido el enlace de salto.',
+  ],
+} satisfies A11yContract;
