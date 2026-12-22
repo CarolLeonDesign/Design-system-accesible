@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import { useEffect, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { Button } from '../Button/Button';
 import { Icon, type IconName } from '../Icon/Icon';
 import './Notification.css';
@@ -19,6 +19,8 @@ export interface NotificationProps extends Omit<HTMLAttributes<HTMLDivElement>, 
 }
 
 const ICONS: Record<NotificationType, IconName> = { Info: 'Info', Warning: 'Warning', Error: 'Error', Success: 'Check' };
+/** Espera antes de escribir el mensaje en la región viva, para que se anuncie al aparecer. */
+const ANNOUNCE_DELAY = 100;
 /** Prefijo oculto: el tipo no depende solo del color ni del icono (WCAG 1.4.1). */
 const PREFIX: Record<NotificationType, string> = {
   Info: 'Información:',
@@ -43,18 +45,30 @@ export function Notification({
   className,
   ...rest
 }: NotificationProps) {
+  // Los lectores de pantalla (VoiceOver) no anuncian una región viva que aparece ya con su texto:
+  // la región se monta vacía y el mensaje se escribe un instante después.
+  const [announced, setAnnounced] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => setAnnounced(true), ANNOUNCE_DELAY);
+    return () => clearTimeout(id);
+  }, []);
+
   return (
     <div
-      role={type === 'Error' ? 'alert' : 'status'}
       className={['notification', `notification--${type.toLowerCase()}`, className].filter(Boolean).join(' ')}
       {...rest}
     >
-      <div className="notification__content">
+      {/* Lo que se ve; el lector lo recibe por la región viva de abajo, no por aquí. */}
+      <div className="notification__content" aria-hidden="true">
         <Icon name={ICONS[type]} size="24px" className="notification__icon" />
-        <p className="notification__message">
-          <span className="sr-only">{PREFIX[type]} </span>
-          {children}
-        </p>
+        <p className="notification__message">{children}</p>
+      </div>
+      <div className="sr-only" role={type === 'Error' ? 'alert' : 'status'}>
+        {announced && (
+          <>
+            {PREFIX[type]} {children}
+          </>
+        )}
       </div>
       {dismissible === 'Yes' && (
         <Button
