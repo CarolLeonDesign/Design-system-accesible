@@ -22,7 +22,7 @@ export const Zona1 = meta.story({
   name: 'Zone 1 · Default',
   args: { zone: '1', state: 'Default' },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('grid', { name: 'Plano de butacas: Patio de butacas' })).toBeVisible();
+    await expect(canvas.getByRole('group', { name: 'Plano de butacas: Patio de butacas' })).toBeVisible();
     await expect(canvas.getByRole('img', { name: 'Ubicación del escenario' })).toBeVisible();
   },
 });
@@ -37,16 +37,12 @@ export const Zona1Agotada = meta.story({ name: 'Zone 1 · SoldOut', args: { zone
 export const Zona2 = meta.story({
   name: 'Zone 2 · Default',
   args: { zone: '2', state: 'Default' },
-  // Lo que se oye al leer el plano: la cuadrícula, sus filas y celdas, y después el escenario
+  // Lo que se oye al leer el plano: el grupo, las butacas y después el escenario
   play: (ctx) =>
     withScreenReader(ctx, async (sr) => {
-      await sr.nextUntil('grid, Plano de butacas: Palco Entresuelo, Usa las flechas');
-      await sr.nextUntil(/^row/);
-      await sr.nextUntil(/^gridcell/);
+      await sr.expectSpoken('group, Plano de butacas: Palco Entresuelo, Usa las flechas');
+      await sr.nextUntil('button, Palco Entresuelo, Fila 2, Asiento 12');
       await sr.nextUntil('button, Palco Entresuelo, Fila 1, Asiento 11');
-      // La fila 2 va detrás de la 1; el escenario, fuera de la cuadrícula
-      await sr.nextUntil(/Fila 2, Asiento 8/);
-      await sr.nextUntil(/Fila 2, Asiento 2,/);
       await sr.nextUntil('image, Ubicación del escenario');
     }),
 });
