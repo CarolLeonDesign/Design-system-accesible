@@ -70,7 +70,7 @@ npm run build
 Abre la ficha en Storybook (`preview_start`), revisa que se vea completa también a 320 px y haz una captura. Abre la historia `Teclado` en la pestaña **Lector de pantalla**, pulsa **Ejecutar la prueba** y comprueba que las frases tienen sentido. Entrega el informe con la **matriz de trazabilidad** y las comprobaciones manuales con lector de pantalla que quedan para Carol.
 
 ### 7. Cierre
-- Quita el componente de la lista `pending` de `scripts/check-a11y-contracts.mjs` si estaba.
+- Quita el componente de la lista `pendingA11y` de `scripts/a11y-pending.mjs` si estaba.
 - Apunta la decisión aprobada en *Decisiones del sistema* (`references/apg-map.md`): fila en **Decidido**, con el patrón, lo que la distingue de la APG y su contrato de referencia.
 - Di siempre: «Usa la skill /ui-review para ver los componentes cambiados en Storybook».
 
