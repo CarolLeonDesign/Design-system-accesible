@@ -1,6 +1,7 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as NavBarStories from './NavBar.stories';
-import { TokenTable, DocTable, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+import contract from './NavBar.a11y';
+import { TokenTable, DocTable, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
 import { A11yNote } from '../../docs/blocks/blocks';
 import { NavBar } from './NavBar';
 
@@ -99,34 +100,21 @@ Tokens semánticos aplicados a la barra y al subcomponente _Number.
 
 ## Guías de accesibilidad
 
-**Regiones y salto (1.3.1 · 2.4.1):**
+<A11yContractDoc contract={contract} />
 
-- La barra es el `<header>` (banner) y contiene `<nav aria-label="Principal">`.
-- El primer elemento enfocable es un enlace «Saltar al contenido principal», visible al recibir el foco (apunta a `#contenido-principal`; cámbialo con `mainId`).
+<Canvas of={NavBarStories.Teclado} />
 
-**Nombres accesibles (1.1.1 · 2.4.4 · 4.1.2):**
+**Al usar la barra:**
 
-- Logotipo: enlace con `alt="Teatro Lara. Ir a inicio"`.
-- Menú: `<button aria-label="Abrir menú" aria-expanded aria-controls="menu-principal">` (`aria-controls` se añade cuando el menú está abierto, porque solo entonces existe).
-- Botones de solo icono con `aria-label`; los iconos con `aria-hidden="true"`.
+- El contenido principal debe tener `id="contenido-principal"` (o el `mainId` que pases) y `tabindex="-1"`, para que el enlace de salto lleve el foco hasta él.
+- `onMenu` alterna `menuExpanded`: se llama al pulsar el botón y al pulsar Escape con el menú abierto. Escape desde dentro del menú lo gestiona el menú.
+- La barra ya anuncia los cambios del carrito: no los anuncies en otra región viva.
 
-**Contador del carrito (1.4.1 · 4.1.3):**
+<Canvas of={NavBarStories.AvisoDelCarrito} />
 
-- El número forma parte del nombre: «Carrito, 1 entrada»; _Number lleva `aria-hidden="true"`.
-- Al añadir o quitar entradas se anuncia el cambio en `role="status"` (lo hace quien usa la barra).
-- Contraste: número blanco sobre Surface / Accent ≈ 4,9:1; la insignia sobre negro ≈ 4,2:1 y además lleva borde blanco.
-
-**Consistencia, tamaño y reflujo (3.2.3 · 2.5.8 · 1.4.10):**
-
-- Mismo orden y posición en todas las páginas.
-- Botones de 48 × 48px y foco visible sobre fondo oscuro (texto blanco sobre negro 21:1).
-- En pantallas estrechas, «Tarjeta regalo» y «Ayuda» pasan al menú o a botones de icono con nombre accesible.
-
-<A11yNote title="Pendiente en código">
-  La barra ya se adapta al ancho (los grupos pasan a otra línea), pero mover «Tarjeta regalo» y «Ayuda» al menú en pantallas estrechas depende del menú principal, que todavía no es un componente de Figma.
+<A11yNote title="Pendiente en Figma">
+  La ficha de Figma aún pide «Abrir menú» como nombre del botón, mover «Tarjeta regalo» y «Ayuda» al menú en móvil y, en los criterios QA, anunciar el logo como «Ir a la cartelera». Ver las desviaciones aprobadas.
 </A11yNote>
-
-<Canvas of={NavBarStories.OrdenDeFoco} />
 
 ## Do's y Don'ts
 
@@ -153,14 +141,14 @@ Tokens semánticos aplicados a la barra y al subcomponente _Number.
     { title: 'Teclado', items: [
       ['Orden de foco', 'Saltar al contenido → Menú → Logotipo → Tarjeta regalo → Ayuda → Carrito.'],
       ['Foco visible', 'Cada botón muestra el doble anillo de foco sobre el fondo oscuro.'],
-      ['Menú', 'Enter/Espacio abren el menú, aria-expanded cambia a "true" y Escape lo cierra devolviendo el foco al botón.'],
+      ['Menú', 'Enter/Espacio abren el menú, aria-expanded cambia a "true" y Escape en la barra lo cierra devolviendo el foco al botón.'],
     ] },
     { title: 'Lectores de pantalla', items: [
       ['Nombres', 'Logotipo anunciado como «Teatro Lara. Ir a inicio, enlace»; carrito como «Carrito, 1 entrada, botón».'],
-      ['Cambios del carrito', 'Al añadir una entrada se anuncia la nueva cantidad sin mover el foco.'],
+      ['Cambios del carrito', 'Al añadir una entrada se anuncia la nueva cantidad una sola vez y sin mover el foco.'],
     ] },
     { title: 'Reflujo', items: [
-      ['320px y zoom al 200 %', 'Ningún elemento se superpone ni se corta; los accesos secundarios se reubican en el menú.'],
+      ['320px y zoom al 200 %', 'Ningún elemento se superpone ni se corta; los accesos secundarios pasan a una segunda línea.'],
     ] },
   ]}
 />

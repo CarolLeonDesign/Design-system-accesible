@@ -90,5 +90,6 @@
   .nav-bar { border-bottom: var(--border-width-thin) solid CanvasText; }
   .nav-bar__divider { background: CanvasText; }
   .nav-bar__number { forced-color-adjust: none; border-color: CanvasText; background: Canvas; color: CanvasText; }
+  .nav-bar__skip:focus-visible,
   .nav-bar__logo:focus-visible { outline: var(--border-width-medium) solid Highlight; }
 }
