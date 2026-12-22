@@ -1,0 +1,135 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TooltipStories from './Tooltip.stories';
+import contract from './Tooltip.a11y';
+import { Tooltip } from './Tooltip';
+import { TokenTable, DocTable, Anatomy, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
+import { A11yNote } from '../../docs/blocks/blocks';
+
+<Meta of={TooltipStories} />
+
+# Tooltip
+
+El componente **Tooltip** muestra la información de una butaca del plano: zona, fila, asiento, precio exacto y, si la tiene, su característica (baja visibilidad o movilidad reducida).
+
+Se usa en [MapSeats](?path=/docs/componentes-mapseats--docs) al pasar el ratón por una butaca o al llevar el foco a ella. Es solo visual: va oculto a los lectores de pantalla porque la butaca ya dice lo mismo en su nombre.
+
+<Canvas of={TooltipStories.Normal} />
+<Controls of={TooltipStories.Normal} />
+
+## Anatomía
+
+<Anatomy parts={[
+  'Contenedor: tarjeta elevada con borde.',
+  'Zona: icono de tarifa (SeatsTypes) y nombre.',
+  'Ubicación: fila y asiento, separados por una línea.',
+  'Precio, o el texto «No disponible».',
+  'Característica (opcional): baja visibilidad o movilidad reducida, con su icono.',
+]}>
+  <Tooltip text="Patio de butacas" rowNumber={7} seatNumber={12} price="15,00" type="Low Vision" />
+</Anatomy>
+
+## Variantes y estados
+
+### Type
+
+**Uso:** `Normal` para la mayoría de butacas; `Low Vision` y `PMR` añaden la característica debajo de una línea.
+
+<Canvas of={TooltipStories.BajaVisibilidad} />
+<Canvas of={TooltipStories.MovilidadReducida} />
+
+### Available
+
+**Uso:** con `available="No"` el fondo pasa a Sunken y «No disponible» sustituye al precio.
+
+<Canvas of={TooltipStories.NoDisponible} />
+<Canvas of={TooltipStories.BajaVisibilidadNoDisponible} />
+<Canvas of={TooltipStories.MovilidadReducidaNoDisponible} />
+
+## Espaciado y dimensiones
+
+<DocTable
+  caption="Medidas de Tooltip"
+  columns={['Elemento', 'Valor', 'Token']}
+  rows={[
+    ['Padding', '12px 16px', <code>--spacing-12 · --spacing-16</code>],
+    ['Separación entre bloques', '8px', <code>--spacing-8</code>],
+    ['Separación entre zona, ubicación y precio', '12px', <code>--spacing-12</code>],
+    ['Borde', '1px', <code>--border-width-thin</code>],
+    ['Radio', '8px', <code>--border-radius-lg</code>],
+    ['Icono PMR', '24px', <code>--spacing-24</code>],
+  ]}
+/>
+
+## Tokens y propiedades
+
+<TokenTable
+  caption="Tokens por estado"
+  columns={['Estado', 'Background', 'Border / Efecto', 'Texto']}
+  rows={[
+    ['Available = Yes', 'Surface/Default', 'Borders and dividers/Default + Elevation/M', 'Text/Primary'],
+    ['Available = No', 'Surface/Sunken', 'Borders and dividers/Default + Elevation/M', 'Text/Primary'],
+  ]}
+/>
+
+<DocTable
+  caption="Propiedades de Figma y props de código"
+  columns={['Propiedad', 'Valores', 'En código']}
+  rows={[
+    ['Text', 'Nombre de la zona', <code>text</code>],
+    ['Row number', 'Número de fila', <code>rowNumber</code>],
+    ['Seat number', 'Número de asiento', <code>seatNumber</code>],
+    ['Price', 'Importe sin moneda', <code>price</code>],
+    ['Type', 'Normal · Low Vision · PMR', <code>type</code>],
+    ['Available', 'Yes · No', <code>available</code>],
+    ['Tarifa (icono SeatsTypes)', 'A · B · C · D', <code>rate</code>],
+  ]}
+/>
+
+## Guías de accesibilidad
+
+<A11yContractDoc contract={contract} />
+
+El elemento que abre el Tooltip debe llevar en su nombre accesible todo lo que el Tooltip muestra. Si no, quien usa un lector de pantalla se queda sin esa información.
+
+Quien lo muestra debe cumplir además, según la ficha de Figma de MapSeats:
+
+- **Descartable:** se cierra con Esc sin mover el ratón.
+- **Navegable (hoverable):** el puntero puede pasar por encima sin que desaparezca.
+- **Persistente:** sigue visible hasta que se quita el ratón o el foco, o se pulsa Esc.
+
+<A11yNote title="Pendiente en Figma">
+  No existe la ficha «Documentation Tooltip». Esta página recoge las reglas de la ficha de MapSeats.
+</A11yNote>
+
+## Do's y Don'ts
+
+<DosAndDonts
+  intro={{ do: 'Guía de recomendaciones para el uso del componente Tooltip:', dont: 'Evita estos errores comunes cuando usas el componente Tooltip:' }}
+  dos={[
+    { text: <><strong>Muéstralo con ratón y con foco:</strong> debe aparecer igual en <code>:hover</code> y al enfocar con teclado.</> },
+    { text: <><strong>Da el precio exacto:</strong> incluye fila, asiento y precio con sus decimales.</>, example: <Tooltip text="Patio de butacas" rowNumber={7} seatNumber={12} price="15,00" /> },
+  ]}
+  donts={[
+    { text: <><strong>No pongas información que solo esté aquí:</strong> el lector de pantalla no la leerá.</> },
+    { text: <><strong>No metas botones ni enlaces:</strong> el Tooltip no recibe el foco.</> },
+  ]}
+/>
+
+## 📋 Criterios de aceptación (QA)
+
+<Acceptance
+  groups={[
+    { title: 'Estructura y estados', items: [
+      ['Contenido', 'Muestra zona, fila, asiento y precio exacto, y la característica si la butaca la tiene.'],
+      ['No disponible', 'El fondo es Sunken y «No disponible» sustituye al precio.'],
+    ] },
+    { title: 'Lectores de pantalla', items: [
+      ['Una sola lectura', 'Con VoiceOver + Safari y NVDA + Firefox, cada butaca se anuncia una vez y el Tooltip no se lee.'],
+    ] },
+    { title: 'Puntero, contraste y reflujo', items: [
+      ['Contenido en hover o foco', 'En el plano, Esc lo cierra, el puntero puede pasar por encima y sigue visible hasta quitar el ratón o el foco.'],
+      ['Alto contraste de Windows', 'El borde, el texto y los iconos se distinguen.'],
+      ['Zoom al 200 % y 320 px', 'No se corta ni tapa la butaca con foco.'],
+    ] },
+  ]}
+/>

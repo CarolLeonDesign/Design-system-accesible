@@ -13,5 +13,4 @@ export const pendingA11y = new Set([
   'TextField',
   'Ticket',
   'TimerAdvice',
-  'Tooltip',
 ]);
