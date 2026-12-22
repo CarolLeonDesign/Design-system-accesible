@@ -23,7 +23,6 @@ Si lo usas fuera de MapSeats, pon esa información en el nombre accesible del el
       },
     },
   },
-  tags: ['autodocs'],
   args: { text: 'Patio de butacas', rowNumber: 7, seatNumber: 12, price: '15,00', rate: 'A' },
 });
 
@@ -52,3 +51,13 @@ export const BajaVisibilidadNoDisponible = meta.story({ name: 'Low Vision · No 
 
 /** Movilidad reducida y no disponible. */
 export const MovilidadReducidaNoDisponible = meta.story({ name: 'PMR · No disponible', args: { type: 'PMR', available: 'No' } });
+
+/** Aunque se pase `aria-hidden={false}` desde JavaScript, el Tooltip sigue oculto a los lectores. */
+export const SiempreOculto = meta.story({
+  name: 'Siempre oculto al lector',
+  tags: ['!dev', '!autodocs'],
+  render: (args) => <Tooltip {...args} {...({ 'aria-hidden': false } as object)} />,
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelector('.tooltip')).toHaveAttribute('aria-hidden', 'true');
+  },
+});

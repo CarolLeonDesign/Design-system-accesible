@@ -10,7 +10,7 @@ Antes de elegir un patrón, mira esta tabla y el `.a11y.ts` de los componentes p
 | TicketSelector | Decidido | Botones conmutables (`aria-pressed`) en una lista, **cada tarjeta con su parada de Tab** (sin roving tabindex). **No** Radio Group | `TicketSelector.a11y.ts` |
 | DateHourSelector | Decidido | Botones conmutables (`aria-pressed`) en `role="group"` con el nombre del mes. Foco de Toolbar con `useRovingFocus`: las flechas, Inicio y Fin **solo mueven** el foco, **sin dar la vuelta**; Enter y Espacio seleccionan. **No** Radio Group | `DateHourSelector.a11y.ts` |
 | Notification | Propuesta | Alert: `role="alert"` para errores, `role="status"` para el resto; no roba el foco | — |
-| Tooltip | Propuesta | Tooltip: Escape lo cierra; el disparador lo referencia con `aria-describedby` | — |
+| Tooltip | Decidido | **Sin patrón**: tarjeta visual con `aria-hidden="true"`, sin `role="tooltip"` ni `aria-describedby`; la información va en el nombre accesible de quien lo abre, que también gestiona Escape, hover y persistencia | `Tooltip.a11y.ts` |
 | NavBar | Propuesta | Landmarks + Disclosure: `header`, `nav` con nombre, `aria-current="page"` | — |
 | MapSeats | Decidido | **Sin patrón**: botones conmutables en `role="group"` con teclado propio (flechas que siguen lo que se ve, una sola parada de Tab). **No** Grid, por su orden de lectura. Las butacas no bajan de 24px (el plano se desplaza) | `MapSeats.a11y.ts` |
 | MapZones | Propuesta | Button por zona. Teclado completo (2.1.1) y alternativa textual (1.1.1) | — |

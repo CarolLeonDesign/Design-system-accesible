@@ -3,7 +3,7 @@ import { SeatsTypes } from '../SeatsTypes/SeatsTypes';
 import { MapPMR } from '../MapSeats/MapPMR';
 import './Tooltip.css';
 
-export interface TooltipProps extends HTMLAttributes<HTMLDivElement> {
+export interface TooltipProps extends Omit<HTMLAttributes<HTMLDivElement>, 'aria-hidden'> {
   /** Propiedad `Text` de Figma: nombre de la zona. */
   text: string;
   /** Propiedad `Row number` de Figma. */
@@ -38,9 +38,10 @@ export function Tooltip({
   const isAvailable = available === 'Yes';
   return (
     <div
-      aria-hidden="true"
       className={['tooltip', !isAvailable && 'tooltip--unavailable', className].filter(Boolean).join(' ')}
       {...rest}
+      // Después de `rest`: nadie puede exponerlo al lector (contrato de accesibilidad)
+      aria-hidden="true"
     >
       <div className={['tooltip__main', type !== 'Normal' && 'tooltip__main--divided'].filter(Boolean).join(' ')}>
         <p className="tooltip__zone">
