@@ -119,6 +119,18 @@ function MapSeatsInner({ zone = '1', state = 'Default', onSelectionChange, class
     return () => window.removeEventListener('blur', onWindowBlur);
   }, []);
 
+  // Escape cierra el tooltip también con el ratón encima, sin foco en la butaca (WCAG 1.4.13)
+  useEffect(() => {
+    if (!tipId) return;
+    const onEscape = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      window.clearTimeout(hideTimer.current);
+      setTipId(null);
+    };
+    document.addEventListener('keydown', onEscape);
+    return () => document.removeEventListener('keydown', onEscape);
+  }, [tipId]);
+
   const showTip = (id: string) => {
     window.clearTimeout(hideTimer.current);
     setTipId(id);
@@ -152,10 +164,6 @@ function MapSeatsInner({ zone = '1', state = 'Default', onSelectionChange, class
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       toggle(seat);
-      return;
-    }
-    if (e.key === 'Escape') {
-      setTipId(null);
       return;
     }
     const target = neighbour(seats, seat, e.key);
