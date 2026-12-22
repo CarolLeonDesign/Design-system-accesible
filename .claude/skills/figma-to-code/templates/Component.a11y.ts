@@ -4,6 +4,8 @@ import type { A11yContract } from '../../a11y/contract';
 
 export default {
   component: '<Nombre>',
+  // Tras el «sí» del punto de control 1, y no antes, añade:
+  // approval: { approvedBy: 'Carol', date: 'AAAA-MM-DD' },
   figma: 'https://www.figma.com/design/PRuMLMUFA37ZjOFAmy5YD4/?node-id=<id>',
   apg: {
     pattern: '<Patrón>',

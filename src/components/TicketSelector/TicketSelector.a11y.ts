@@ -3,6 +3,7 @@ import type { A11yContract } from '../../a11y/contract';
 /** Contrato de accesibilidad de TicketSelector. Ver la skill /figma-to-code. */
 export default {
   component: 'TicketSelector',
+  approval: { approvedBy: 'Carol', date: '2026-12-09' },
   apg: {
     pattern: 'Button',
     url: 'https://www.w3.org/WAI/ARIA/apg/patterns/button/',

@@ -44,7 +44,7 @@ Figma es la fuente de verdad del diseño (ver `AGENTS.md`); la **ARIA APG** es l
    - criterios WCAG 2.2 afectados;
    - mapeo Figma → código (`Size=L` → `size="L"`…) y lista de historias;
    - conflictos y desviaciones propuestas, cada una con una pregunta.
-7. **No sigas hasta tener su «sí».** Después registra las desviaciones aprobadas.
+7. **No sigas hasta tener su «sí».** Después registra la aprobación en `approval` (`approvedBy` y la fecha de su «sí»; nunca antes de tenerlo) y las desviaciones aprobadas.
 
 ### 3. Componente
 Sigue `templates/Component.tsx` y `templates/Component.css`:

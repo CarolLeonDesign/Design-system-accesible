@@ -2,6 +2,7 @@
 /**
  * Comprueba que cada componente cumple su contrato de accesibilidad (skill /figma-to-code):
  *  - tiene <Nombre>.a11y.ts, <Nombre>.stories.tsx y <Nombre>.mdx;
+ *  - el contrato está aprobado (`approval`);
  *  - el contrato cita una página de la ARIA APG (o explica por qué no hay patrón);
  *  - cada fila de teclado apunta a una historia que existe y tiene `play`;
  *  - esas historias comprueban también lo que anuncia el lector de pantalla (`withScreenReader`),
@@ -9,8 +10,14 @@
  *  - las desviaciones están aprobadas;
  *  - la ficha MDX pinta el contrato con <A11yContractDoc>.
  *
+ * Los componentes de scripts/a11y-pending.mjs aún no tienen contrato. Comparando con la rama base:
+ *  - la lista no puede crecer;
+ *  - no se puede cambiar el código de un pendiente sin darle contrato (CSS, historias y fichas sí).
+ *
  * Uso: npm run a11y:check
+ * La rama base es `origin/main`; se puede cambiar con la variable A11Y_BASE.
  */
+import { execFileSync } from 'node:child_process';
 import { readdir, readFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -21,6 +28,40 @@ const componentsDir = path.join(root, 'src/components');
 
 
 const exists = (p) => access(p).then(() => true, () => false);
+
+const git = (...args) =>
+  execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+
+/** Commit en el que la rama se separó de la base. Sin él no se puede comprobar nada: es un fallo. */
+function baseCommit() {
+  const base = process.env.A11Y_BASE || 'origin/main';
+  try {
+    return git('merge-base', base, 'HEAD').trim();
+  } catch {
+    console.error(`No se encuentra la rama base "${base}". Ejecuta \`git fetch origin\` (en CI, fetch-depth: 0).`);
+    process.exit(1);
+  }
+}
+
+/** La lista de pendientes tal como estaba en la base, o `null` si el archivo aún no existía. */
+function basePending(commit) {
+  if (!git('ls-tree', '--name-only', commit, '--', 'scripts/a11y-pending.mjs').trim()) return null;
+  const source = git('show', `${commit}:scripts/a11y-pending.mjs`);
+  const list = source.match(/new Set\(\[([\s\S]*?)\]\)/)?.[1] ?? '';
+  return new Set([...list.matchAll(/['"](\w+)['"]/g)].map((m) => m[1]));
+}
+
+/** Archivos que cambian respecto a la base, incluidos los que aún no están en un commit. */
+function changedFiles(commit) {
+  const lines = (output) => output.split('\0').filter(Boolean);
+  return [
+    ...lines(git('diff', '--name-only', '--no-renames', '-z', commit, '--', 'src/components')),
+    ...lines(git('ls-files', '--others', '--exclude-standard', '-z', '--', 'src/components')),
+  ];
+}
+
+/** Código del componente: .ts y .tsx, salvo historias, material de la ficha y el propio contrato. */
+const isCode = (file) => /\.tsx?$/.test(file) && !/\.(stories|docs|a11y)\.tsx?$/.test(file);
 
 /**
  * Historias exportadas, si tienen `play` y si ese `play` comprueba el lector de pantalla,
@@ -50,6 +91,11 @@ async function checkComponent(name) {
   const contract = (await import(pathToFileURL(file('.a11y.ts')).href)).default;
   if (!contract || typeof contract !== 'object') return [`${name}.a11y.ts no exporta el contrato por defecto`];
   if (contract.component !== name) errors.push(`component es "${contract.component}" y la carpeta "${name}"`);
+
+  const { approval } = contract;
+  if (!approval?.approvedBy || !/^\d{4}-\d{2}-\d{2}$/.test(approval.date ?? '')) {
+    errors.push('contrato sin aprobar: falta approval con approvedBy y date (AAAA-MM-DD)');
+  }
 
   const { apg } = contract;
   if (!apg?.consultedOn) errors.push('apg.consultedOn vacío: ¿se consultó la APG?');
@@ -98,10 +144,30 @@ async function checkComponent(name) {
 const entries = await readdir(componentsDir, { withFileTypes: true });
 const names = entries.filter((e) => e.isDirectory() && !e.name.startsWith('_')).map((e) => e.name).sort();
 
+const base = baseCommit();
+const before = basePending(base);
+const changed = changedFiles(base);
+
 let failed = 0;
 for (const name of names) {
   if (pending.has(name)) {
-    console.log(`… ${name}: pendiente de auditar con /figma-to-code`);
+    const touched = changed.filter((file) => file.startsWith(`src/components/${name}/`));
+    const code = touched.filter(isCode);
+    const errors = [];
+    if (before && !before.has(name)) {
+      errors.push('se ha añadido a la lista de pendientes: no puede crecer. Redacta su contrato con /figma-to-code');
+    }
+    if (code.length) {
+      errors.push(`cambia código sin contrato (${code.map((file) => path.basename(file)).join(', ')}): audítalo con /figma-to-code`);
+    }
+    if (errors.length) {
+      failed++;
+      console.log(`✗ ${name}`);
+      for (const e of errors) console.log(`    - ${e}`);
+    } else {
+      console.log(`… ${name}: sin contrato, pendiente de auditar con /figma-to-code`);
+      if (touched.length) console.log(`    ! tiene cambios que nadie comprueba: ${touched.map((file) => path.basename(file)).join(', ')}`);
+    }
     continue;
   }
   const errors = await checkComponent(name);
@@ -117,8 +183,9 @@ for (const name of pending) {
   if (!names.includes(name)) console.log(`! "${name}" está en pending pero no existe: quítalo de la lista`);
 }
 
+const withoutContract = names.filter((name) => pending.has(name)).length;
 if (failed) {
-  console.error(`\n${failed} componente(s) no cumplen su contrato de accesibilidad.`);
+  console.error(`\n${failed} componente(s) no cumplen las reglas de accesibilidad.`);
   process.exit(1);
 }
-console.log(`\nContratos de accesibilidad: OK (${names.length - pending.size} comprobados, ${pending.size} pendientes).`);
+console.log(`\nContratos de accesibilidad: ${names.length - withoutContract} cumplen, ${withoutContract} SIN CONTRATO (no se comprueban).`);

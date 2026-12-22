@@ -14,6 +14,7 @@ export default { … } satisfies A11yContract;
 ```
 
 ## Lo propio de este sistema
+- `approval: { approvedBy: 'Carol', date: 'AAAA-MM-DD' }`: se añade **solo después** del «sí» del punto de control 1. Sin él `a11y:check` falla.
 - `apg.url`, `apg.examples` y `consultedOn`: solo páginas **descargadas en esta sesión** y la fecha de esa descarga (regla 4 de la skill). Sin patrón: `pattern: null` + `reason` (+ `related` si tiene piezas interactivas).
 - `roles`: una fila por parte de la **anatomía de Figma**, con el nombre de la parte.
 - `keyboard`: incluye siempre `Tab` (por dónde entra y sale el foco). Cada fila apunta con `story` al **nombre exacto del export** de la historia que la prueba (`npm run a11y:check` lo verifica). `optional: true` si la APG dice «optional».
