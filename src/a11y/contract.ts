@@ -86,6 +86,8 @@ export interface A11yDeviation {
 export interface A11yContract {
   /** Nombre del componente, igual que en Figma. */
   component: string;
+  /** Quién aprobó el contrato y cuándo (punto de control 1). Sin esto `a11y:check` falla. */
+  approval: { approvedBy: string; /** AAAA-MM-DD */ date: string };
   /** Enlace al component set en Figma. */
   figma?: string;
   apg: ApgPattern | NoApgPattern;

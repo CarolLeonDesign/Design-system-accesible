@@ -3,6 +3,7 @@ import type { A11yContract } from '../../a11y/contract';
 /** Contrato de accesibilidad de SmallTab. Ver la skill /figma-to-code. */
 export default {
   component: 'SmallTab',
+  approval: { approvedBy: 'Carol', date: '2026-12-09' },
   apg: {
     pattern: 'Tabs',
     url: 'https://www.w3.org/WAI/ARIA/apg/patterns/tabs/',

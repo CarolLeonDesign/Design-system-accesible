@@ -12,7 +12,9 @@ npm run build
 - `apg.url` no es una página de `w3.org/WAI/ARIA/apg/` (o `pattern: null` sin `reason`);
 - una fila de `keyboard` apunta a una historia que no existe o que no tiene `play`;
 - una historia de teclado del contrato no comprueba el lector de pantalla (`withScreenReader`), o ninguna historia lo hace;
+- el contrato no tiene `approval` con `approvedBy` y `date`;
 - una desviación no tiene `approvedBy` y `date`;
+- se añade un componente a `scripts/a11y-pending.mjs`, o cambia el código de uno pendiente;
 - la ficha MDX no usa `<A11yContractDoc>`.
 
 ## En Storybook

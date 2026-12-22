@@ -20,6 +20,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          # a11y:check (en prepublishOnly) compara con origin/main: necesita el historial.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:

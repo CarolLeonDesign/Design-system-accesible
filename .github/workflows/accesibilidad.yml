@@ -21,6 +21,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          # a11y:check compara con la rama base: necesita el historial.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -32,6 +35,9 @@ jobs:
 
       - name: Contratos de accesibilidad (APG)
         run: npm run a11y:check
+        env:
+          # En un push a main se compara con el commit anterior; en un PR, con su rama base.
+          A11Y_BASE: ${{ github.event_name == 'push' && 'HEAD^1' || format('origin/{0}', github.base_ref) }}
 
       - name: Lint (incluye la regla de tokens)
         run: npm run lint
