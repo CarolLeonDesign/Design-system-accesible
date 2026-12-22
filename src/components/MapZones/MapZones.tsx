@@ -1,10 +1,10 @@
-import type { KeyboardEvent } from 'react';
+import { useId, type KeyboardEvent } from 'react';
 import './MapZones.css';
 
 export type ZoneId = '1' | '2' | '3';
 
 export interface MapZonesProps {
-  /** Zonas agotadas: se muestran en Surface/Disabled y se anuncian «butacas agotadas». */
+  /** Zonas agotadas: se muestran en Surface/Disabled con el texto «Butacas agotadas» y se anuncian «butacas agotadas». */
   soldOut?: ZoneId[];
   /** Se llama al elegir una zona disponible. */
   onSelect?: (zone: ZoneId) => void;
@@ -13,12 +13,17 @@ export interface MapZonesProps {
 
 const NAMES: Record<ZoneId, string> = { '1': 'Patio de butacas', '2': 'Palco Entresuelo', '3': 'Entresuelo' };
 
+/* Interlínea de Figma entre el nombre de la zona y «Butacas agotadas» */
+const LINE = 28;
+
 /* Formas de Figma «MapZones» (coordenadas del plano desplazadas 171px para incluir la etiqueta del palco) */
-const SHAPES: Record<ZoneId, { d: string; transform: string; label: { x: number; y: number } }> = {
+const SHAPES: Record<ZoneId, { d: string; transform: string; label: { x: number; y: number }; soldOutY?: number }> = {
   '3': {
     transform: 'translate(171 0)',
     d: 'M 394.553 63.857 C 355.514 21.467 300.978 0 232.592 0 L 224.540 0 C 153.528 0 97.551 22.092 58.332 65.668 C 7.427 122.098 0.072 199.088 0 237.493 L 63.404 237.493 C 63.404 228.254 64.038 215.845 65.940 201.987 C 69.744 174.995 79.617 136.771 105.432 108.058 C 132.152 78.440 172.187 63.404 224.540 63.404 L 232.592 63.404 C 282.410 63.404 321.186 77.896 347.815 106.609 C 385.586 147.278 392.379 207.693 393.285 237.574 L 456.779 237.574 C 455.783 199.088 446.997 120.558 394.553 63.857 Z',
     label: { x: 228.5, y: 32 },
+    // En el arco, las dos líneas suben para caber dentro de la banda
+    soldOutY: 18,
   },
   '1': {
     transform: 'translate(242 70)',
@@ -36,6 +41,8 @@ const SHAPES: Record<ZoneId, { d: string; transform: string; label: { x: number;
  * @alias ZoneMap, Plano del teatro
  */
 export function MapZones({ soldOut = [], onSelect, className }: MapZonesProps) {
+  // Un id por plano: con dos en la misma página, la trama no se repite
+  const hatchId = `map-zones-hatch-${useId().replace(/[^\w-]/g, '')}`;
   const activate = (zone: ZoneId) => {
     if (!soldOut.includes(zone)) onSelect?.(zone);
   };
@@ -50,7 +57,7 @@ export function MapZones({ soldOut = [], onSelect, className }: MapZonesProps) {
     <div role="group" aria-label="Plano del teatro: elige una zona" className={['map-zones', className].filter(Boolean).join(' ')}>
       <svg viewBox="0 0 628 472" width="628" className="map-zones__svg">
         <defs>
-          <pattern id="map-zones-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <pattern id={hatchId} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <rect className="map-zones__hatch-bg" width="8" height="8" />
             <rect className="map-zones__hatch-line" width="2" height="8" />
           </pattern>
@@ -59,6 +66,7 @@ export function MapZones({ soldOut = [], onSelect, className }: MapZonesProps) {
         {(['3', '1', '2'] as ZoneId[]).map((zone) => {
           const shape = SHAPES[zone];
           const disabled = soldOut.includes(zone);
+          const labelY = (disabled && shape.soldOutY) || shape.label.y;
           return (
             <g
               key={zone}
@@ -74,9 +82,18 @@ export function MapZones({ soldOut = [], onSelect, className }: MapZonesProps) {
                 <path className="map-zones__focus" d={shape.d} />
                 <path className="map-zones__shape" d={shape.d} />
                 {zone !== '2' && (
-                  <text className="map-zones__label" x={shape.label.x} y={shape.label.y} aria-hidden="true">
-                    {NAMES[zone]}
-                  </text>
+                  <g aria-hidden="true">
+                    <text className="map-zones__label" x={shape.label.x} y={labelY}>
+                      {NAMES[zone]}
+                    </text>
+                    {/* El espacio separa las dos líneas para que se lean como dos palabras */}
+                    {disabled && ' '}
+                    {disabled && (
+                      <text className="map-zones__label" x={shape.label.x} y={labelY + LINE}>
+                        Butacas agotadas
+                      </text>
+                    )}
+                  </g>
                 )}
               </g>
               {zone === '2' && (
@@ -85,6 +102,12 @@ export function MapZones({ soldOut = [], onSelect, className }: MapZonesProps) {
                     {NAMES[zone]}
                   </text>
                   <line className="map-zones__leader" x1="156" y1="334.5" x2="202" y2="334.5" />
+                  {disabled && ' '}
+                  {disabled && (
+                    <text className="map-zones__label map-zones__label--outside" x="0" y={334.5 + LINE}>
+                      Butacas agotadas
+                    </text>
+                  )}
                 </g>
               )}
             </g>
@@ -92,7 +115,7 @@ export function MapZones({ soldOut = [], onSelect, className }: MapZonesProps) {
         })}
 
         {/* Palco de impares: siempre no disponible */}
-        <rect className="map-zones__odd" x="564" y="244" width="64" height="169" fill="url(#map-zones-hatch)" aria-hidden="true" />
+        <rect className="map-zones__odd" x="564" y="244" width="64" height="169" fill={`url(#${hatchId})`} aria-hidden="true" />
 
         <g role="img" aria-label="Ubicación del escenario" transform="translate(242 420)">
           <rect className="map-zones__stage" x="1" y="1" width="313" height="50" />
