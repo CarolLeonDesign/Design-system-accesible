@@ -6,7 +6,6 @@
 export const pendingA11y = new Set([
   'Availability',
   'Icon',
-  'MapSeats',
   'MapZones',
   'NavBar',
   'Notification',
