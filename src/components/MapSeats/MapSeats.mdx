@@ -137,7 +137,7 @@ El componente se organiza en dos niveles: el átomo Seat (cada butaca) y el orga
 
 ### Semántica y lectores de pantalla
 
-- **Rol y estado:** el plano es una cuadrícula (`role="grid"`) con una fila (`row`) por cada fila de butacas. Cada butaca es un botón dentro de una celda (`gridcell`), con `aria-pressed="true|false"` si se puede elegir.
+- **Rol y estado:** el plano es un grupo con nombre (`role="group"`) y cada butaca es un botón, con `aria-pressed="true|false"` si se puede elegir.
 - **Nombre accesible completo:** describe ubicación, categoría, precio y estado sin ambigüedad:
   - Butaca libre: «Entresuelo, Fila 2, Asiento 12, Tarifa C, 26 euros» · `aria-pressed="false"`.
   - Butaca seleccionada: «Entresuelo, Fila 1, Asiento 12, Tarifa D, 28 euros» · `aria-pressed="true"`.
@@ -272,8 +272,8 @@ Pruébalo:
       ['Anuncio dinámico al seleccionar', 'Una región role="status" confirma el cambio («Asiento 8, Fila 5 añadido. Total: 1 entrada») sin mover el foco fuera del mapa.'],
     ] },
     { title: 'Comprobaciones manuales con lector de pantalla', items: [
-      ['VoiceOver + Safari', 'Al tabular al plano anuncia la cuadrícula «Plano de butacas: {zona}» y la butaca, y las flechas mueven el foco.'],
-      ['NVDA + Firefox y Chrome', 'Al tabular al plano cambia solo a modo foco y las flechas mueven entre butacas.'],
+      ['VoiceOver + Safari', 'Al tabular al plano anuncia el grupo «Plano de butacas: {zona}» y la butaca, y las flechas mueven el foco.'],
+      ['NVDA + Firefox y Chrome', 'Las flechas mueven entre butacas; anotar si antes hay que pasar a modo foco (NVDA + Espacio).'],
       ['Selección', 'La butaca libre se anuncia «no pulsado»; al pulsar Espacio, «pulsado» y el total. La no disponible no dice «pulsado».'],
       ['Zoom y pantalla estrecha', 'Al 200 % y a 320px las butacas no encogen, el plano se desplaza y la butaca con foco queda a la vista.'],
     ] },

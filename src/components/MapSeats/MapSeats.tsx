@@ -96,9 +96,8 @@ function neighbour(seats: Seat[], from: Seat, key: string): Seat | undefined {
 }
 
 /**
- * Plano de butacas de una zona, con el patrón Grid de la APG: cada fila es un `row` y cada butaca,
- * un botón con `aria-pressed` y un nombre completo (zona, fila, asiento, tarifa y precio) dentro de
- * un `gridcell`. El plano es una sola parada de tabulación: las flechas recorren las butacas, Inicio
+ * Plano de butacas de una zona. Cada butaca es un botón con `aria-pressed` y un nombre completo
+ * (zona, fila, asiento, tarifa y precio). El plano es una sola parada de tabulación: las flechas recorren las butacas, Inicio
  * y Fin van a los extremos de la fila (con Control, del plano) y Espacio o Enter seleccionan.
  * Los cambios se anuncian en `role="status"`.
  *
@@ -125,15 +124,6 @@ function MapSeatsInner({ zone = '1', state = 'Default', onSelectionChange, class
   // Parte visible del plano cuando no cabe y se desplaza en horizontal
   const [view, setView] = useState({ left: 0, width: layout.width });
   const byId = useMemo(() => new Map(seats.map((s) => [s.id, s])), [seats]);
-  // Filas en orden de número: la posición de cada `row` del grid coincide con «Fila N»
-  const rows = useMemo(
-    () =>
-      [...new Set(seats.map((s) => s.row))]
-        .sort((a, b) => a - b)
-        .map((row) => ({ row, seats: rowSeats(seats, row) })),
-    [seats],
-  );
-
   useEffect(
     () => () => {
       window.clearTimeout(hideTimer.current);
@@ -235,7 +225,12 @@ function MapSeatsInner({ zone = '1', state = 'Default', onSelectionChange, class
   const active = byId.get(activeId);
 
   return (
-    <div className={['map-seats', className].filter(Boolean).join(' ')}>
+    <div
+      role="group"
+      aria-label={`Plano de butacas: ${layout.name}`}
+      aria-describedby={`${baseId}-ayuda`}
+      className={['map-seats', className].filter(Boolean).join(' ')}
+    >
       <p id={`${baseId}-ayuda`} className="sr-only">
         Usa las flechas para moverte por las butacas y Espacio o Enter para seleccionarlas.
       </p>
@@ -247,38 +242,31 @@ function MapSeatsInner({ zone = '1', state = 'Default', onSelectionChange, class
             height={layout.height}
             className="map-seats__svg"
           >
-            <g role="grid" aria-label={`Plano de butacas: ${layout.name}`} aria-describedby={`${baseId}-ayuda`}>
-              {rows.map(({ row, seats: inRow }) => (
-                <g key={row} role="row">
-                  {inRow.map((s) => (
-                    <g key={s.id} role="gridcell">
-                      <g
-                        ref={(el) => { refs.current.set(s.id, el); }}
-                        role="button"
-                        tabIndex={s.id === activeId ? 0 : -1}
-                        aria-label={seatLabel(layout.name, s)}
-                        aria-pressed={s.status === 'unavailable' ? undefined : s.status === 'selected'}
-                        aria-disabled={s.status === 'unavailable' || undefined}
-                        transform={`translate(${s.x} ${s.y})`}
-                        className={seatClassName(s)}
-                        onClick={() => { setActiveId(s.id); toggle(s); }}
-                        onKeyDown={(e) => onKeyDown(e, s)}
-                        onFocus={(e) => {
-                          setActiveId(s.id);
-                          setRingOn(e.currentTarget.matches(':focus-visible'));
-                          showTip(s.id);
-                        }}
-                        onBlur={() => { setRingOn(false); hideTip(); }}
-                        onPointerEnter={() => showTip(s.id)}
-                        onPointerLeave={hideTip}
-                      >
-                        <SeatShape seat={s} />
-                      </g>
-                    </g>
-                  ))}
-                </g>
-              ))}
-            </g>
+            {seats.map((s) => (
+              <g
+                key={s.id}
+                ref={(el) => { refs.current.set(s.id, el); }}
+                role="button"
+                tabIndex={s.id === activeId ? 0 : -1}
+                aria-label={seatLabel(layout.name, s)}
+                aria-pressed={s.status === 'unavailable' ? undefined : s.status === 'selected'}
+                aria-disabled={s.status === 'unavailable' || undefined}
+                transform={`translate(${s.x} ${s.y})`}
+                className={seatClassName(s)}
+                onClick={() => { setActiveId(s.id); toggle(s); }}
+                onKeyDown={(e) => onKeyDown(e, s)}
+                onFocus={(e) => {
+                  setActiveId(s.id);
+                  setRingOn(e.currentTarget.matches(':focus-visible'));
+                  showTip(s.id);
+                }}
+                onBlur={() => { setRingOn(false); hideTip(); }}
+                onPointerEnter={() => showTip(s.id)}
+                onPointerLeave={hideTip}
+              >
+                <SeatShape seat={s} />
+              </g>
+            ))}
 
             {/* Símbolo de movilidad reducida junto a la butaca (Figma «_MapPMR») */}
             {seats.filter((s) => s.pmr).map((s) => (
