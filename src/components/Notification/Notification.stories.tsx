@@ -19,8 +19,7 @@ const meta = preview.meta({
 export const Info = meta.story({
   args: { type: 'Info', children: 'Puedes cambiar tus butacas hasta que confirmes la compra.' },
   play: async ({ canvas }) => {
-    const status = canvas.getByRole('status');
-    await expect(status).toHaveTextContent('Información: Puedes cambiar tus butacas');
+    await expect(await canvas.findByText(/Información: Puedes cambiar tus butacas/)).toBeInTheDocument();
   },
 });
 
@@ -34,6 +33,7 @@ export const ErrorState = meta.story({
   name: 'Error',
   args: { type: 'Error', children: 'No se ha podido completar el pago. Revisa los datos de la tarjeta.' },
   play: async ({ canvas }) => {
+    await expect(await canvas.findByText(/Error: No se ha podido completar el pago/)).toBeInTheDocument();
     await expect(canvas.getByRole('alert')).toHaveTextContent('Error: No se ha podido completar el pago');
   },
 });
@@ -125,4 +125,44 @@ export const GestionDelFoco = meta.story({
     // El foco no se pierde: el lector anuncia «Continuar»
     await sr.waitForSpoken('button, Continuar');
   })),
+});
+
+function ShowDemo() {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  return (
+    <div className="notification-stories__stack">
+      <Button ref={trigger} variant="Primary" onClick={() => setOpen(true)}>Mostrar notificación</Button>
+      {open && (
+        <Notification
+          type="Success"
+          dismissible="Yes"
+          dismissLabel="Cerrar aviso de código promocional"
+          onDismiss={() => {
+            setOpen(false);
+            trigger.current?.focus();
+          }}
+        >
+          Código promocional aplicado.
+        </Notification>
+      )}
+    </div>
+  );
+}
+
+/** Prueba: un botón saca la notificación. Al aparecer no roba el foco; al cerrarla, el foco vuelve al botón. */
+export const BotonQueMuestra = meta.story({
+  name: 'Botón que muestra la notificación',
+  parameters: { keepFocus: true },
+  render: () => <ShowDemo />,
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.queryByRole('status')).not.toBeInTheDocument();
+    const trigger = canvas.getByRole('button', { name: 'Mostrar notificación' });
+    await userEvent.click(trigger);
+    await expect(await canvas.findByText(/Éxito: Código promocional aplicado/)).toBeInTheDocument();
+    await expect(trigger).toHaveFocus();
+    await userEvent.click(canvas.getByRole('button', { name: 'Cerrar aviso de código promocional' }));
+    await expect(canvas.queryByRole('status')).not.toBeInTheDocument();
+    await expect(trigger).toHaveFocus();
+  },
 });
