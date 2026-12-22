@@ -53,6 +53,10 @@ export function Notification({
     return () => clearTimeout(id);
   }, []);
 
+  if (import.meta.env.DEV && dismissible === 'Yes' && !onDismiss) {
+    console.warn('Notification: con dismissible="Yes" hace falta onDismiss; sin él el botón de cierre no hace nada.');
+  }
+
   return (
     <div
       className={['notification', `notification--${type.toLowerCase()}`, className].filter(Boolean).join(' ')}

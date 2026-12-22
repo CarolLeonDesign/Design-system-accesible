@@ -43,6 +43,70 @@ export const Success = meta.story({
   args: { type: 'Success', children: 'Código promocional aplicado.' },
 });
 
+function KeyboardDemo() {
+  const [open, setOpen] = useState({ butacas: true, codigo: true });
+  const second = useRef<HTMLDivElement>(null);
+  const after = useRef<HTMLButtonElement>(null);
+  return (
+    <div className="notification-stories__stack">
+      {open.butacas && (
+        <Notification
+          type="Warning"
+          dismissible="Yes"
+          dismissLabel="Cerrar aviso de butacas no contiguas"
+          onDismiss={() => {
+            setOpen((o) => ({ ...o, butacas: false }));
+            second.current?.querySelector('button')?.focus();
+          }}
+        >
+          Las butacas seleccionadas no son contiguas.
+        </Notification>
+      )}
+      {open.codigo && (
+        <div ref={second} className="notification-stories__item">
+          <Notification
+            type="Success"
+            dismissible="Yes"
+            dismissLabel="Cerrar aviso de código promocional"
+            onDismiss={() => {
+              setOpen((o) => ({ ...o, codigo: false }));
+              after.current?.focus();
+            }}
+          >
+            Código promocional aplicado.
+          </Notification>
+        </div>
+      )}
+      <Button ref={after} variant="Primary">Continuar</Button>
+    </div>
+  );
+}
+
+/** Teclado: Tab recorre los botones de cierre; Enter y Espacio cierran y el foco pasa al siguiente. */
+export const Teclado = meta.story({
+  render: () => <KeyboardDemo />,
+  play: soloEnTests((ctx) =>
+    withScreenReader(ctx, async (sr, { canvas, userEvent }) => {
+      const first = canvas.getByRole('button', { name: 'Cerrar aviso de butacas no contiguas' });
+      const second = canvas.getByRole('button', { name: 'Cerrar aviso de código promocional' });
+      await userEvent.tab();
+      await expect(first).toHaveFocus();
+      await sr.expectSpoken('button, Cerrar aviso de butacas no contiguas');
+      await userEvent.tab();
+      await expect(second).toHaveFocus();
+      await sr.expectSpoken('button, Cerrar aviso de código promocional');
+      await userEvent.tab({ shift: true });
+      await expect(first).toHaveFocus();
+      await userEvent.keyboard('{Enter}');
+      await expect(first).not.toBeInTheDocument();
+      await expect(second).toHaveFocus();
+      await userEvent.keyboard(' ');
+      await expect(second).not.toBeInTheDocument();
+      await expect(canvas.getByRole('button', { name: 'Continuar' })).toHaveFocus();
+      await sr.waitForSpoken('button, Continuar');
+    })),
+});
+
 /** `Dismissible=Yes`: botón de cierre Ghost · Icon · S, con nombre accesible. */
 export const Descartable = meta.story({
   args: { type: 'Warning', dismissible: 'Yes', dismissLabel: 'Cerrar aviso de butacas no contiguas', children: 'Las butacas seleccionadas no son contiguas.' },
@@ -155,14 +219,17 @@ export const BotonQueMuestra = meta.story({
   name: 'Botón que muestra la notificación',
   parameters: { keepFocus: true },
   render: () => <ShowDemo />,
-  play: async ({ canvas, userEvent }) => {
-    await expect(canvas.queryByRole('status')).not.toBeInTheDocument();
-    const trigger = canvas.getByRole('button', { name: 'Mostrar notificación' });
-    await userEvent.click(trigger);
-    await expect(await canvas.findByText(/Éxito: Código promocional aplicado/)).toBeInTheDocument();
-    await expect(trigger).toHaveFocus();
-    await userEvent.click(canvas.getByRole('button', { name: 'Cerrar aviso de código promocional' }));
-    await expect(canvas.queryByRole('status')).not.toBeInTheDocument();
-    await expect(trigger).toHaveFocus();
-  },
+  play: (ctx) =>
+    withScreenReader(ctx, async (sr, { canvas, userEvent }) => {
+      await expect(canvas.queryByRole('status')).not.toBeInTheDocument();
+      const trigger = canvas.getByRole('button', { name: 'Mostrar notificación' });
+      await userEvent.click(trigger);
+      await expect(await canvas.findByText(/Éxito: Código promocional aplicado/)).toBeInTheDocument();
+      await expect(trigger).toHaveFocus();
+      // Al aparecer, el lector lo anuncia sin que nadie mueva el foco
+      await sr.waitForSpoken('polite: Éxito: Código promocional aplicado');
+      await userEvent.click(canvas.getByRole('button', { name: 'Cerrar aviso de código promocional' }));
+      await expect(canvas.queryByRole('status')).not.toBeInTheDocument();
+      await expect(trigger).toHaveFocus();
+    }),
 });

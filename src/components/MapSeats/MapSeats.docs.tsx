@@ -620,7 +620,7 @@ function OrderPanel({ entries, total, warning, annotated }: { entries: Entry[]; 
         'ms-doc__panel-block ms-doc__panel-block--tight',
         <>
           <TimerAdvice timeLeft={594} />
-          {warning && <Notification type="Warning" dismissible="Yes">Butacas no contiguas</Notification>}
+          {warning && <Notification type="Warning" dismissible="Yes" onDismiss={() => {}}>Butacas no contiguas</Notification>}
         </>,
       )}
       {section(

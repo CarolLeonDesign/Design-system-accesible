@@ -1,7 +1,8 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as NotificationStories from './Notification.stories';
 import { Notification } from './Notification';
-import { TokenTable, DocTable, Example, Anatomy, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+import contract from './Notification.a11y';
+import { TokenTable, DocTable, Example, Anatomy, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
 import { Ticket } from '../Ticket/Ticket';
 
 <Meta of={NotificationStories} />
@@ -27,7 +28,7 @@ Cada instancia del componente consta de los siguientes elementos estructurales:
     'Botón de cierre (opcional): permite descartar manualmente la notificación.',
   ]}
 >
-  <Notification type="Warning" dismissible="Yes" dismissLabel="Cerrar aviso de ejemplo">Las butacas seleccionadas no son contiguas.</Notification>
+  <Notification type="Warning" dismissible="Yes" onDismiss={() => {}} dismissLabel="Cerrar aviso de ejemplo">Las butacas seleccionadas no son contiguas.</Notification>
 </Anatomy>
 
 **Configuraciones de cierre:**
@@ -91,21 +92,16 @@ Ver [Button / Ghost · On light · S](?path=/docs/componentes-button--docs).
 
 ## Guías de accesibilidad
 
-**Regiones vivas:**
+<A11yContractDoc contract={contract} />
 
-- Las variantes **Error** se declaran con `role="alert"` para interrumpir al lector de pantalla ante problemas críticos (ej.: cuando se va a acabar el tiempo de compra de entrada).
-- Las variantes **Info, Success y Warning** usan `role="status"` para anunciarse cuando el usuario finalice su lectura actual (ej.: las butacas seleccionadas no son contiguas).
+<Canvas of={NotificationStories.Teclado} />
+<Canvas of={NotificationStories.BotonQueMuestra} />
 
-**Identificación no dependiente del color (1.4.1):**
+**Al usar la notificación:**
 
-- El estado se transmite mediante icono específico (i, x, ✓, !) y texto oculto que le da un nombre accesible (`sr-only`, ej. «Error: »), nunca solo por el color del borde.
-- El SVG del icono lleva `aria-hidden="true"`.
-
-**Botón de cierre y tamaño de objetivo (2.5.8):**
-
-- Debe ser un `<button type="button">` nativo con `aria-label="Cerrar notificación"` (mejor si dice qué se cierra: `dismissLabel`).
-- Área táctil de 32 × 32px CSS.
-- Al cerrarse con teclado, el foco debe reubicarse en el elemento anterior o posterior y no perderse en el `<body>`. El componente avisa con `onDismiss`; quien lo usa mueve el foco:
+- El mensaje es solo texto: no pongas enlaces ni botones dentro.
+- Con `dismissible="Yes"`, `onDismiss` es obligatorio: quítala y lleva el foco al elemento anterior o posterior, para que no se pierda en el `<body>`.
+- Si puede haber varias descartables, usa `dismissLabel` para decir qué cierra cada una.
 
 <Canvas of={NotificationStories.GestionDelFoco} />
 
@@ -114,12 +110,12 @@ Ver [Button / Ghost · On light · S](?path=/docs/componentes-button--docs).
 <DosAndDonts
   intro={{ do: 'Guía de recomendaciones para el uso del componente Notification:', dont: 'Evita estos errores comunes cuando usas el componente Notification:' }}
   dos={[
-    { text: <><strong>Mensajes breves y accionables:</strong> redacta textos directos (1 o 2 líneas máximo) explicando qué ocurrió y, en caso de error, cómo resolverlo.</>, example: <Notification type="Warning" dismissible="Yes" dismissLabel="Cerrar aviso de butacas">Butacas no contiguas</Notification> },
-    { text: <><strong>Ubicación contextual:</strong> sitúa la notificación justo encima del bloque o formulario al que hace referencia.</>, example: <div className="ds-fill"><Notification type="Warning" dismissible="Yes" dismissLabel="Cerrar aviso sobre las entradas">Butacas no contiguas</Notification><ul aria-label="Ejemplo: entradas bajo el aviso"><Ticket zone="Patio de butacas" rate="D" row={10} seat={21} seatType="Movilidad reducida" price={28} /></ul></div> },
+    { text: <><strong>Mensajes breves y accionables:</strong> redacta textos directos (1 o 2 líneas máximo) explicando qué ocurrió y, en caso de error, cómo resolverlo.</>, example: <Notification type="Warning" dismissible="Yes" onDismiss={() => {}} dismissLabel="Cerrar aviso de butacas">Butacas no contiguas</Notification> },
+    { text: <><strong>Ubicación contextual:</strong> sitúa la notificación justo encima del bloque o formulario al que hace referencia.</>, example: <div className="ds-fill"><Notification type="Warning" dismissible="Yes" onDismiss={() => {}} dismissLabel="Cerrar aviso sobre las entradas">Butacas no contiguas</Notification><ul aria-label="Ejemplo: entradas bajo el aviso"><Ticket zone="Patio de butacas" rate="D" row={10} seat={21} seatType="Movilidad reducida" price={28} /></ul></div> },
   ]}
   donts={[
     { text: <><strong>No mezclar semánticas:</strong> no utilices la variante Error para avisos neutrales ni Warning para confirmaciones positivas.</>, example: <Notification type="Error">La obra incluye efectos de luz estroboscópica.</Notification> },
-    { text: <><strong>No ocultar mensajes críticos:</strong> evita la variante que se puede cerrar en notificaciones que contengan instrucciones o errores importantes.</>, example: <Notification type="Warning" dismissible="Yes" dismissLabel="Cerrar aviso de ejemplo de visibilidad">Visibilidad reducida: no admite cambios ni devoluciones</Notification> },
+    { text: <><strong>No ocultar mensajes críticos:</strong> evita la variante que se puede cerrar en notificaciones que contengan instrucciones o errores importantes.</>, example: <Notification type="Warning" dismissible="Yes" onDismiss={() => {}} dismissLabel="Cerrar aviso de ejemplo de visibilidad">Visibilidad reducida: no admite cambios ni devoluciones</Notification> },
   ]}
 />
 
