@@ -17,7 +17,8 @@ Antes de elegir un patrón, mira esta tabla y el `.a11y.ts` de los componentes p
 | TimerAdvice | Decidido | Sin patrón: `role="timer"` (no anuncia cada segundo); `status` a los 5 y 1 min y al ampliar, `alert` a los 20 s y a 00:00; nunca mueve el foco; botón «10 min» (Button) | `TimerAdvice.a11y.ts` |
 | TextField | Decidido | Sin patrón (nativo): `<label>`, `aria-describedby`, `aria-invalid`. No anuncia ni mueve el foco: el formulario lo lleva al primer campo erróneo. Obligatorio dicho en la etiqueta + `required`; errores sin prefijo «Error:» | `TextField.a11y.ts` |
 | Ticket | Decidido | Sin patrón: `<li>` en una lista; orden de lectura de la ficha (zona, tarifa, fila, asiento, tipo, precio) y el botón lo último | `Ticket.a11y.ts` |
-| Availability · SeatsTypes | Propuesta | Sin patrón: estructura (listas, encabezados) + Button para las acciones | — |
+| Availability | Decidido | Pieza de DateHourSelector: se audita con él | `DateHourSelector.a11y.ts` |
+| SeatsTypes | Decidido | Sin patrón: contenido no textual. `role="img"` con `label`, `aria-hidden` sin él | `SeatsTypes.a11y.ts` |
 | Icon | Propuesta | Sin patrón: decorativo `aria-hidden="true"` o informativo `role="img"` + nombre | — |
 
 - **Propuesta**: punto de partida. Se confirma con la página APG en vivo y con Carol en el punto de control 1.

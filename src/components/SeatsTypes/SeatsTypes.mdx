@@ -1,0 +1,80 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as SeatsTypesStories from './SeatsTypes.stories';
+import { SeatsTypes } from './SeatsTypes';
+import { DocTable, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
+import contract from './SeatsTypes.a11y';
+
+<Meta of={SeatsTypesStories} />
+
+# SeatsTypes
+
+Icono de 20px que identifica la tarifa (A–D) o el estado de una butaca. No es interactivo. Se usa en la entrada (`Ticket`), en el `Tooltip` de butaca y en la leyenda del plano.
+
+<Canvas of={SeatsTypesStories.PriceA} />
+<Controls of={SeatsTypesStories.PriceA} />
+
+## Anatomía
+
+1. **Círculo:** 20px. Su relleno identifica el tipo.
+2. **Contenido:** letra de la tarifa (A–D) o icono ✓ (Selected). Unavailable y Low Vision no llevan contenido.
+
+## Variantes
+
+La propiedad `Type` de Figma es la prop `type`.
+
+<Canvas of={SeatsTypesStories.PriceB} />
+<Canvas of={SeatsTypesStories.PriceC} />
+<Canvas of={SeatsTypesStories.PriceD} />
+<Canvas of={SeatsTypesStories.Selected} />
+<Canvas of={SeatsTypesStories.Unavailable} />
+<Canvas of={SeatsTypesStories.LowVision} />
+
+## Tokens
+
+<DocTable
+  caption="Tokens por tipo"
+  columns={['Tipo', 'Fondo', 'Contenido']}
+  rows={[
+    ['Price A', <code>--seat-bg-available-price-1</code>, <code>--text-inverse</code>],
+    ['Price B', <code>--seat-bg-available-price-2</code>, <code>--text-inverse</code>],
+    ['Price C', <code>--seat-bg-available-price-3</code>, <code>--text-inverse</code>],
+    ['Price D', <code>--seat-bg-available-price-4</code>, <code>--text-inverse</code>],
+    ['Selected', <code>--seat-bg-selected</code>, <code>--icon-inverse</code>],
+    ['Unavailable', <code>--seat-bg-unavailable</code>, '—'],
+    ['Low Vision', <><code>--surface-default</code> y <code>--seat-bg-selected</code></>, '—'],
+  ]}
+/>
+
+## Guías de accesibilidad
+
+<A11yContractDoc contract={contract} />
+
+<Canvas of={SeatsTypesStories.Leyenda} />
+
+## Do's y Don'ts
+
+<DosAndDonts
+  intro={{ do: 'Recomendaciones de uso de SeatsTypes:', dont: 'Errores comunes:' }}
+  dos={[
+    { text: <><strong>Pon <code>label</code> si es lo único que dice la tarifa:</strong> «Tarifa A».</>, example: <SeatsTypes type="Price A" label="Tarifa A" /> },
+    { text: <><strong>Sin <code>label</code> si el texto de al lado ya lo dice:</strong> así no se oye dos veces.</>, example: <span><SeatsTypes type="Unavailable" /> No disponible</span> },
+  ]}
+  donts={[
+    { text: <><strong>No nombrar el color:</strong> «Círculo morado» no dice nada de la tarifa.</>, example: <SeatsTypes type="Price A" label="Círculo morado" /> },
+    { text: <><strong>No usarlo como botón:</strong> no es interactivo y mide menos de 24px.</>, example: <SeatsTypes type="Selected" label="Seleccionada" /> },
+  ]}
+/>
+
+## 📋 Criterios de aceptación (QA)
+
+<Acceptance
+  groups={[
+    { title: 'Visual', items: [
+      ['Tipos', 'Los siete tipos se distinguen también en escala de grises.'],
+    ] },
+    { title: 'Lectores de pantalla', items: [
+      ['Con label', 'Se anuncia como imagen con ese nombre.'],
+      ['Sin label', 'No se anuncia.'],
+    ] },
+  ]}
+/>
