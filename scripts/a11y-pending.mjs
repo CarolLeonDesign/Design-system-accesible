@@ -3,9 +3,7 @@
  * que se auditan con /figma-to-code. No añadas componentes nuevos aquí.
  * Lo usan scripts/check-a11y-contracts.mjs y la documentación para agentes (scripts/build-agent-docs.mjs).
  */
-export const pendingA11y = new Set([
-  'SeatsTypes',
-]);
+export const pendingA11y = new Set();
 
 /**
  * Carpetas de src/components que en el sistema no son componentes sino fundamentos: no llevan contrato.
