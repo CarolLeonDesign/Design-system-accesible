@@ -1,5 +1,6 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 import { IconGallery, IconSizes, A11yNote } from '../blocks/blocks';
+import { DocTable } from '../blocks/component-blocks';
 
 <Meta title="Fundamentos/Iconos" />
 
@@ -27,24 +28,51 @@ import { Icon } from 'design-system';
 
 ## Accesibilidad
 
-<A11yNote title="Iconos decorativos e informativos (WCAG 1.1.1)">
-  <div>
-    <strong>Decorativo</strong> (acompaña a un texto que ya dice lo mismo, como en un botón con texto): sin
-    <code>label</code>. El componente pone <code>aria-hidden="true"</code> y el lector de pantalla lo ignora.
-  </div>
-  <div>
-    <strong>Informativo</strong> (transmite algo por sí solo): <code>&lt;Icon name="Warning" label="Atención" /&gt;</code>.
-    Se anuncia como imagen con ese texto.
-  </div>
-  <div>
-    <strong>Dentro de un botón sin texto</strong>, el nombre accesible lo da el botón (<code>aria-label</code>), no el icono.
-  </div>
-</A11yNote>
+Un icono es «contenido no textual» ([WCAG 1.1.1, nivel A](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html)). Lo que exige depende de su función, no del dibujo: el mismo icono puede ser decorativo en un sitio e informativo en otro.
 
-<A11yNote title="Contraste y tamaño (WCAG 1.4.11 y 2.5.8)">
+<DocTable
+  caption="Qué exige WCAG según la función del icono"
+  columns={['Función del icono', 'Nombre (lo que se oye)', 'En código', 'Contraste del icono', 'Criterios']}
+  rows={[
+    [
+      'Decorativo: repite lo que ya dice un texto, como en un botón con texto.',
+      'El texto. El icono se ignora. En un botón, el nombre incluye su texto visible.',
+      <><code>Icon</code> sin <code>label</code> (<code>aria-hidden="true"</code>).</>,
+      'No se exige: la información ya está en el texto (siempre asegurar 3:1 excepto en botón deshabilitado).',
+      '1.1.1 · 2.5.3',
+    ],
+    [
+      <>Identifica un control: botón solo de icono (<em>icon button</em>).</>,
+      'El del botón, que describe la acción («Eliminar entrada»), no el dibujo («Papelera»).',
+      <><code>Icon</code> sin <code>label</code> y <code>aria-label</code> en el botón (técnica ARIA14).</>,
+      'Al menos 3:1: el icono es lo único que identifica el control.',
+      '1.1.1 · 4.1.2 · 1.4.11',
+    ],
+    [
+      'Informativo: transmite algo por sí solo, sin texto al lado.',
+      'Un texto equivalente a la información («Atención»).',
+      <><code>&lt;Icon name="Warning" label="Atención" /&gt;</code> (<code>role="img"</code>).</>,
+      'Al menos 3:1.',
+      '1.1.1 · 1.4.11',
+    ],
+  ]}
+/>
+
+<A11yNote title="Antes de usar un icono">
   <div>
-    Un icono que informa necesita 3:1 frente a su fondo: usa los tokens <code>Icon/*</code> (ver
-    <a href="?path=/docs/fundamentos-accesibilidad-del-color--docs">Accesibilidad del color</a>). Si un icono de 16px es interactivo,
-    su área de clic tiene que medir al menos 24×24px o estar separado lo suficiente de otros objetivos.
+    <strong>Prueba:</strong> si quitas el icono y no se pierde información ni función, es decorativo.
+  </div>
+  <div>
+    <strong>Estados</strong> (WCAG 4.1.2): si el botón cambia de estado, lo anuncia el botón (<code>aria-pressed</code>,
+    <code>aria-expanded</code>), no el icono.
+  </div>
+  <div>
+    <strong>Contraste</strong> (<a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">WCAG 1.4.11</a>):
+    usa los tokens <code>Icon/*</code> (ver <a href="?path=/docs/fundamentos-accesibilidad-del-color--docs">Accesibilidad
+    del color</a>). Los controles desactivados están exentos.
+  </div>
+  <div>
+    <strong>Tamaño del objetivo</strong> (WCAG 2.5.8): si un icono de 16px es interactivo, su área de clic mide al menos
+    24×24px o está lo bastante separada de otros objetivos.
   </div>
 </A11yNote>
