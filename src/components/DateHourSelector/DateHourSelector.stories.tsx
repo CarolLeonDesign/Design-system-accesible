@@ -99,6 +99,20 @@ function Calendar() {
   );
 }
 
+/** Leyenda de disponibilidad: lista con nombre; se oye el texto de cada nivel, no la forma. */
+export const Leyenda = meta.story({
+  render: () => <AvailabilityLegend />,
+  play: soloEnTests((ctx) =>
+    withScreenReader(ctx, async (sr, { canvas }) => {
+      await expect(canvas.getByRole('list', { name: 'Leyenda de disponibilidad' })).toBeVisible();
+      await expect(canvas.getAllByRole('listitem')).toHaveLength(2);
+      await sr.nextUntil('list, Leyenda de disponibilidad');
+      await sr.nextUntil('Poca disponibilidad');
+      await sr.nextUntil('Disponibilidad moderada');
+      await sr.expectNeverSpoken(/image|graphics/);
+    })),
+});
+
 /** Calendario con leyenda visible y selección única. */
 export const Calendario = meta.story({
   render: () => <Calendar />,

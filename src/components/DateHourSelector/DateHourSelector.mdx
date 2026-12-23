@@ -139,6 +139,7 @@ Tokens semánticos aplicados por estado y por el subcomponente Availability.
 <A11yContractDoc contract={contract} />
 
 <Canvas of={DateHourSelectorStories.Teclado} />
+<Canvas of={DateHourSelectorStories.Leyenda} />
 
 <A11yNote title="Botones conmutables que se recorren con flechas">
   Como pide la ficha de Figma, el calendario es una sola parada de Tab y se recorre con las flechas, Inicio y Fin. Cada fecha sigue siendo un botón con `aria-pressed` (no el patrón Radio Group de la APG): las flechas solo mueven el foco y Enter o Espacio seleccionan. El foco itinerante lo da `useRovingFocus` (`src/a11y/useRovingFocus.ts`).
