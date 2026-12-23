@@ -5,8 +5,13 @@
  */
 export const pendingA11y = new Set([
   'Availability',
-  'Icon',
   'SeatsTypes',
   'TextField',
   'TimerAdvice',
 ]);
+
+/**
+ * Carpetas de src/components que en el sistema no son componentes sino fundamentos: no llevan contrato.
+ * Su regla de accesibilidad se escribe en su página de Fundamentos (Icon → «Iconos»).
+ */
+export const foundations = new Set(['Icon']);

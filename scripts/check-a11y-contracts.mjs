@@ -14,6 +14,8 @@
  *  - la lista no puede crecer;
  *  - no se puede cambiar el código de un pendiente sin darle contrato (CSS, historias y fichas sí).
  *
+ * Las carpetas de `foundations` (mismo archivo) son fundamentos, no componentes: no se comprueban.
+ *
  * Uso: npm run a11y:check
  * La rama base es `origin/main`; se puede cambiar con la variable A11Y_BASE.
  */
@@ -21,7 +23,7 @@ import { execFileSync } from 'node:child_process';
 import { readdir, readFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { pendingA11y as pending } from './a11y-pending.mjs';
+import { foundations, pendingA11y as pending } from './a11y-pending.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const componentsDir = path.join(root, 'src/components');
@@ -150,6 +152,10 @@ const changed = changedFiles(base);
 
 let failed = 0;
 for (const name of names) {
+  if (foundations.has(name)) {
+    console.log(`· ${name}: fundamento, sin contrato`);
+    continue;
+  }
   if (pending.has(name)) {
     const touched = changed.filter((file) => file.startsWith(`src/components/${name}/`));
     const code = touched.filter(isCode);
@@ -188,4 +194,4 @@ if (failed) {
   console.error(`\n${failed} componente(s) no cumplen las reglas de accesibilidad.`);
   process.exit(1);
 }
-console.log(`\nContratos de accesibilidad: ${names.length - withoutContract} cumplen, ${withoutContract} SIN CONTRATO (no se comprueban).`);
+console.log(`\nContratos de accesibilidad: ${names.filter((name) => !foundations.has(name)).length - withoutContract} cumplen, ${withoutContract} SIN CONTRATO (no se comprueban).`);
