@@ -1,7 +1,9 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as TimerAdviceStories from './TimerAdvice.stories';
-import { TokenTable, DocTable, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
 import { TimerAdvice } from './TimerAdvice';
+import { TokenTable, DocTable, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
+import { A11yNote } from '../../docs/blocks/blocks';
+import contract from './TimerAdvice.a11y';
 import { Button } from '../Button/Button';
 import { Icon } from '../Icon/Icon';
 
@@ -37,7 +39,7 @@ TimerAdvice es un componente único (sin variantes). Solo cambia el valor de la 
 
 ### Últimos minutos
 
-**Uso:** cuando queda poco tiempo se mantiene el mismo componente; el aviso se refuerza con un anuncio a lectores de pantalla (ver Guías de accesibilidad), no solo con el valor.
+**Uso:** cuando queda poco tiempo se mantiene el mismo componente; el aviso se refuerza con anuncios a lectores de pantalla (ver Guías de accesibilidad), no solo con el valor.
 
 <Canvas of={TimerAdviceStories.UltimosMinutos} />
 
@@ -86,28 +88,17 @@ Tokens semánticos aplicados a cada elemento del componente.
 
 ## Guías de accesibilidad
 
-**Tiempo ajustable (2.2.1 · Nivel A):**
+<A11yContractDoc contract={contract} />
 
-- La persona debe poder ampliar el tiempo antes de que expire, con una acción simple (el botón «10 min»), al menos 10 veces.
-- Avisa con margen suficiente (mínimo 20 segundos) antes de liberar las butacas.
-
-**Anuncios sin saturar (4.1.3):**
-
-- La cuenta atrás usa `role="timer"` (no anuncia cada segundo).
-- Los hitos (5 min, 1 min) se anuncian en una región `role="status"` separada; al quedar menos de 1 minuto, `role="alert"`. El componente también avisa a los 20 segundos.
-- La aparición o actualización del aviso no mueve el foco.
-
-**Nombre del botón (2.5.3 · 4.1.2):**
-
-- El nombre accesible contiene el texto visible: `aria-label="Añadir 10 min al tiempo de compra"`.
-- Los iconos Timer y Refresh llevan `aria-hidden="true"`.
-- Área de 84 × 32px (supera el mínimo de 24 × 24px) y doble anillo de foco.
-
-**Lectura del tiempo:**
-
-- La cifra va acompañada de un texto oculto «Tiempo para completar la compra, 9 minutos 54 segundos» para evitar lecturas ambiguas de «09:54».
-
+<Canvas of={TimerAdviceStories.Teclado} />
 <Canvas of={TimerAdviceStories.Interactivo} />
+<Canvas of={TimerAdviceStories.AvisosUrgentes} />
+
+<A11yNote title="Lo que tiene que hacer quien lo usa">
+  El componente solo muestra <code>timeLeft</code>: la cuenta atrás, liberar las butacas y permitir ampliar al menos 10 veces
+  (WCAG 2.2.1) son de la aplicación. Pasa el tiempo cuando ya lo conozcas: si <code>timeLeft</code> sube, se anuncia como
+  ampliación.
+</A11yNote>
 
 ## Do's y Don'ts
 
@@ -137,7 +128,8 @@ Tokens semánticos aplicados a cada elemento del componente.
     ] },
     { title: 'Lectores de pantalla', items: [
       ['Sin saturación', 'El lector no anuncia el tiempo cada segundo.'],
-      ['Hitos anunciados', 'A los 5 min y 1 min restantes se anuncia el tiempo («Quedan 5 minutos para completar la compra») sin mover el foco.'],
+      ['Hitos anunciados', 'A los 5 min y 1 min se anuncia el tiempo sin interrumpir; a los 20 s, interrumpiendo. Nunca se mueve el foco.'],
+      ['Ampliación y final', 'Se oye «Tiempo ampliado. Quedan …» al ampliar y «Se ha acabado el tiempo» al llegar a 00:00.'],
     ] },
     { title: 'Botón e interacción', items: [
       ['Nombre accesible', 'El botón se anuncia como «Añadir 10 min al tiempo de compra, botón».'],

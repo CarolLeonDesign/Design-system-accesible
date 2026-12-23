@@ -6,7 +6,6 @@
 export const pendingA11y = new Set([
   'SeatsTypes',
   'TextField',
-  'TimerAdvice',
 ]);
 
 /**
