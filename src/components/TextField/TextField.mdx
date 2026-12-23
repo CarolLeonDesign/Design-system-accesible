@@ -1,7 +1,9 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as TextFieldStories from './TextField.stories';
 import { TextField } from './TextField';
-import { TokenTable, DocTable, Example, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+import { TokenTable, DocTable, Example, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
+import { A11yNote } from '../../docs/blocks/blocks';
+import contract from './TextField.a11y';
 
 <Meta of={TextFieldStories} />
 
@@ -115,29 +117,18 @@ Tokens semánticos aplicados por estado.
 
 ## Guías de accesibilidad
 
-**Etiqueta e instrucciones (1.3.1 · 3.3.2):**
+<A11yContractDoc contract={contract} />
 
-- Usa `<label for>` visible asociada al `<input>` (el componente lo hace solo). El placeholder no sustituye a la etiqueta: desaparece al escribir.
-- El texto de ayuda se asocia con `aria-describedby`.
-
-**Errores (3.3.1 · 3.3.3 · 1.4.1):**
-
-- En error: `aria-invalid="true"` y el mensaje se enlaza por `aria-describedby`.
-- El error se comunica con borde de 2px, Icon / Error y texto simple y claro, no solo con el color rojo.
-- El mensaje explica cómo corregirlo. Al validar, el foco vuelve al campo o se anuncia con `role="alert"`.
-
-**Contraste (1.4.3 · 1.4.11):**
-
-- Etiqueta y placeholder #767676 sobre blanco: 4,5:1 (AA).
-- Borde Interactive #767676: 4,5:1, por encima del 3:1 exigido para componentes.
-- El estado Disable está exento, pero su texto es difícil de leer: evita deshabilitar si puedes explicar por qué no se puede usar.
-
-**Foco y tamaño (2.4.7 · 2.5.8):**
-
-- Doble anillo de foco (negro + blanco) visible sobre cualquier fondo.
-- Altura mínima de 40px en S y 48px en M.
-
+<Canvas of={TextFieldStories.Teclado} />
+<Canvas of={TextFieldStories.Obligatorio} />
 <Canvas of={TextFieldStories.CodigoPromocional} />
+
+<A11yNote title="Lo que tiene que hacer el formulario">
+  El componente no anuncia ni mueve el foco. Si al enviar hay errores, lleva el foco al primer campo erróneo con{' '}
+  <code>ref</code>; si se envió con Enter desde ese campo, anuncia además el mensaje en una región{' '}
+  <code>role="status"</code>. El mensaje dice cómo corregir el error, sin el prefijo «Error:». Si llega vacío, el componente
+  muestra «Revisa este campo.», que es solo una red de seguridad.
+</A11yNote>
 
 ## Do's y Don'ts
 
@@ -163,7 +154,7 @@ Tokens semánticos aplicados por estado.
     ] },
     { title: 'Estados y errores', items: [
       ['Estados visuales', 'Cada estado aplica los tokens de la tabla; el foco muestra el doble anillo.'],
-      ['Error accesible', 'Con un código incorrecto el campo tiene aria-invalid="true", muestra icono + mensaje y el lector lo anuncia.'],
+      ['Error accesible', 'Con un código incorrecto el campo tiene aria-invalid="true", muestra icono + mensaje y el foco vuelve al campo, donde el lector lo anuncia.'],
       ['Corrección', 'Al corregir el valor y validar, desaparecen el borde de error y aria-invalid.'],
     ] },
     { title: 'Teclado', items: [
