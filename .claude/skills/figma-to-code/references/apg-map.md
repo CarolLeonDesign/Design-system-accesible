@@ -15,7 +15,7 @@ Antes de elegir un patrón, mira esta tabla y el `.a11y.ts` de los componentes p
 | MapSeats | Decidido | **Sin patrón**: botones conmutables en `role="group"` con teclado propio (flechas que siguen lo que se ve, una sola parada de Tab). **No** Grid, por su orden de lectura. Las butacas no bajan de 24px (el plano se desplaza) | `MapSeats.a11y.ts` |
 | MapZones | Decidido | Button por zona. Teclado completo (2.1.1), alternativa textual (1.1.1) y «Butacas agotadas» visible (1.4.1) | — |
 | TimerAdvice | Decidido | Sin patrón: `role="timer"` (no anuncia cada segundo); `status` a los 5 y 1 min y al ampliar, `alert` a los 20 s y a 00:00; nunca mueve el foco; botón «10 min» (Button) | `TimerAdvice.a11y.ts` |
-| TextField | Propuesta | Sin patrón (nativo): `<label>`, `aria-describedby`, `aria-invalid`, `autocomplete` | — |
+| TextField | Decidido | Sin patrón (nativo): `<label>`, `aria-describedby`, `aria-invalid`. No anuncia ni mueve el foco: el formulario lo lleva al primer campo erróneo. Obligatorio dicho en la etiqueta + `required`; errores sin prefijo «Error:» | `TextField.a11y.ts` |
 | Ticket | Decidido | Sin patrón: `<li>` en una lista; orden de lectura de la ficha (zona, tarifa, fila, asiento, tipo, precio) y el botón lo último | `Ticket.a11y.ts` |
 | Availability · SeatsTypes | Propuesta | Sin patrón: estructura (listas, encabezados) + Button para las acciones | — |
 | Icon | Propuesta | Sin patrón: decorativo `aria-hidden="true"` o informativo `role="img"` + nombre | — |
