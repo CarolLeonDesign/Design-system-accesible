@@ -627,7 +627,7 @@ function OrderPanel({ entries, total, warning, annotated }: { entries: Entry[]; 
         'Tickets entradas seleccionadas en plano',
         'ms-doc__panel-block ms-doc__panel-block--tight',
         <>
-          <ul className="ms-doc__tickets">
+          <ul className="ms-doc__tickets" role="list" aria-label="Entradas seleccionadas">
             {entries.map((e) => (
               <Ticket
                 key={e.seat}
@@ -637,6 +637,7 @@ function OrderPanel({ entries, total, warning, annotated }: { entries: Entry[]; 
                 seat={e.seat}
                 seatType={e.pmr ? 'Movilidad reducida' : 'Estándar'}
                 price={28}
+                onDelete={() => {}}
               />
             ))}
           </ul>

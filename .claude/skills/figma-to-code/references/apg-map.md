@@ -16,7 +16,8 @@ Antes de elegir un patrón, mira esta tabla y el `.a11y.ts` de los componentes p
 | MapZones | Decidido | Button por zona. Teclado completo (2.1.1), alternativa textual (1.1.1) y «Butacas agotadas» visible (1.4.1) | — |
 | TimerAdvice | Propuesta | Sin patrón. WCAG 2.2.1 (tiempo ajustable), `role="timer"`/`status`, anuncios solo en hitos | — |
 | TextField | Propuesta | Sin patrón (nativo): `<label>`, `aria-describedby`, `aria-invalid`, `autocomplete` | — |
-| Ticket · Availability · SeatsTypes | Propuesta | Sin patrón: estructura (listas, encabezados) + Button para las acciones | — |
+| Ticket | Decidido | Sin patrón: `<li>` en una lista; orden de lectura de la ficha (zona, tarifa, fila, asiento, tipo, precio) y el botón lo último | `Ticket.a11y.ts` |
+| Availability · SeatsTypes | Propuesta | Sin patrón: estructura (listas, encabezados) + Button para las acciones | — |
 | Icon | Propuesta | Sin patrón: decorativo `aria-hidden="true"` o informativo `role="img"` + nombre | — |
 
 - **Propuesta**: punto de partida. Se confirma con la página APG en vivo y con Carol en el punto de control 1.

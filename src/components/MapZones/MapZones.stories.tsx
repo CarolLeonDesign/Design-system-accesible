@@ -1,5 +1,6 @@
 import preview from '../../../.storybook/preview';
 import { figmaDesign } from '../../../.storybook/figma';
+import { soloEnTests } from '../../../.storybook/play';
 import { expect, fn } from 'storybook/test';
 import { MapZones } from './MapZones';
 import { withScreenReader } from '../../test/screenReader';
@@ -30,7 +31,7 @@ export const Pressed = meta.story({ parameters: { pseudo: { active: ['.map-zones
 
 /** Teclado: se recorre Entresuelo → Patio → Palco, Mayús+Tab vuelve atrás y Enter o Espacio eligen. */
 export const Teclado = meta.story({
-  play: (ctx) =>
+  play: soloEnTests((ctx) =>
     withScreenReader(ctx, async (sr) => {
       const { canvas, userEvent, args } = ctx;
       const entresuelo = canvas.getByRole('button', { name: 'Entresuelo' });
@@ -53,7 +54,7 @@ export const Teclado = meta.story({
       await userEvent.keyboard(' ');
       await expect(args.onSelect).toHaveBeenLastCalledWith('3');
       await expect(args.onSelect).toHaveBeenCalledTimes(2);
-    }),
+    })),
 });
 
 /** Zona agotada (Disable): texto «Butacas agotadas», Surface/Disabled, `aria-disabled` y «butacas agotadas» en el nombre. */
@@ -82,7 +83,7 @@ export const ZonaAgotada = meta.story({
 export const TecladoAgotada = meta.story({
   name: 'Teclado en zona agotada',
   args: { soldOut: ['2'] },
-  play: (ctx) =>
+  play: soloEnTests((ctx) =>
     withScreenReader(ctx, async (sr) => {
       const { canvas, userEvent, args } = ctx;
       await userEvent.tab();
@@ -93,7 +94,7 @@ export const TecladoAgotada = meta.story({
       await userEvent.keyboard('{Enter}');
       await userEvent.keyboard(' ');
       await expect(args.onSelect).not.toHaveBeenCalled();
-    }),
+    })),
 });
 
 /** Las tres zonas agotadas: cada una muestra «Butacas agotadas» bajo su nombre. */

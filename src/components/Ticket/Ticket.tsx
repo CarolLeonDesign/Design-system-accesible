@@ -39,34 +39,37 @@ export function Ticket({
   className,
   ...rest
 }: TicketProps) {
+  if (import.meta.env.DEV && !onDelete) {
+    console.warn('Ticket: sin onDelete, el botón de eliminar no hace nada.');
+  }
+
+  // El orden del DOM es el de lectura de la ficha de Figma; la rejilla coloca el botón arriba a la derecha
   return (
     <li className={['ticket', className].filter(Boolean).join(' ')} {...rest}>
-      <div className="ticket__main">
-        <div className="ticket__info">
-          <p className="ticket__zone">
-            <SeatsTypes type={`Price ${rate}`} label={`Tarifa ${rate}`} />
-            <span>{zone}</span>
-          </p>
-          <p className="ticket__location">
-            <span className="ticket__field">Fila <strong>{row}</strong></span>
-            <span className="ticket__divider" aria-hidden="true" />
-            <span className="ticket__field">Asiento <strong>{seat}</strong></span>
-            <span className="ticket__divider" aria-hidden="true" />
-            <strong className="ticket__field">{seatType}</strong>
-          </p>
-        </div>
-        <Button
-          ref={deleteRef}
-          variant="Ghost"
-          size="M"
-          type="Icon"
-          icon="Delete"
-          aria-label={`Eliminar entrada: ${zone}, fila ${row}, asiento ${seat}`}
-          onClick={onDelete}
-          className="ticket__delete"
-        />
+      <div className="ticket__info">
+        <p className="ticket__zone">
+          <span>{zone}</span>
+          <SeatsTypes type={`Price ${rate}`} label={`Tarifa ${rate}`} />
+        </p>
+        <p className="ticket__location">
+          <span className="ticket__field">Fila <strong>{row}</strong></span>
+          <span className="ticket__divider" aria-hidden="true" />
+          <span className="ticket__field">Asiento <strong>{seat}</strong></span>
+          <span className="ticket__divider" aria-hidden="true" />
+          <strong className="ticket__field">{seatType}</strong>
+        </p>
       </div>
       <p className="ticket__price">{formatPrice(price)}</p>
+      <Button
+        ref={deleteRef}
+        variant="Ghost"
+        size="M"
+        type="Icon"
+        icon="Delete"
+        aria-label={`Eliminar entrada: ${zone}, fila ${row}, asiento ${seat}`}
+        onClick={onDelete}
+        className="ticket__delete"
+      />
     </li>
   );
 }
