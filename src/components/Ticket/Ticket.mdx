@@ -1,7 +1,8 @@
 import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as TicketStories from './Ticket.stories';
-import { TokenTable, DocTable, DosAndDonts, Acceptance } from '../../docs/blocks/component-blocks';
+import { TokenTable, DocTable, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
 import { Ticket } from './Ticket';
+import contract from './Ticket.a11y';
 
 <Meta of={TicketStories} />
 
@@ -88,32 +89,22 @@ Tokens semánticos aplicados a cada elemento del componente.
     ['Contenedor', 'Surface/Default', 'Borders and dividers/Default', '—'],
     ['Zona, fila, asiento, precio', '—', '—', 'Text/Primary'],
     ['Separadores', 'Borders and dividers/Default', '—', '—'],
-    ['Botón eliminar', 'Button/Ghost/On light/bg', '—', 'Icon/default'],
-    ['Botón eliminar · hover', 'Button/Ghost/On light/bg hover', '—', 'Icon/default'],
-    ['Botón eliminar · foco', 'Button/Ghost/On light/bg focus', 'Focus style', 'Icon/default'],
+    ['Botón eliminar', 'Button/Ghost/On light/bg', '—', 'Button/Ghost/On light/text'],
+    ['Botón eliminar · hover', 'Button/Ghost/On light/bg hover', '—', 'Button/Ghost/On light/text'],
+    ['Botón eliminar · foco', 'Button/Ghost/On light/bg focus', 'Focus style', 'Button/Ghost/On light/text'],
   ]}
 />
 
 ## Guías de accesibilidad
 
-**Estructura semántica (1.3.1):**
+<A11yContractDoc contract={contract} />
 
-- Cada Ticket es un `<li>` dentro de una lista `<ul aria-label="Entradas seleccionadas">`, para que el lector anuncie «lista, 2 elementos».
-- Los separadores verticales son decorativos: `aria-hidden="true"`.
+<Canvas of={TicketStories.Teclado} />
 
-**Tarifa no dependiente del color (1.4.1):**
+**Al usar el ticket:**
 
-- La tarifa se comunica con la letra visible (A–D) y un nombre accesible «Tarifa A».
-
-**Botón eliminar (4.1.2 · 2.5.8 · 2.4.7):**
-
-- `<button type="button">` nativo con nombre específico: `aria-label="Eliminar entrada: Patio de butacas, fila 10, asiento 21"`.
-- Área de 40 × 40px (supera el mínimo de 24 × 24px) y doble anillo de foco visible.
-
-**Foco y anuncio al eliminar (4.1.3):**
-
-- Tras eliminar, el foco pasa al siguiente ticket o, si no quedan, al título de la lista.
-- Se anuncia el cambio en una región `role="status"`: «Entrada eliminada. Total: 28,00 €».
+- Ponlo siempre en una lista `<ul role="list" aria-label="Entradas seleccionadas">`. El `role="list"` hace falta porque Safari puede dejar de anunciar la lista cuando se quitan las viñetas.
+- `onDelete` es obligatorio en la práctica: quita la entrada, anuncia el nuevo total en una región `role="status"` («Entrada eliminada. Total: 28,00 €») y lleva el foco al ticket siguiente o, si no quedan, al título de la lista.
 
 El componente avisa con `onDelete` y expone `deleteRef`; la lista hace el resto:
 
@@ -124,12 +115,12 @@ El componente avisa con `onDelete` y expone `deleteRef`; la lista hace el resto:
 <DosAndDonts
   intro={{ do: 'Guía de recomendaciones para el uso del componente Ticket:', dont: 'Evita estos errores comunes cuando usas el componente Ticket:' }}
   dos={[
-    { text: <><strong>Información completa:</strong> muestra siempre zona, fila, asiento, tipo de butaca y precio para que la persona pueda revisar su compra sin volver al mapa.</>, example: <div className="ds-fill"><ul aria-label="Ejemplo: información completa"><Ticket zone="Patio de butacas" rate="A" row={10} seat={21} price={28} seatType="Movilidad reducida" /></ul></div> },
-    { text: <><strong>Agrupa en una lista:</strong> apila los tickets con 8px de separación dentro de una lista semántica, seguidos de los gastos de gestión y el total.</>, example: <div className="ds-fill"><ul aria-label="Ejemplo: lista de entradas"><Ticket zone="Patio de butacas" rate="A" row={10} seat={21} price={28} /><Ticket zone="Patio de butacas" rate="A" row={10} seat={19} price={28} /></ul></div> },
+    { text: <><strong>Información completa:</strong> muestra siempre zona, fila, asiento, tipo de butaca y precio para que la persona pueda revisar su compra sin volver al mapa.</>, example: <div className="ds-fill"><ul role="list" aria-label="Ejemplo: información completa"><Ticket onDelete={() => {}} zone="Patio de butacas" rate="A" row={10} seat={21} price={28} seatType="Movilidad reducida" /></ul></div> },
+    { text: <><strong>Agrupa en una lista:</strong> apila los tickets con 8px de separación dentro de una lista semántica, seguidos de los gastos de gestión y el total.</>, example: <div className="ds-fill"><ul role="list" aria-label="Ejemplo: lista de entradas"><Ticket onDelete={() => {}} zone="Patio de butacas" rate="A" row={10} seat={21} price={28} /><Ticket onDelete={() => {}} zone="Patio de butacas" rate="A" row={10} seat={19} price={28} /></ul></div> },
   ]}
   donts={[
-    { text: <><strong>No truncar la ubicación:</strong> evita cortar el nombre de la zona o la fila con puntos suspensivos; deja que el texto pase a otra línea.</>, example: <div className="ds-fill"><ul aria-label="Ejemplo: ubicación truncada"><Ticket zone="Patio de bu…" rate="A" row={10} seat={21} price={28} /></ul></div> },
-    { text: <><strong>No eliminar la letra de la tarifa:</strong> ocultar el icono SeatsTypes deja la tarifa sin identificar para quien no distingue colores.</>, example: <div className="ds-fill ds-bad--sin-tarifa"><ul aria-label="Ejemplo: sin letra de tarifa"><Ticket zone="Patio de butacas" rate="A" row={10} seat={21} price={28} /></ul></div> },
+    { text: <><strong>No truncar la ubicación:</strong> evita cortar el nombre de la zona o la fila con puntos suspensivos; deja que el texto pase a otra línea.</>, example: <div className="ds-fill"><ul role="list" aria-label="Ejemplo: ubicación truncada"><Ticket onDelete={() => {}} zone="Patio de bu…" rate="A" row={10} seat={21} price={28} /></ul></div> },
+    { text: <><strong>No eliminar la letra de la tarifa:</strong> ocultar el icono SeatsTypes deja la tarifa sin identificar para quien no distingue colores.</>, example: <div className="ds-fill ds-bad--sin-tarifa"><ul role="list" aria-label="Ejemplo: sin letra de tarifa"><Ticket onDelete={() => {}} zone="Patio de butacas" rate="A" row={10} seat={21} price={28} /></ul></div> },
   ]}
 />
 
@@ -144,7 +135,7 @@ El componente avisa con `onDelete` y expone `deleteRef`; la lista hace el resto:
       ['Lista semántica', 'Los tickets se exponen como elementos de una lista con nombre accesible «Entradas seleccionadas».'],
     ] },
     { title: 'Lectores de pantalla', items: [
-      ['Lectura completa', 'Al recorrer un ticket se anuncia: «Tarifa A, Patio de butacas, Fila 10, Asiento 21, Estándar, 28,00 €».'],
+      ['Lectura completa', 'Al recorrer un ticket se anuncia: «Patio de butacas, tarifa A, fila 10, asiento 21, estándar, 28,00 €», y después el botón.'],
       ['Separadores ignorados', 'Los divisores verticales no se leen.'],
     ] },
     { title: 'Botón eliminar e interacción', items: [

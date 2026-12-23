@@ -8,6 +8,5 @@ export const pendingA11y = new Set([
   'Icon',
   'SeatsTypes',
   'TextField',
-  'Ticket',
   'TimerAdvice',
 ]);
