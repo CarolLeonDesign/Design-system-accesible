@@ -1,3 +1,19 @@
 .text-field-stories__form { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-8); }
 /* El botón se alinea con el campo, debajo de la etiqueta */
 .text-field-stories__form > .button { margin-top: calc(var(--disclaimer-regular-lineheight) + var(--spacing-4)); }
+
+/* Aviso bajo el componente, como la nota de la pestaña «Lector de pantalla» */
+.text-field-stories__with-note { display: grid; justify-items: start; gap: var(--spacing-12); }
+.text-field-stories__note {
+  display: grid;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12) var(--spacing-16);
+  border-left: var(--border-width-thick) solid var(--status-info-border);
+  border-radius: var(--border-radius-md);
+  background: var(--surface-sunken);
+  color: var(--text-primary);
+  font-family: var(--font-family-roboto);
+  font-size: var(--text-xs-regular-fontsize);
+  line-height: var(--text-xs-regular-lineheight);
+}
+.text-field-stories__note p { margin: 0; }

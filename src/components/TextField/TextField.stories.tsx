@@ -80,6 +80,21 @@ export const ErrorState = meta.story({
 export const ErrorSinMensaje = meta.story({
   name: 'Error sin mensaje',
   args: { defaultValue: 'TEATRO2026', invalid: true, helpText: '', withHelpText: 'No' },
+  render: (args) => (
+    <div className="text-field-stories__with-note">
+      <TextField {...args} />
+      <div className="text-field-stories__note" role="note">
+        <p>
+          <strong>Cuándo se muestra «Revisa este campo.»</strong>
+        </p>
+        <p>
+          Cuando el campo está en error (<code>invalid</code>) y no hay mensaje que mostrar: <code>helpText</code> llega vacío o no se
+          ha escrito. Aparece aunque el texto de ayuda esté desactivado (<code>withHelpText="No"</code>).
+        </p>
+        <p>Si hay mensaje, se muestra el tuyo. Escribe siempre uno que explique cómo corregir el error.</p>
+      </div>
+    </div>
+  ),
   play: async ({ canvas }) => {
     const input = canvas.getByRole('textbox', { name: 'Código' });
     await expect(input).toBeInvalid();
