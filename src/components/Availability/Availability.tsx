@@ -40,7 +40,8 @@ export function Availability({ type, label, className }: AvailabilityProps) {
  */
 export function AvailabilityLegend({ className }: { className?: string }) {
   return (
-    <ul className={['availability-legend', className].filter(Boolean).join(' ')} aria-label="Leyenda de disponibilidad">
+    // role="list": Safari deja de anunciar la lista cuando se le quitan las viñetas
+    <ul className={['availability-legend', className].filter(Boolean).join(' ')} role="list" aria-label="Leyenda de disponibilidad">
       <li className="availability-legend__item"><Availability type="Low" /> Poca disponibilidad</li>
       <li className="availability-legend__item"><Availability type="Moderate" /> Disponibilidad moderada</li>
     </ul>

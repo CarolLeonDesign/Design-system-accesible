@@ -15,6 +15,7 @@
  *  - no se puede cambiar el código de un pendiente sin darle contrato (CSS, historias y fichas sí).
  *
  * Las carpetas de `foundations` (mismo archivo) son fundamentos, no componentes: no se comprueban.
+ * Las de `parts` son piezas de otro componente: se auditan con él, que tiene que tener contrato.
  *
  * Uso: npm run a11y:check
  * La rama base es `origin/main`; se puede cambiar con la variable A11Y_BASE.
@@ -23,7 +24,7 @@ import { execFileSync } from 'node:child_process';
 import { readdir, readFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { foundations, pendingA11y as pending } from './a11y-pending.mjs';
+import { foundations, parts, pendingA11y as pending } from './a11y-pending.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const componentsDir = path.join(root, 'src/components');
@@ -156,6 +157,16 @@ for (const name of names) {
     console.log(`· ${name}: fundamento, sin contrato`);
     continue;
   }
+  if (parts.has(name)) {
+    const parent = parts.get(name);
+    if (!names.includes(parent) || pending.has(parent)) {
+      failed++;
+      console.log(`✗ ${name}\n    - es una pieza de ${parent}, que no tiene contrato`);
+    } else {
+      console.log(`· ${name}: pieza de ${parent}, se audita con él`);
+    }
+    continue;
+  }
   if (pending.has(name)) {
     const touched = changed.filter((file) => file.startsWith(`src/components/${name}/`));
     const code = touched.filter(isCode);
@@ -194,4 +205,4 @@ if (failed) {
   console.error(`\n${failed} componente(s) no cumplen las reglas de accesibilidad.`);
   process.exit(1);
 }
-console.log(`\nContratos de accesibilidad: ${names.filter((name) => !foundations.has(name)).length - withoutContract} cumplen, ${withoutContract} SIN CONTRATO (no se comprueban).`);
+console.log(`\nContratos de accesibilidad: ${names.filter((name) => !foundations.has(name) && !parts.has(name)).length - withoutContract} cumplen, ${withoutContract} SIN CONTRATO (no se comprueban).`);

@@ -33,7 +33,7 @@ import remarkStringify from 'remark-stringify';
 import { mdxToMarkdownTree, parseMarkdown, phrasingText } from './agent-docs/mdx.mjs';
 import { parseStories } from './agent-docs/stories.mjs';
 import { exportedComponents } from './agent-docs/exports.mjs';
-import { foundations as a11yFoundations, pendingA11y } from './a11y-pending.mjs';
+import { foundations as a11yFoundations, parts as a11yParts, pendingA11y } from './a11y-pending.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
@@ -431,7 +431,7 @@ try {
     const tokensMd = tokensSection(folder, sources);
     const status = {
       docs: hasMdx ? 'completa' : 'parcial (sin ficha en Storybook: solo props, ejemplos y tokens)',
-      a11y: a11yFoundations.has(folder) ? 'fundamento (reglas en la página Iconos)' : pendingA11y.has(folder) ? 'pendiente de auditar' : contract ? 'auditado (contrato APG)' : 'sin contrato',
+      a11y: a11yParts.has(folder) ? `pieza de ${a11yParts.get(folder)} (se audita con él)` : a11yFoundations.has(folder) ? 'fundamento (reglas en la página Iconos)' : pendingA11y.has(folder) ? 'pendiente de auditar' : contract ? 'auditado (contrato APG)' : 'sin contrato',
     };
     const head = frontmatter({
       component: folder,

@@ -16,6 +16,7 @@ export default {
     { part: 'Tarjeta (DateHourSelector)', element: 'button', attrs: ['type="button"', 'aria-pressed'] },
     { part: 'Fecha u hora completa', element: 'span', attrs: ['class="sr-only"'], notes: 'Va después del texto visible: el nombre empieza por lo que se ve (2.5.3) y añade la fecha completa y la disponibilidad.' },
     { part: 'Availability', element: 'svg', attrs: ['aria-hidden="true"'], notes: 'La disponibilidad ya está en el nombre en texto.' },
+    { part: 'Leyenda de disponibilidad (AvailabilityLegend)', element: 'ul', attrs: ['role="list"', 'aria-label="Leyenda de disponibilidad"'], notes: 'Visible siempre que haya indicadores, encima del calendario. Cada elemento lleva la forma (aria-hidden) y su texto.' },
   ],
   states: [
     { attr: 'aria-pressed', rule: '"true" solo en la tarjeta seleccionada del grupo (Selected=Yes) y "false" en las demás. El texto no cambia con el estado.' },
@@ -36,12 +37,13 @@ export default {
     'Al seleccionar, el foco se queda en la tarjeta.',
   ],
   wcag: [
+    { id: '1.3.1', name: 'Información y relaciones', level: 'A', how: 'La leyenda es una lista con nombre que une cada forma con su significado.' },
     { id: '4.1.2', name: 'Nombre, función y valor', level: 'A', how: 'Botón con aria-pressed: se anuncia «botón de alternar, pulsado / no pulsado».' },
     { id: '2.5.3', name: 'Etiqueta en el nombre', level: 'A', how: 'El nombre empieza por el texto visible («23 Desde 15,00 €») y añade la fecha completa.' },
     { id: '2.1.1', name: 'Teclado', level: 'A', how: 'Tab entra y sale del calendario; flechas, Inicio y Fin lo recorren; Enter y Espacio seleccionan.' },
     { id: '2.4.3', name: 'Orden del foco', level: 'A', how: 'El calendario es una sola parada de Tab y las flechas siguen el orden de las fechas.' },
-    { id: '1.4.1', name: 'Uso del color', level: 'A', how: 'La selección cambia también el grosor del borde (1px → 2px); la disponibilidad usa forma y texto.' },
-    { id: '1.4.11', name: 'Contraste sin texto', level: 'AA', how: 'Formas de Availability ≥ 3:1 (Moderate ≈ 3:1, en el límite).' },
+    { id: '1.4.1', name: 'Uso del color', level: 'A', how: 'La selección cambia también el grosor del borde (1px → 2px); la disponibilidad usa forma y texto, explicados en la leyenda visible.' },
+    { id: '1.4.11', name: 'Contraste sin texto', level: 'AA', how: 'Formas de Availability ≥ 3:1. Moderate se mide contra su borde blanco (≈ 3:1, en el límite), así que no depende del fondo de la tarjeta, tampoco del rosa de Active.' },
     { id: '2.5.8', name: 'Tamaño del objetivo (mínimo)', level: 'AA', how: 'Área de 116 × 60px.' },
   ],
   deviations: [
@@ -63,6 +65,7 @@ export default {
   manualChecks: [
     'Con lector de pantalla, comprobar que se descubre que las flechas recorren el calendario (si no, añadir una instrucción con aria-describedby, como en MapSeats).',
     'VoiceOver + Safari: anuncia «23 Desde 15,00 €, viernes 23 de octubre de 2026, poca disponibilidad, botón de alternar, no pulsado».',
+    'VoiceOver + Safari: antes del calendario se oye «Leyenda de disponibilidad, lista, 2 elementos» con «Poca disponibilidad» y «Disponibilidad moderada», sin anunciar las formas.',
     'Al pulsar Espacio el lector anuncia «pulsado» y la tarjeta anterior pasa a «no pulsado».',
     'Zoom al 200 % y 320 px: las tarjetas pasan a varias filas sin solaparse.',
   ],
