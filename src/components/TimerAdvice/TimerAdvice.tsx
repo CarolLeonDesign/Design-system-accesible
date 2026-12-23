@@ -24,31 +24,38 @@ function formatTime(seconds: number) {
   return { visible: `${pad(m)}:${pad(r)}`, spoken };
 }
 
-/** Hitos que se anuncian: 5 min y 1 min (status), y 20 s antes de liberar las butacas (alert). */
-const MILESTONES = [
+type Announcement = { role: 'status' | 'alert'; text: string };
+
+/** Hitos que se anuncian, de menos a más urgente. Solo interrumpen (alert) los 20 s y el final. */
+const MILESTONES: (Announcement & { at: number })[] = [
   { at: 300, role: 'status', text: 'Quedan 5 minutos para completar la compra.' },
-  { at: 60, role: 'alert', text: 'Queda 1 minuto para completar la compra. Puedes añadir 10 minutos.' },
+  { at: 60, role: 'status', text: 'Queda 1 minuto para completar la compra. Puedes añadir 10 minutos.' },
   { at: 20, role: 'alert', text: 'Quedan 20 segundos. Añade 10 minutos para no perder tus butacas.' },
-] as const;
+  { at: 0, role: 'alert', text: 'Se ha acabado el tiempo para completar la compra.' },
+];
 
 /**
  * Aviso del tiempo que queda para completar la compra, con un botón para ampliarlo (WCAG 2.2.1).
- * El contenedor es `role="timer"`, que no anuncia cada segundo; los hitos se anuncian en regiones vivas aparte
- * y nunca se mueve el foco.
+ * El mensaje es `role="timer"`, que no anuncia cada segundo. Los hitos, la ampliación y el final se anuncian en
+ * regiones vivas aparte, sin mover el foco.
  *
  * @alias Timer, Countdown, Temporizador, Cuenta atrás
  */
 export function TimerAdvice({ timeLeft, onExtend, className, ...rest }: TimerAdviceProps) {
   const { visible, spoken } = formatTime(timeLeft);
-  const [announcement, setAnnouncement] = useState<{ role: 'status' | 'alert'; text: string } | null>(null);
+  const [announcement, setAnnouncement] = useState<Announcement | null>(null);
   const previous = useRef(timeLeft);
 
   useEffect(() => {
-    const crossed = MILESTONES.find((m) => previous.current > m.at && timeLeft <= m.at);
+    const before = previous.current;
     previous.current = timeLeft;
-    // Sincroniza el anuncio con el hito que acaba de cruzar la cuenta atrás.
+    // Si la cuenta salta varios hitos de golpe (pestaña en segundo plano), solo cuenta el más urgente.
+    const crossed = MILESTONES.filter((m) => before > m.at && timeLeft <= m.at).at(-1);
+    const next: Announcement | undefined =
+      timeLeft > before ? { role: 'status', text: `Tiempo ampliado. Quedan ${formatTime(timeLeft).spoken}.` } : crossed;
+    // Sincroniza el anuncio con el cambio de la cuenta atrás; el nuevo sustituye al anterior.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (crossed) setAnnouncement({ role: crossed.role, text: crossed.text });
+    if (next) setAnnouncement({ role: next.role, text: next.text });
   }, [timeLeft]);
 
   return (
