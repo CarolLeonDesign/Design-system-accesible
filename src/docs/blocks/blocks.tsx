@@ -6,7 +6,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { tokens, textStyles, effectStyles, type Token } from '../../tokens/tokens';
 import { Icon } from '../../components/Icon/Icon';
-import { iconNames } from '../../components/Icon/icons';
+import { iconNames, type IconName } from '../../components/Icon/icons';
 import { contrastRatio, formatRatio, hexToRgb, rgbToHsl, textLevel } from './color';
 import './blocks.css';
 
@@ -431,6 +431,74 @@ export function IconGallery() {
           </li>
         ))}
       </ul>
+    </Root>
+  );
+}
+
+/** Nombre accesible de cada icono, igual que en la tabla de Figma. `Record` obliga a nombrar los iconos nuevos. */
+const iconAccessibleNames: Record<IconName, string> = {
+  Gift: 'Tarjeta regalo',
+  Help: 'Ayuda',
+  Calendar: 'Elegir fecha',
+  Cart: 'Carrito',
+  Location: 'Ubicación',
+  Down: 'Desplegar',
+  Left: 'Anterior',
+  Right: 'Siguiente',
+  Up: 'Plegar',
+  Go: 'Continuar',
+  GoDown: 'Bajar',
+  GoUp: 'Subir',
+  Back: 'Volver',
+  Add: 'Añadir',
+  Remove: 'Quitar',
+  Fullscreen: 'Ver a pantalla completa',
+  Pause: 'Pausar',
+  Play: 'Reproducir',
+  Language: 'Cambiar idioma',
+  Filter: 'Filtrar',
+  Info: 'Información',
+  Ticket: 'Entradas',
+  Delete: 'Eliminar',
+  Timer: 'Tiempo restante',
+  Label: 'Etiqueta',
+  Menu: 'Menú',
+  List: 'Lista',
+  Check: 'Seleccionado',
+  Close: 'Cerrar',
+  Refresh: 'Actualizar',
+  Edit: 'Editar',
+  Warning: 'Aviso',
+  Error: 'Error',
+  Reset: 'Restablecer',
+};
+
+export function IconNames() {
+  return (
+    <Root>
+      <div className="ds-doc__scroll">
+        <table className="ds-doc__table">
+          <caption>Los 34 iconos de Figma y su nombre</caption>
+          <thead>
+            <tr>
+              <th scope="col">Icono</th>
+              <th scope="col">Componente</th>
+              <th scope="col">Nombre accesible</th>
+            </tr>
+          </thead>
+          <tbody>
+            {iconNames.map((name) => (
+              <tr key={name}>
+                <td>
+                  <Icon name={name} size="24px" />
+                </td>
+                <th scope="row">Icon / {name}</th>
+                <td>{iconAccessibleNames[name]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </Root>
   );
 }

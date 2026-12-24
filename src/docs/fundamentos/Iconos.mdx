@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { IconGallery, IconSizes, A11yNote } from '../blocks/blocks';
+import { IconGallery, IconNames, IconSizes, A11yNote } from '../blocks/blocks';
 import { DocTable } from '../blocks/component-blocks';
 
 <Meta title="Fundamentos/Iconos" />
@@ -26,6 +26,12 @@ import { Icon } from 'design-system';
 
 <IconGallery />
 
+## Nombre accesible de cada icono
+
+El nombre describe la función o la acción, no el dibujo. Úsalo como `aria-label` del botón (botón solo de icono) o como `label` del icono (icono informativo sin texto al lado). Si el icono acompaña a un texto que ya lo dice, es decorativo y no lleva nombre.
+
+<IconNames />
+
 ## Accesibilidad
 
 Un icono es «contenido no textual» ([WCAG 1.1.1, nivel A](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html)). Lo que exige depende de su función, no del dibujo: el mismo icono puede ser decorativo en un sitio e informativo en otro.
@@ -38,7 +44,7 @@ Un icono es «contenido no textual» ([WCAG 1.1.1, nivel A](https://www.w3.org/W
       'Decorativo: repite lo que ya dice un texto, como en un botón con texto.',
       'El texto. El icono se ignora. En un botón, el nombre incluye su texto visible.',
       <><code>Icon</code> sin <code>label</code> (<code>aria-hidden="true"</code>).</>,
-      'No se exige: la información ya está en el texto (siempre asegurar 3:1 excepto en botón deshabilitado).',
+      'No se exige: la información ya está en el texto (WCAG no lo exige; en este sistema aseguramos 3:1 salvo en botón deshabilitado).',
       '1.1.1 · 2.5.3',
     ],
     [
