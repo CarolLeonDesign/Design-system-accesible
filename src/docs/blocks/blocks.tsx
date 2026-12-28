@@ -130,34 +130,46 @@ function Level({ ratio, min }: { ratio: number; min: 'text' | 'ui' }) {
   );
 }
 
-/** Matriz de contraste de texto: cada superficie contra cada color de texto, calculada en vivo. */
-export function ContrastMatrix({ surfaces, texts }: { surfaces: string[]; texts: string[] }) {
+/**
+ * Matriz de Figma: textos en filas y superficies en columnas. Cada texto solo se calcula sobre las
+ * superficies en las que se usa (`on`); las demás celdas quedan vacías.
+ */
+export function ContrastMatrix({ surfaces, rows }: { surfaces: string[]; rows: { text: string; on: string[] }[] }) {
   return (
     <Root>
       <div className="ds-doc__scroll">
         <table className="ds-doc__table ds-doc__matrix">
-          <caption>Contraste de texto: superficie (filas) frente a texto (columnas)</caption>
+          <caption>Contraste de texto: texto (filas) frente a superficie (columnas)</caption>
           <thead>
             <tr>
               <th scope="col">Superficie → Texto ↓</th>
-              {texts.map((n) => (
-                <th key={n} scope="col">{figmaLabel(n)}</th>
+              {surfaces.map((s) => (
+                <th key={s} scope="col">
+                  <TokenName t={token(s)} />
+                </th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {surfaces.map((s) => {
-              const st = token(s);
+            {rows.map(({ text, on }) => {
+              const tt = token(text);
               return (
-                <tr key={s}>
+                <tr key={text}>
                   <th scope="row">
-                    <TokenName t={st} />
+                    <TokenName t={tt} />
                   </th>
-                  {texts.map((n) => {
-                    const tt = token(n);
+                  {surfaces.map((s) => {
+                    if (!on.includes(s)) {
+                      return (
+                        <td key={s}>
+                          <span className="sr-only">No se usa</span>
+                        </td>
+                      );
+                    }
+                    const st = token(s);
                     const r = contrastRatio(st.value, tt.value);
                     return (
-                      <td key={n}>
+                      <td key={s}>
                         <span className="ds-doc__pair" style={{ background: varOf(st), color: varOf(tt) }}>
                           Aa
                         </span>

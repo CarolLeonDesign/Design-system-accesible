@@ -24,21 +24,23 @@ Las tablas de esta página **se calculan en vivo** a partir de los tokens, con l
 
 <ContrastMatrix
   surfaces={['Surface/Default', 'Surface/Sunken', 'Surface/Dark', 'Surface/Accent', 'Surface/Accent 2']}
-  texts={[
-    'Text/Primary',
-    'Text/Secondary',
-    'Text/Inverse',
-    'Text/Disabled',
-    'Status/Error/text accent',
-    'Interaction/General interaction/Text link',
+  rows={[
+    { text: 'Text/Primary', on: ['Surface/Default', 'Surface/Sunken', 'Surface/Accent 2'] },
+    { text: 'Text/Secondary', on: ['Surface/Default', 'Surface/Dark'] },
+    { text: 'Text/Inverse', on: ['Surface/Default', 'Surface/Dark', 'Surface/Accent'] },
+    { text: 'Text/Disabled', on: ['Surface/Default', 'Surface/Dark'] },
+    { text: 'Status/Error/text accent', on: ['Surface/Default'] },
+    { text: 'Status/Info/text accent', on: ['Surface/Default'] },
+    { text: 'Status/Success/text accent', on: ['Surface/Default'] },
+    { text: 'Interaction/General interaction/Text link', on: ['Surface/Default'] },
   ]}
 />
 
 Algunas cosas que se deducen de la matriz:
 
 - Sobre `Surface/Default` todo el texto cumple AA salvo `Text/Inverse`, que es blanco.
-- `Text/Secondary` sobre `Surface/Sunken` no llega a 4,5:1: solo vale para texto grande.
-- Sobre `Surface/Dark` y `Surface/Accent` el texto va siempre en `Text/Inverse`.
+- Sobre `Surface/Sunken` y `Surface/Accent 2` solo se usa `Text/Primary`.
+- Sobre `Surface/Accent` el texto va siempre en `Text/Inverse`. Sobre `Surface/Dark` se usan `Text/Inverse`, `Text/Secondary` y `Text/Disabled`.
 - `Text/Disabled` está exento por WCAG (un control deshabilitado no tiene requisito de contraste), pero conviene que se siga leyendo.
 
 ## Matriz de contraste no textual (bordes e iconos)
