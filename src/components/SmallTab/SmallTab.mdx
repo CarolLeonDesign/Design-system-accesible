@@ -2,7 +2,6 @@ import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as SmallTabStories from './SmallTab.stories';
 import contract from './SmallTab.a11y';
 import { TokenTable, DocTable, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
-import { A11yNote } from '../../docs/blocks/blocks';
 import { SmallTab } from './SmallTab';
 
 <Meta of={SmallTabStories} />
@@ -108,12 +107,8 @@ Prueba el teclado en el ejemplo: pulsa Tab para entrar, muévete con las flechas
 
 **Estado seleccionado (1.4.1 · 1.4.11):**
 
-- El blanco de la pestaña activa sobre Surface / Sunken (#e8e8e8) solo alcanza ≈1,2:1. El estado se apoya en el peso Bold y la sombra; se recomienda añadir un borde o subrayado de ≥ 3:1.
+- El blanco de la pestaña activa sobre Surface / Sunken (#e8e8e8) solo alcanza ≈1,2:1. El estado se apoya en el peso Bold y la sombra.
 - El estado se expone siempre con `aria-selected="true"`.
-
-<A11yNote title="Pendiente de decidir en Figma">
-  La recomendación de añadir un borde o subrayado de ≥ 3:1 a la pestaña activa no está todavía en el diseño de Figma, así que el código no lo incluye.
-</A11yNote>
 
 **Contador dinámico (4.1.3):**
 

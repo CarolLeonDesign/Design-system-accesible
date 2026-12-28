@@ -342,7 +342,7 @@ export function WcagList({ contract }: { contract: A11yContract }) {
 }
 
 /** Apartado de accesibilidad completo desde el contrato. */
-export function A11yContractDoc({ contract }: { contract: A11yContract }) {
+export function A11yContractDoc({ contract, showDeviations = true }: { contract: A11yContract; showDeviations?: boolean }) {
   return (
     <>
       <ApgPattern contract={contract} />
@@ -359,7 +359,7 @@ export function A11yContractDoc({ contract }: { contract: A11yContract }) {
         </Root>
       )}
       <WcagList contract={contract} />
-      {contract.deviations.length > 0 && (
+      {showDeviations && contract.deviations.length > 0 && (
         <DocTable
           caption="Desviaciones aprobadas"
           columns={['La APG o Figma dice', 'El componente hace', 'Motivo', 'Aprobado']}

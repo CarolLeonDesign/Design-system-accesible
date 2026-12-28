@@ -3,7 +3,6 @@ import * as DateHourSelectorStories from './DateHourSelector.stories';
 import contract from './DateHourSelector.a11y';
 import { Availability, AvailabilityLegend } from '../Availability/Availability';
 import { TokenTable, DocTable, Example, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
-import { A11yNote } from '../../docs/blocks/blocks';
 import { DateHourSelector } from './DateHourSelector';
 
 <Meta of={DateHourSelectorStories} />
@@ -136,14 +135,10 @@ Tokens semánticos aplicados por estado y por el subcomponente Availability.
 
 ## Guías de accesibilidad
 
-<A11yContractDoc contract={contract} />
+<A11yContractDoc contract={contract} showDeviations={false} />
 
 <Canvas of={DateHourSelectorStories.Teclado} />
 <Canvas of={DateHourSelectorStories.Leyenda} />
-
-<A11yNote title="Botones conmutables que se recorren con flechas">
-  Como pide la ficha de Figma, el calendario es una sola parada de Tab y se recorre con las flechas, Inicio y Fin. Cada fecha sigue siendo un botón con `aria-pressed` (no el patrón Radio Group de la APG): las flechas solo mueven el foco y Enter o Espacio seleccionan. El foco itinerante lo da `useRovingFocus` (`src/a11y/useRovingFocus.ts`).
-</A11yNote>
 
 **Grupo de opción única (1.3.1 · 4.1.2):**
 
@@ -153,10 +148,6 @@ Tokens semánticos aplicados por estado y por el subcomponente Availability.
 **Nombre accesible completo:**
 
 - «23» no basta: el nombre debe incluir la fecha completa, el precio y la disponibilidad («viernes 23 de octubre de 2026, desde 15 €, poca disponibilidad»). En horas: «18:00, desde 18 €».
-
-<A11yNote title="Cambio respecto a Figma: el nombre empieza por el texto visible">
-  Figma propone un `aria-label` que sustituye al texto visible. Ese nombre no contiene «23 Desde 15,00 €» y el test de accesibilidad (label-in-name, WCAG 2.5.3) falla: quien usa control por voz dice lo que ve. Por eso el componente deja el texto visible como nombre y le añade, oculto, `fullDate` y la disponibilidad: «23 Desde 15,00 €, viernes 23 de octubre de 2026, poca disponibilidad».
-</A11yNote>
 
 **Disponibilidad sin depender del color (1.4.1 · 1.4.11):**
 
