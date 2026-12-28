@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode, Ref } from 'react';
 import { Icon, type IconName } from '../Icon/Icon';
 import './Button.css';
 
@@ -21,6 +21,11 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   icon?: IconName;
   /** Atributo `type` del `<button>` nativo. Se llama así porque `type` es la propiedad `Type` de Figma. */
   htmlType?: 'button' | 'submit' | 'reset';
+  /**
+   * Destino, si navega a otra URL: se pinta un `<a href>` con el aspecto del botón (rol `link`, se activa solo con Enter).
+   * Un enlace no se deshabilita: con `disabled` se ignora y queda un `<button>` deshabilitado.
+   */
+  href?: string;
   /** Texto del botón. Corto y que indique la acción. */
   children?: ReactNode;
   /** Referencia al `<button>`, por ejemplo para devolverle el foco. */
@@ -29,7 +34,7 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
 
 /**
  * Botón para acciones en la misma pantalla. Usa un `<button>` nativo: se alcanza con Tab y
- * se activa con Enter y con Espacio. Para navegar a otra URL usa un enlace (`<a>`), no un botón.
+ * se activa con Enter y con Espacio. Para navegar a otra URL pasa `href`: se usa un `<a>` con el mismo aspecto.
  *
  * El estado (`State` en Figma: Hover, Focus, Active, Disable) no es una prop:
  * lo da el propio navegador con `:hover`, `:focus-visible`, `:active` y `disabled`.
@@ -43,6 +48,7 @@ export function Button({
   type = 'Text',
   icon = 'Left',
   htmlType = 'button',
+  href,
   className,
   children,
   ...rest
@@ -62,10 +68,24 @@ export function Button({
     .filter(Boolean)
     .join(' ');
 
-  return (
-    <button type={htmlType} className={classes} {...rest}>
+  const content = (
+    <>
       {type !== 'Text' && <Icon name={icon} size={size === 'S' ? '16px' : '24px'} className="button__icon" />}
       {type !== 'Icon' && <span className="button__label">{children}</span>}
+    </>
+  );
+
+  if (href !== undefined && !rest.disabled) {
+    return (
+      <a href={href} className={classes} {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}>
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <button type={htmlType} className={classes} {...rest}>
+      {content}
     </button>
   );
 }

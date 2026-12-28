@@ -10,12 +10,13 @@ export default {
     examples: ['https://www.w3.org/WAI/ARIA/apg/patterns/button/examples/button/'],
     consultedOn: '2026-12-09',
   },
-  nativeElement: '<button type="button"> nativo: ya tiene el rol button, entra en el orden de tabulación y se activa con Enter y Espacio. Para navegar a otra URL se usa <a href>, no este componente.',
+  nativeElement: '<button type="button"> nativo: ya tiene el rol button, entra en el orden de tabulación y se activa con Enter y Espacio. Con href se pinta un <a href> con el mismo aspecto: rol link y solo Enter.',
   roles: [
     { part: 'Contenedor', element: 'button', attrs: ['type="button"'], notes: 'Rol nativo; no lleva role="button".' },
     { part: 'Texto etiqueta', element: 'span', notes: 'Es el nombre accesible del botón.' },
     { part: 'Icono', element: 'svg', attrs: ['aria-hidden="true"'], notes: 'Decorativo; lo pone el componente Icon.' },
     { part: 'Solo icono (Type=Icon)', element: 'button', attrs: ['aria-label'], notes: 'Sin texto visible el nombre llega por aria-label; en desarrollo se avisa si falta.' },
+    { part: 'Con href', element: 'a', attrs: ['href'], notes: 'Para navegar a otra URL: rol link nativo.' },
   ],
   states: [
     { attr: 'disabled', rule: 'State=Disable: atributo nativo disabled. El botón no se activa ni recibe el foco.' },

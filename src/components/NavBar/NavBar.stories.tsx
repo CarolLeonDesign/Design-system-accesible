@@ -10,7 +10,16 @@ import { withScreenReader } from '../../test/screenReader';
 const meta = preview.meta({
   component: NavBar,
   parameters: { design: figmaDesign('110:3331'), layout: 'fullscreen' },
-  args: { homeHref: '#', onMenu: fn(), onGiftCard: fn(), onHelp: fn(), onCart: fn() },
+  // Los enlaces no navegan en las historias
+  args: {
+    homeHref: '#',
+    giftCardHref: '#tarjeta-regalo',
+    cartHref: '#carrito',
+    onMenu: fn(),
+    onGiftCard: fn((event) => event.preventDefault()),
+    onHelp: fn(),
+    onCart: fn((event) => event.preventDefault()),
+  },
 });
 
 /** `With ticket(s)=No`: carrito vacío, sin contador. */
@@ -20,7 +29,7 @@ export const SinEntradas = meta.story({
     await expect(canvas.getByRole('banner')).toBeVisible();
     await expect(canvas.getByRole('navigation', { name: 'Principal' })).toBeVisible();
     await expect(canvas.getByRole('link', { name: 'Teatro Lara. Ir a inicio' })).toBeVisible();
-    await expect(canvas.getByRole('button', { name: 'Carrito, vacío' })).toBeVisible();
+    await expect(canvas.getByRole('link', { name: 'Carrito, vacío' })).toBeVisible();
   },
 });
 
@@ -29,7 +38,7 @@ export const ConEntradas = meta.story({
   name: 'Con entradas',
   args: { withTickets: 'Yes', ticketCount: 1 },
   play: async ({ canvas, userEvent, args }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Carrito, 1 entrada' }));
+    await userEvent.click(canvas.getByRole('link', { name: 'Carrito, 1 entrada' }));
     await expect(args.onCart).toHaveBeenCalledTimes(1);
   },
 });
@@ -67,9 +76,9 @@ export const OrdenDeFoco = meta.story({
         [canvas.getByRole('link', { name: 'Saltar al contenido principal' }), 'link, Saltar al contenido principal'],
         [canvas.getByRole('button', { name: 'Menú' }), 'button, Menú, not expanded'],
         [canvas.getByRole('link', { name: 'Teatro Lara. Ir a inicio' }), 'link, Teatro Lara. Ir a inicio'],
-        [canvas.getByRole('button', { name: 'Tarjeta regalo' }), 'button, Tarjeta regalo'],
+        [canvas.getByRole('link', { name: 'Tarjeta regalo' }), 'link, Tarjeta regalo'],
         [canvas.getByRole('button', { name: 'Ayuda' }), 'button, Ayuda'],
-        [canvas.getByRole('button', { name: 'Carrito, 1 entrada' }), 'button, Carrito, 1 entrada'],
+        [canvas.getByRole('link', { name: 'Carrito, 1 entrada' }), 'link, Carrito, 1 entrada'],
       ] as const;
       await sr.expectSpoken('banner');
       await step('Tab: recorre la barra en orden', async () => {

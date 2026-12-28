@@ -219,3 +219,15 @@ export const Grupo = meta.story({
     await expect(canvas.getAllByRole('group')).toHaveLength(3);
   },
 });
+
+/** Con `href`: navega a otra URL, así que es un enlace con aspecto de botón. */
+export const Enlace = meta.story({
+  args: { children: 'Ir al pago', href: '#pago', onClick: fn((event) => event.preventDefault()) },
+  play: async ({ canvas, userEvent, args }) => {
+    const link = canvas.getByRole('link', { name: 'Ir al pago' });
+    await expect(link).toHaveAttribute('href', '#pago');
+    await expect(canvas.queryByRole('button')).not.toBeInTheDocument();
+    await userEvent.click(link);
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+  },
+});

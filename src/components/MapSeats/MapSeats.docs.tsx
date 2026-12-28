@@ -481,7 +481,7 @@ export const dontExamples = {
   ),
   focoCarrito: (
     <Mini label="Mal: al seleccionar una butaca, el foco salta al botón del carrito de la barra de navegación.">
-      <div className="ms-doc__navbar"><NavBar homeHref="#" withTickets="Yes" ticketCount={1} /></div>
+      <div className="ms-doc__navbar"><NavBar homeHref="#" giftCardHref="#" cartHref="#" withTickets="Yes" ticketCount={1} /></div>
     </Mini>
   ),
 };
