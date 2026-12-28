@@ -1,4 +1,4 @@
-import { useRef, useState, type HTMLAttributes, type KeyboardEvent } from 'react';
+import { useRef, useState, type HTMLAttributes, type KeyboardEvent, type MouseEvent } from 'react';
 import { Button } from '../Button/Button';
 import logo from '../../assets/teatro-lara-logo.png';
 import './NavBar.css';
@@ -12,9 +12,15 @@ export interface NavBarProps extends HTMLAttributes<HTMLElement> {
   homeHref?: string;
   /** Se llama al pulsar el botón de menú, y al pulsar Escape con el menú abierto: alterna `menuExpanded`. */
   onMenu?: () => void;
-  onGiftCard?: () => void;
+  /** Destino del enlace «Tarjeta regalo». */
+  giftCardHref?: string;
+  /** Destino del enlace del carrito. */
+  cartHref?: string;
+  /** Se llama al pulsar «Tarjeta regalo»; con `preventDefault` puedes navegar con tu router. */
+  onGiftCard?: (event: MouseEvent<HTMLElement>) => void;
   onHelp?: () => void;
-  onCart?: () => void;
+  /** Se llama al pulsar el carrito; con `preventDefault` puedes navegar con tu router. */
+  onCart?: (event: MouseEvent<HTMLElement>) => void;
   /** Estado del menú principal, para `aria-expanded`. */
   menuExpanded?: boolean;
   /** `id` del menú que abre el botón (para `aria-controls`). */
@@ -24,7 +30,7 @@ export interface NavBarProps extends HTMLAttributes<HTMLElement> {
 }
 
 /**
- * Barra de navegación superior: saltar al contenido, menú, logo (enlace a inicio), Tarjeta regalo, Ayuda y carrito.
+ * Barra de navegación superior: saltar al contenido, menú (botón), logo (enlace a inicio), Tarjeta regalo (enlace), Ayuda (botón) y carrito (enlace).
  * Es un `<header>` (banner) con un `<nav aria-label="Principal">`. El número de entradas forma parte
  * del nombre accesible del carrito y sus cambios los anuncia la propia barra en un `role="status"`:
  * no los anuncies otra vez. Con el menú abierto, Escape en la barra lo cierra y devuelve el foco al botón;
@@ -36,6 +42,8 @@ export function NavBar({
   withTickets = 'No',
   ticketCount = 0,
   homeHref = '/',
+  giftCardHref = '/tarjeta-regalo',
+  cartHref = '/carrito',
   onMenu,
   onGiftCard,
   onHelp,
@@ -87,7 +95,7 @@ export function NavBar({
         </a>
       </div>
       <div className="nav-bar__end">
-        <Button variant="Ghost" size="L" background="On dark" type="Icon + text" icon="Gift" onClick={onGiftCard}>
+        <Button variant="Ghost" size="L" background="On dark" type="Icon + text" icon="Gift" href={giftCardHref} onClick={onGiftCard}>
           Tarjeta regalo
         </Button>
         <Button variant="Ghost" size="L" background="On dark" type="Icon + text" icon="Help" onClick={onHelp}>
@@ -95,7 +103,7 @@ export function NavBar({
         </Button>
         <span className="nav-bar__divider" aria-hidden="true" />
         <span className="nav-bar__cart">
-          <Button variant="Ghost" size="L" background="On dark" type="Icon" icon="Cart" aria-label={cartLabel} onClick={onCart} />
+          <Button variant="Ghost" size="L" background="On dark" type="Icon" icon="Cart" aria-label={cartLabel} href={cartHref} onClick={onCart} />
           {hasTickets && (
             <span className="nav-bar__number" aria-hidden="true">
               {ticketCount}

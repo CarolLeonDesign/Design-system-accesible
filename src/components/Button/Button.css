@@ -25,6 +25,7 @@
   font-family: var(--font-family-roboto);
   text-align: center;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .button__icon { color: var(--button-icon); }
@@ -131,6 +132,7 @@
 /* ---------- Modo de alto contraste de Windows ---------- */
 @media (forced-colors: active) {
   .button { border-color: ButtonText; }
+  a.button { border-color: LinkText; }
   .button__icon { color: currentColor; }
   .button:focus-visible { outline: var(--border-width-medium) solid Highlight; outline-offset: var(--spacing-2); }
   .button:disabled { border-color: GrayText; color: GrayText; }

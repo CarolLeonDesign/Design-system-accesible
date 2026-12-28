@@ -2,7 +2,6 @@ import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as NavBarStories from './NavBar.stories';
 import contract from './NavBar.a11y';
 import { TokenTable, DocTable, DosAndDonts, Acceptance, A11yContractDoc } from '../../docs/blocks/component-blocks';
-import { A11yNote } from '../../docs/blocks/blocks';
 import { NavBar } from './NavBar';
 
 <Meta of={NavBarStories} />
@@ -23,9 +22,9 @@ Cada instancia del componente consta de los siguientes elementos estructurales:
 1. **Contenedor:** barra de 64px de alto sobre Surface / Dark que ocupa todo el ancho de la ventana.
 2. **Botón menú:** Button / Ghost · Icon · L · On dark con Icon / Menu. Abre el menú principal.
 3. **Logotipo:** enlace a la cartelera de Teatro Lara (imagen con texto alternativo).
-4. **Accesos secundarios:** Button / Ghost · Icon + text · L · On dark: «Tarjeta regalo» y «Ayuda».
+4. **Accesos secundarios:** Button / Ghost · Icon + text · L · On dark: «Tarjeta regalo» (enlace) y «Ayuda» (botón).
 5. **Divisor vertical:** separador decorativo de 2 × 40px entre los accesos y el carrito.
-6. **Botón carrito:** Button / Ghost · Icon · L · On dark con Icon / Cart.
+6. **Enlace carrito:** aspecto de Button / Ghost · Icon · L · On dark con Icon / Cart.
 7. **Contador (_Number):** insignia de 18px con el número de entradas en el carrito. Solo en la variante With ticket(s) = Yes.
 
 **Subcomponente _Number:**
@@ -47,9 +46,9 @@ NavBar tiene una propiedad de variante: With ticket(s) (`withTickets`), que mues
 
 **Uso:** cuando hay al menos una entrada en el carrito. El subcomponente _Number muestra la cantidad (`ticketCount`).
 
-### Estados de los botones
+### Estados de los botones y enlaces
 
-Todos los botones heredan los estados de [Button / Ghost · On dark · L](?path=/docs/componentes-button--docs).
+Botones y enlaces heredan los estados de [Button / Ghost · On dark · L](?path=/docs/componentes-button--docs).
 
 <Canvas of={NavBarStories.Hover} />
 
@@ -112,21 +111,17 @@ Tokens semánticos aplicados a la barra y al subcomponente _Number.
 
 <Canvas of={NavBarStories.AvisoDelCarrito} />
 
-<A11yNote title="Pendiente en Figma">
-  La ficha de Figma aún pide «Abrir menú» como nombre del botón, mover «Tarjeta regalo» y «Ayuda» al menú en móvil y, en los criterios QA, anunciar el logo como «Ir a la cartelera». Ver las desviaciones aprobadas.
-</A11yNote>
-
 ## Do's y Don'ts
 
 <DosAndDonts
   intro={{ do: 'Guía de recomendaciones para el uso del componente NavBar:', dont: 'Evita estos errores comunes cuando usas el componente NavBar:' }}
   dos={[
-    { text: <><strong>Navegación consistente:</strong> mantén los mismos elementos, en el mismo orden, en todas las pantallas del proceso de compra.</>, example: <div className="ds-navfragment"><NavBar homeHref="#" withTickets="Yes" ticketCount={1} /></div> },
-    { text: <><strong>Etiquetas de texto en escritorio:</strong> acompaña los accesos secundarios con texto visible para que su función sea evidente.</>, example: <div className="ds-navfragment"><NavBar homeHref="#" /></div> },
+    { text: <><strong>Navegación consistente:</strong> mantén los mismos elementos, en el mismo orden, en todas las pantallas del proceso de compra.</>, example: <div className="ds-navfragment"><NavBar homeHref="#" giftCardHref="#" cartHref="#" withTickets="Yes" ticketCount={1} /></div> },
+    { text: <><strong>Etiquetas de texto en escritorio:</strong> acompaña los accesos secundarios con texto visible para que su función sea evidente.</>, example: <div className="ds-navfragment"><NavBar homeHref="#" giftCardHref="#" cartHref="#" /></div> },
   ]}
   donts={[
-    { text: <><strong>No mostrar el contador sin número:</strong> un punto rojo sin cifra no indica cuántas entradas hay ni se puede anunciar.</>, example: <div className="ds-navfragment ds-bad--sin-numero"><NavBar homeHref="#" withTickets="Yes" ticketCount={1} /></div> },
-    { text: <><strong>No eliminar las etiquetas en escritorio:</strong> iconos solos como «regalo» o «ayuda» son ambiguos si hay espacio para el texto.</>, example: <div className="ds-navfragment ds-bad--solo-iconos-nav"><NavBar homeHref="#" /></div> },
+    { text: <><strong>No mostrar el contador sin número:</strong> un punto rojo sin cifra no indica cuántas entradas hay ni se puede anunciar.</>, example: <div className="ds-navfragment ds-bad--sin-numero"><NavBar homeHref="#" giftCardHref="#" cartHref="#" withTickets="Yes" ticketCount={1} /></div> },
+    { text: <><strong>No eliminar las etiquetas en escritorio:</strong> iconos solos como «regalo» o «ayuda» son ambiguos si hay espacio para el texto.</>, example: <div className="ds-navfragment ds-bad--solo-iconos-nav"><NavBar homeHref="#" giftCardHref="#" cartHref="#" /></div> },
   ]}
 />
 
@@ -144,7 +139,7 @@ Tokens semánticos aplicados a la barra y al subcomponente _Number.
       ['Menú', 'Enter/Espacio abren el menú, aria-expanded cambia a "true" y Escape en la barra lo cierra devolviendo el foco al botón.'],
     ] },
     { title: 'Lectores de pantalla', items: [
-      ['Nombres', 'Logotipo anunciado como «Teatro Lara. Ir a inicio, enlace»; carrito como «Carrito, 1 entrada, botón».'],
+      ['Nombres', 'Logotipo anunciado como «Teatro Lara. Ir a inicio, enlace»; carrito como «Carrito, 1 entrada, enlace».'],
       ['Cambios del carrito', 'Al añadir una entrada se anuncia la nueva cantidad una sola vez y sin mover el foco.'],
     ] },
     { title: 'Reflujo', items: [
