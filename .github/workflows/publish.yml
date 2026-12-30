@@ -1,5 +1,5 @@
 # Publica la librería en GitHub Packages cuando se publica una Release.
-# Flujo: `npm version minor` → `git push --follow-tags` → crear la Release de la etiqueta vX.Y.Z.
+# Flujo: subir la versión por pull request → crear la Release con la etiqueta vX.Y.Z sobre main (ver README).
 name: Publicar en GitHub Packages
 
 on:

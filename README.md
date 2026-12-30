@@ -84,8 +84,12 @@ Todo esto se genera en cada build a partir de las mismas fichas que se ven en St
 
 ## Publicar una versión
 
-1. En `main`, sube la versión: `npm version patch` (o `minor`, `major`). Esto crea el commit y la etiqueta `vX.Y.Z`.
-2. Sube los cambios y la etiqueta: `git push --follow-tags`.
-3. En GitHub, crea una **Release** de esa etiqueta y publícala.
+`main` está protegida: los cambios, incluido el número de versión, entran por pull request.
+
+1. Crea una rama desde `main` actualizada: `git switch main && git pull && git switch -c version-nueva`.
+2. Sube la versión sin crear la etiqueta: `npm version patch --no-git-tag-version` (o `minor`, `major`). Solo cambia `package.json` y `package-lock.json`.
+3. Haz el commit, sube la rama y abre la pull request. Fusiónala cuando `checks` esté en verde.
+4. En GitHub, crea una **Release** con una etiqueta nueva `vX.Y.Z` (la misma versión de `package.json`) y destino `main`, y publícala.
+5. En la pestaña **Actions**, comprueba que «Publicar en GitHub Packages» termina en verde.
 
 El workflow `.github/workflows/publish.yml` comprueba que la etiqueta coincide con `package.json`, pasa `a11y:check`, `lint`, `build:lib` y `check:agent-docs`, y publica el paquete con el `GITHUB_TOKEN` del propio workflow.
